@@ -1,0 +1,76 @@
+# Render Blueprint for the E-Commerce API (NestJS + Prisma + PostgreSQL)
+#
+# Apply from the Render dashboard:  New -> Blueprint -> select this repo.
+# Every `sync: false` variable must be filled in before the first deploy.
+#
+# Free-tier notes:
+#   - The free web service sleeps after 15 minutes of inactivity and takes
+#     ~50 seconds to wake on the first request after sleeping.
+#   - The database is not Render's; it lives on Neon (the "Ecommerce"
+#     project). Set DATABASE_URL to its pooled connection string.
+#   - `plan: free` is what keeps the recurring cost at $0.
+#
+# Once this is live the storefront Worker
+# (https://ecommerce.islamabusleem.workers.dev) needs its NEXT_PUBLIC_API_URL
+# pointed at this service's hostname and a redeploy.
+
+services:
+  - type: web
+    name: ecommerce-api
+    runtime: node
+    plan: free
+    region: oregon
+    # NODE_ENV is set to production below, which makes npm skip
+    # devDependencies. The Nest CLI and TypeScript live in devDependencies,
+    # so they must be included explicitly or the build fails with
+    # "sh: 1: nest: not found".
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: node dist/src/main.js
+    # The API has no dedicated health route; GET /products is the public
+    # catalogue endpoint and answers without authentication.
+    healthCheckPath: /products
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      # --- Neon (pooled URL for runtime traffic) ---
+      - key: DATABASE_URL
+        sync: false
+      # --- Auth ---
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: "1d"
+      # --- Public URLs ---
+      # CLIENT_URL is the CORS allow-list origin: the storefront Worker.
+      - key: CLIENT_URL
+        sync: false
+      # API_URL is this service's own public URL - the OAuth strategies build
+      # their callback URLs from it.
+      - key: API_URL
+        sync: false
+      # --- OAuth ---
+      # The redirect URIs in Google and GitHub must both point at
+      # https://<this service>/auth/<provider>/callback
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_CLIENT_SECRET
+        sync: false
+      # --- Payments ---
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      # --- Shipping ---
+      - key: SHIPPING_API_KEY
+        sync: false
+      - key: SHIPPING_API_URL
+        sync: false
+      - key: COMMISSION_RATE
+        value: "0.05"
