@@ -9,28 +9,32 @@ const prisma = new PrismaClient({
   }),
 });
 
-const img = (slug: string) => {
+const img = (slug: string): string => {
   const map: Record<string, string> = {
     'aria-headphones': 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&h=600&fit=crop',
     'pulse-speaker': 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600&h=600&fit=crop',
     'volt-dock': 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=600&h=600&fit=crop',
     'ergo-stand': 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=600&h=600&fit=crop',
-    'lumen-lamp': 'https://images.unsplash.com/photo-1507473885765-e6ed057f492c?w=600&h=600&fit=crop',
+    'lumen-lamp': 'https://images.unsplash.com/photo-1504194008492-c55ffe34e18d?w=600&h=600&fit=crop',
     'felt-pad': 'https://images.unsplash.com/photo-1544816155-12df9643f363?w=600&h=600&fit=crop',
     'stoneware-mugs': 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=600&h=600&fit=crop',
-    'woven-wall': 'https://images.unsplash.com/photo-1578500492678-6d75d8b6c6d1?w=600&h=600&fit=crop',
-    'beeswax-trio': 'https://images.unsplash.com/photo-1602028915047-37269d2a61f5?w=600&h=600&fit=crop',
+    'woven-wall': 'https://images.pexels.com/photos/16176329/pexels-photo-16176329.jpeg?auto=compress&cs=tinysrgb&w=600',
+    'beeswax-trio': 'https://images.unsplash.com/photo-1603006905003-be475563bc59?w=600&h=600&fit=crop',
     'leather-wallet': 'https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&h=600&fit=crop',
     'leather-organizer': 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&h=600&fit=crop',
     'leather-belt': 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&h=600&fit=crop',
-    'white-oak-stool': 'https://images.unsplash.com/photo-1503607882651-9c6b37b1b4e5?w=600&h=600&fit=crop',
-    'walnut-board': 'https://images.unsplash.com/photo-1604941930269-1c8b79e3a9c7?w=600&h=600&fit=crop',
+    'white-oak-stool': 'https://images.unsplash.com/photo-1503602642458-232111445657?w=600&h=600&fit=crop',
+    'walnut-board': 'https://images.pexels.com/photos/7415265/pexels-photo-7415265.jpeg?auto=compress&cs=tinysrgb&w=600',
     'cedar-planter': 'https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=600&h=600&fit=crop',
     'brass-hoops': 'https://images.unsplash.com/photo-1630019852942-f89202989a59?w=600&h=600&fit=crop',
     'signet-ring': 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&h=600&fit=crop',
     'stone-pendant': 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&h=600&fit=crop',
   };
-  return map[slug] ?? `https://picsum.photos/seed/${slug}/600/600`;
+  const image = map[slug];
+  if (!image) {
+    throw new Error(`No seed image configured for product "${slug}"`);
+  }
+  return image;
 };
 
 const ADMIN_EMAIL = 'admin@example.com';

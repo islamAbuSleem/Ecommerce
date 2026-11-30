@@ -71,7 +71,7 @@ export function Hero() {
             <div className="group relative aspect-square overflow-hidden rounded-xl bg-surface-container">
               <Image
                 alt="Wheel-thrown ceramic pour-over and cup set"
-                src="https://picsum.photos/seed/hero-craft/800/800"
+                src="https://images.unsplash.com/photo-1779557123904-9e05a0b0323f?w=1200&h=1200&fit=crop"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"

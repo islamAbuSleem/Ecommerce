@@ -9,8 +9,12 @@ const nextConfig: NextConfig = {
    */
   ...(process.env.NEXT_STANDALONE === "1" ? { output: "standalone" as const } : {}),
   images: {
-    // Seed catalog serves product photos from picsum; ProductCard renders via next/image.
-    remotePatterns: [{ protocol: "https", hostname: "picsum.photos" }],
+    // ProductCard renders seeded catalog photos through next/image.
+    remotePatterns: [
+      { protocol: "https", hostname: "picsum.photos" },
+      { protocol: "https", hostname: "images.unsplash.com" },
+      { protocol: "https", hostname: "images.pexels.com" },
+    ],
   },
 };
 
