@@ -6,7 +6,7 @@ type SocialButtonProps = {
 export function SocialButton({ children, className = "", ...rest }: SocialButtonProps) {
   return (
     <button
-      className={`w-full flex items-center justify-center gap-3 py-2.5 px-4 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors shadow-sm ${className}`}
+      className={`inline-flex w-full items-center justify-center gap-3 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-surface-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${className}`}
       type="button"
       {...rest}
     >

@@ -1,29 +1,35 @@
 import type { AuthMode } from "./AuthShell";
 
 const MODES: { id: AuthMode; label: string }[] = [
-  { id: "login", label: "Sign In" },
-  { id: "register", label: "Create Account" },
+  { id: "login", label: "Sign in" },
+  { id: "register", label: "Create account" },
 ];
 
 export function AuthTabs({ mode, onModeChange }: { mode: AuthMode; onModeChange: (mode: AuthMode) => void }) {
   return (
-    <div className="flex p-1 mb-6 rounded-lg bg-surface-container-high" role="tablist">
-      {MODES.map(({ id, label }) => (
-        <button
-          key={id}
-          aria-selected={mode === id}
-          className={`flex-1 py-2 text-center rounded-md text-label-md transition-all duration-200 ${
-            mode === id
-              ? "bg-surface-container-lowest text-primary shadow-sm"
-              : "text-on-surface-variant hover:text-on-surface"
-          }`}
-          onClick={() => onModeChange(id)}
-          role="tab"
-          type="button"
-        >
-          {label}
-        </button>
-      ))}
+    <div
+      className="grid grid-cols-2 gap-1 rounded-lg border border-line bg-paper-warm p-1"
+      role="group"
+      aria-label="Account access"
+    >
+      {MODES.map(({ id, label }) => {
+        const active = mode === id;
+        return (
+          <button
+            key={id}
+            aria-pressed={active}
+            className={`rounded-md px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+              active
+                ? "bg-surface text-accent"
+                : "text-text-secondary hover:text-ink"
+            }`}
+            onClick={() => onModeChange(id)}
+            type="button"
+          >
+            {label}
+          </button>
+        );
+      })}
     </div>
   );
 }

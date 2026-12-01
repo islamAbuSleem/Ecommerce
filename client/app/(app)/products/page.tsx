@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { ProductCard } from "@/components/products/components/ProductCard";
 import { isVerifiedSeller } from "@/components/products/sellers";
 import { Input } from "@/components/ui/components/Input";
+import { Button } from "@/components/ui/components/Button";
 import { SkeletonGrid } from "./components/SkeletonGrid";
 import { FilterSidebar } from "./components/FilterSidebar";
 import { Pagination } from "./components/Pagination";
@@ -191,39 +192,37 @@ function ProductsPageContent() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 pb-16">
-      {/* Breadcrumb (desktop) */}
+    <div className="mx-auto w-full max-w-[1440px] px-4 pb-20 sm:px-6 lg:px-8">
       <nav
         aria-label="Breadcrumb"
-        className="hidden lg:flex items-center gap-1 py-4 text-caption text-on-surface-variant"
+        className="flex items-center gap-1.5 py-5 text-caption text-steel"
       >
-        <Link href="/" className="hover:text-primary transition-colors">
+        <Link href="/" className="transition-colors hover:text-accent">
           Home
         </Link>
         <Icon size="xs">chevron_right</Icon>
-        <Link href="/products" className="hover:text-primary transition-colors">
-          Explore
-        </Link>
-        <Icon size="xs">chevron_right</Icon>
-        <span className="text-on-surface font-medium">All Products</span>
+        <span aria-current="page" className="text-ink">
+          Products
+        </span>
       </nav>
 
-      {/* Header */}
-      <div className="flex flex-col gap-4 pt-4 lg:pt-0 lg:pb-6">
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
-          <div>
-            <h1 className="hidden lg:block text-headline-lg text-on-surface tracking-tight">
-              Explore the Marketplace
+      <header className="border-b border-line pb-6">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <h1 className="text-headline-lg-mobile text-ink sm:text-headline-lg">
+              Product directory
             </h1>
-            <p className="hidden lg:block text-body-md text-on-surface-variant mt-1 max-w-2xl">
-              Discover pieces from independent makers, studios, and verified sellers.
+            <p className="mt-2 text-body-md text-text-secondary">
+              Browse products from independent sellers. Each listing shows its price, stock,
+              seller status and shipping.
             </p>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+
+          <div className="flex flex-wrap items-center gap-2">
             <div
               role="group"
               aria-label="Grid density"
-              className="hidden lg:flex items-center gap-1 bg-surface-container-lowest rounded-lg shadow-sm px-1.5 py-1"
+              className="hidden items-center gap-1 rounded-lg border border-line bg-surface p-1 lg:flex"
             >
               {DENSITY_OPTIONS.map(({ id, label, icon }) => {
                 const pressed = density === id;
@@ -235,10 +234,10 @@ function ProductsPageContent() {
                     aria-label={label}
                     aria-pressed={pressed}
                     onClick={() => setDensity(id)}
-                    className={`w-8 h-8 rounded-md flex items-center justify-center transition-colors ${
+                    className={`flex h-8 w-8 items-center justify-center rounded-md transition-colors ${
                       pressed
-                        ? "bg-primary text-on-primary"
-                        : "text-on-surface-variant hover:text-on-surface"
+                        ? "bg-accent text-paper-bright"
+                        : "text-steel hover:bg-accent-light hover:text-accent"
                     }`}
                   >
                     <Icon size="md">{icon}</Icon>
@@ -246,13 +245,14 @@ function ProductsPageContent() {
                 );
               })}
             </div>
-            <div className="relative flex items-center bg-surface-container-lowest rounded-lg shadow-sm px-3 py-1.5 gap-1 text-on-surface">
-              <span className="text-label-sm text-on-surface-variant">Sort by:</span>
+
+            <label className="flex h-10 items-center gap-2 rounded-lg border border-line bg-surface px-3">
+              <span className="text-label-sm text-steel">Sort</span>
               <select
                 aria-label="Sort products"
                 value={sort}
                 onChange={(e) => changeSort(e.target.value as ProductSort)}
-                className="bg-transparent text-label-md text-on-surface focus:outline-none cursor-pointer pr-1"
+                className="cursor-pointer bg-transparent pr-1 text-body-sm font-medium text-ink focus:outline-none"
               >
                 {SORT_OPTIONS.map(({ id, label }) => (
                   <option key={id} value={id}>
@@ -260,62 +260,40 @@ function ProductsPageContent() {
                   </option>
                 ))}
               </select>
-              <Icon size="md" className="text-outline pointer-events-none">
-                arrow_drop_down
-              </Icon>
-            </div>
+            </label>
           </div>
         </div>
 
-        {/* Search */}
-        <div className="relative w-full lg:max-w-md">
+        <div className="relative mt-5 w-full lg:max-w-xl">
           <Input
             icon="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search products or sellers..."
+            placeholder="Search products or sellers…"
             aria-label="Search products or sellers"
+            className="pr-11"
           />
           {query && (
             <button
               type="button"
               aria-label="Clear search"
               onClick={() => setQuery("")}
-              className="absolute inset-y-0 right-0 pr-3 flex items-center text-outline hover:text-primary transition-colors"
+              className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-steel transition-colors hover:bg-paper-warm hover:text-ink"
             >
               <Icon size="md">close</Icon>
             </button>
           )}
         </div>
+      </header>
 
-        {/* Filter pills */}
-        <div className="flex items-center gap-2 overflow-x-auto py-1 -mx-4 px-4 sm:mx-0 sm:px-0 lg:flex-wrap">
-          {FILTER_PILLS.map(({ id, label }) => {
-            const active = activePill === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => selectPill(id)}
-                aria-pressed={active}
-                className={`flex-shrink-0 px-3.5 py-1.5 rounded-full text-label-sm shadow-sm transition-all active:scale-95 flex items-center gap-1.5 ${
-                  active
-                    ? "bg-primary text-on-primary"
-                    : "bg-surface-container-lowest text-on-surface-variant hover:text-on-surface"
-                }`}
-              >
-                <span>{label}</span>
-                {active && <span className="w-1.5 h-1.5 rounded-full bg-on-primary" />}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Category tag chips */}
-        <div className="flex items-center gap-2 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5">
-          <span className="text-caption text-outline flex items-center gap-1 uppercase tracking-wider pr-1 shrink-0">
-            <Icon size="xs">category</Icon>
-            Tags
+      <div className="lg:hidden">
+        <div
+          role="group"
+          aria-label="Departments"
+          className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-2 pt-4 sm:mx-0 sm:px-0"
+        >
+          <span className="shrink-0 pr-1 text-label-sm uppercase tracking-[0.12em] text-steel">
+            Departments
           </span>
           {CATEGORY_TAGS.map(({ id, label }) => {
             const active = activeCategory === id;
@@ -325,10 +303,10 @@ function ProductsPageContent() {
                 type="button"
                 onClick={() => toggleCategory(id)}
                 aria-pressed={active}
-                className={`px-2.5 py-1 rounded-lg text-label-sm whitespace-nowrap transition-colors ${
+                className={`shrink-0 rounded-md border px-2.5 py-1 text-body-sm transition-colors ${
                   active
-                    ? "bg-primary text-on-primary"
-                    : "bg-surface-container-low text-on-surface hover:bg-surface-container"
+                    ? "border-accent bg-accent-light font-semibold text-accent"
+                    : "border-line bg-surface text-text-secondary hover:border-accent hover:text-accent"
                 }`}
               >
                 {label}
@@ -338,104 +316,7 @@ function ProductsPageContent() {
         </div>
       </div>
 
-      {/* Result count */}
-      <div className="flex items-baseline gap-1.5 min-w-0 pt-3 lg:pt-0 lg:pb-4">
-        <span className="text-headline-sm text-on-surface font-semibold">{loading ? "–" : total}</span>
-        <span className="text-body-sm text-on-surface-variant truncate">
-          {total === 1 ? "discovery curated" : "discoveries curated"}
-        </span>
-      </div>
-
-      {/* Applied-filters strip (desktop) */}
-      {hasActiveFilters && (
-        <div className="flex flex-wrap items-center gap-2 mb-6 bg-surface-container-low p-3 rounded-xl">
-          <span className="text-label-sm text-on-surface-variant px-1 font-medium">Applied:</span>
-          {activePill !== "all" && (
-            <span className="inline-flex items-center gap-1 bg-surface-container-lowest text-on-surface text-label-sm px-2.5 py-1 rounded-full shadow-sm">
-              {FILTER_PILLS.find((p) => p.id === activePill)?.label}
-              <button
-                type="button"
-                aria-label="Clear filter"
-                onClick={() => selectPill("all")}
-                className="hover:text-primary transition-colors ml-1"
-              >
-                <Icon size="xs" className="align-middle">close</Icon>
-              </button>
-            </span>
-          )}
-          {activeCategory && (
-            <span className="inline-flex items-center gap-1 bg-surface-container-lowest text-on-surface text-label-sm px-2.5 py-1 rounded-full shadow-sm">
-              {activeCategory}
-              <button
-                type="button"
-                aria-label="Clear category"
-                onClick={() => toggleCategory(activeCategory)}
-                className="hover:text-primary transition-colors ml-1"
-              >
-                <Icon size="xs" className="align-middle">close</Icon>
-              </button>
-            </span>
-          )}
-          {debouncedQ && (
-            <span className="inline-flex items-center gap-1 bg-surface-container-lowest text-on-surface text-label-sm px-2.5 py-1 rounded-full shadow-sm">
-              &ldquo;{debouncedQ}&rdquo;
-              <button
-                type="button"
-                aria-label="Clear search"
-                onClick={() => {
-                  setQuery("");
-                  setDebouncedQ("");
-                  setPage(1);
-                  setLoading(true);
-                  setError(null);
-                }}
-                className="hover:text-primary transition-colors ml-1"
-              >
-                <Icon size="xs" className="align-middle">close</Icon>
-              </button>
-            </span>
-          )}
-          {maxPrice != null && (
-            <span className="inline-flex items-center gap-1 bg-surface-container-lowest text-on-surface text-label-sm px-2.5 py-1 rounded-full shadow-sm">
-              Up to ${maxPrice}
-              <button
-                type="button"
-                aria-label="Clear max price"
-                onClick={() => changeMaxPrice(null)}
-                className="hover:text-primary transition-colors ml-1"
-              >
-                <Icon size="xs" className="align-middle">close</Icon>
-              </button>
-            </span>
-          )}
-          <button
-            type="button"
-            onClick={resetAll}
-            className="text-label-sm text-primary hover:text-on-primary-fixed-variant ml-1 font-semibold underline underline-offset-2"
-          >
-            Reset All
-          </button>
-        </div>
-      )}
-
-      {/* Trust banner (mobile) */}
-      <div className="lg:hidden flex items-center justify-between px-3.5 py-2.5 mb-4 rounded-xl bg-surface-container-low text-on-surface shadow-sm">
-        <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-            <Icon size="sm">verified_user</Icon>
-          </div>
-          <div className="flex flex-col">
-            <span className="text-label-sm leading-tight text-on-surface">Aura Purchase Protection</span>
-            <span className="text-caption text-outline leading-tight">
-              Every transaction directly backed by makers
-            </span>
-          </div>
-        </div>
-        <Icon size="md" className="text-outline">chevron_right</Icon>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Sidebar (desktop) */}
+      <div className="mt-6 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
         <FilterSidebar
           activeCategory={activeCategory}
           activePill={activePill}
@@ -447,75 +328,167 @@ function ProductsPageContent() {
           onSelectPill={selectPill}
         />
 
-        {/* Results */}
-        <section className="lg:col-span-9" aria-live="polite">
-          {showSkeleton ? (
-            <SkeletonGrid />
-          ) : error ? (
-            <div className="flex flex-col items-center gap-3 bg-surface-container-lowest rounded-xl shadow-sm p-10 text-center">
-              <Icon size="xl" className="text-outline">error</Icon>
-              <p className="text-headline-sm text-on-surface">Something went wrong</p>
-              <p className="text-body-sm text-on-surface-variant">{error}</p>
-              <button
-                type="button"
-                onClick={() => {
-                  setLoading(true);
-                  setError(null);
-                  setRetryKey((k) => k + 1);
-                }}
-                className="mt-1 px-4 py-2 rounded-lg bg-primary text-on-primary text-label-md hover:bg-primary-container transition-colors"
-              >
-                Try again
-              </button>
-            </div>
-          ) : items.length === 0 ? (
-            <div className="flex flex-col items-center gap-3 bg-surface-container-lowest rounded-xl shadow-sm p-10 text-center">
-              <Icon size="xl" className="text-outline">search_off</Icon>
-              <p className="text-headline-sm text-on-surface">No products found</p>
-              <p className="text-body-sm text-on-surface-variant">
-                Try a different search term or clear your filters.
-              </p>
+        <section className="lg:col-span-9" aria-live="polite" aria-busy={loading}>
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line-soft pb-3">
+            <p className="text-body-sm text-text-secondary">
+              <span className="mr-1 text-headline-sm font-semibold text-ink">
+                {loading ? "—" : total}
+              </span>
+              {total === 1 ? "product" : "products"}
+              {loading && items.length > 0 && (
+                <span className="ml-2 text-caption text-steel">Updating…</span>
+              )}
+            </p>
+            {hasActiveFilters && (
               <button
                 type="button"
                 onClick={resetAll}
-                className="mt-1 px-4 py-2 rounded-lg bg-primary text-on-primary text-label-md hover:bg-primary-container transition-colors"
+                className="text-body-sm font-medium text-accent underline-offset-4 hover:underline"
               >
-                Reset filters
+                Clear all filters
               </button>
-            </div>
-          ) : (
-            <>
-              <div
-                className={
-                  density === "compact"
-                    ? "grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4"
-                    : "grid grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4"
-                }
-              >
-                {items.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={{
-                      id: product.id,
-                      name: product.name,
-                      price: product.price,
-                      image: product.images[0] ?? null,
-                      sellerName: product.seller?.fullName ?? null,
-                      sellerVerified: isVerifiedSeller(product.seller?.sellerStatus),
-                      status: product.status,
-                      stock: product.stock,
-                      ratingAvg: product.ratingAvg,
-                      ratingCount: product.ratingCount,
-                      freeShipping: product.freeShipping,
-                    }}
-                  />
-                ))}
-              </div>
+            )}
+          </div>
 
-              {/* Pagination */}
-              <Pagination page={page} totalPages={totalPages} total={total} count={items.length} onChange={changePage} />
-            </>
+          {hasActiveFilters && (
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <span className="text-caption text-steel">Applied</span>
+              {activePill !== "all" && (
+                <span className="inline-flex items-center gap-1 rounded-full border border-line bg-surface py-1 pl-3 pr-1 text-caption font-medium text-ink">
+                  {FILTER_PILLS.find((p) => p.id === activePill)?.label}
+                  <button
+                    type="button"
+                    aria-label="Clear filter"
+                    onClick={() => selectPill("all")}
+                    className="flex h-5 w-5 items-center justify-center rounded-full text-steel transition-colors hover:bg-accent-light hover:text-accent"
+                  >
+                    <Icon size="xs">close</Icon>
+                  </button>
+                </span>
+              )}
+              {activeCategory && (
+                <span className="inline-flex items-center gap-1 rounded-full border border-line bg-surface py-1 pl-3 pr-1 text-caption font-medium text-ink">
+                  {activeCategory}
+                  <button
+                    type="button"
+                    aria-label="Clear category"
+                    onClick={() => toggleCategory(activeCategory)}
+                    className="flex h-5 w-5 items-center justify-center rounded-full text-steel transition-colors hover:bg-accent-light hover:text-accent"
+                  >
+                    <Icon size="xs">close</Icon>
+                  </button>
+                </span>
+              )}
+              {debouncedQ && (
+                <span className="inline-flex items-center gap-1 rounded-full border border-line bg-surface py-1 pl-3 pr-1 text-caption font-medium text-ink">
+                  “{debouncedQ}”
+                  <button
+                    type="button"
+                    aria-label="Clear search"
+                    onClick={() => {
+                      setQuery("");
+                      setDebouncedQ("");
+                      setPage(1);
+                      setLoading(true);
+                      setError(null);
+                    }}
+                    className="flex h-5 w-5 items-center justify-center rounded-full text-steel transition-colors hover:bg-accent-light hover:text-accent"
+                  >
+                    <Icon size="xs">close</Icon>
+                  </button>
+                </span>
+              )}
+              {maxPrice != null && (
+                <span className="inline-flex items-center gap-1 rounded-full border border-line bg-surface py-1 pl-3 pr-1 text-caption font-medium text-ink">
+                  Up to ${maxPrice}
+                  <button
+                    type="button"
+                    aria-label="Clear max price"
+                    onClick={() => changeMaxPrice(null)}
+                    className="flex h-5 w-5 items-center justify-center rounded-full text-steel transition-colors hover:bg-accent-light hover:text-accent"
+                  >
+                    <Icon size="xs">close</Icon>
+                  </button>
+                </span>
+              )}
+            </div>
           )}
+
+          <div className="pt-5">
+            {showSkeleton ? (
+              <SkeletonGrid />
+            ) : error ? (
+              <div className="flex flex-col items-center gap-3 rounded-xl border border-line bg-surface px-6 py-14 text-center">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-light text-accent">
+                  <Icon size="lg">error</Icon>
+                </span>
+                <p className="text-headline-sm text-ink">We couldn&apos;t load the directory</p>
+                <p className="max-w-sm text-body-sm text-text-secondary">{error}</p>
+                <Button
+                  type="button"
+                  variant="primary"
+                  className="mt-1"
+                  onClick={() => {
+                    setLoading(true);
+                    setError(null);
+                    setRetryKey((k) => k + 1);
+                  }}
+                >
+                  Try again
+                </Button>
+              </div>
+            ) : items.length === 0 ? (
+              <div className="flex flex-col items-center gap-3 rounded-xl border border-line bg-surface px-6 py-14 text-center">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-light text-accent">
+                  <Icon size="lg">search_off</Icon>
+                </span>
+                <p className="text-headline-sm text-ink">No products match these filters</p>
+                <p className="max-w-sm text-body-sm text-text-secondary">
+                  Try a different search term, or clear a department or filter.
+                </p>
+                <Button type="button" variant="secondary" className="mt-1" onClick={resetAll}>
+                  Reset filters
+                </Button>
+              </div>
+            ) : (
+              <>
+                <div
+                  className={
+                    density === "compact"
+                      ? "grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4"
+                      : "grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 xl:grid-cols-3"
+                  }
+                >
+                  {items.map((product) => (
+                    <ProductCard
+                      key={product.id}
+                      product={{
+                        id: product.id,
+                        name: product.name,
+                        price: product.price,
+                        image: product.images[0] ?? null,
+                        sellerName: product.seller?.fullName ?? null,
+                        sellerVerified: isVerifiedSeller(product.seller?.sellerStatus),
+                        status: product.status,
+                        stock: product.stock,
+                        ratingAvg: product.ratingAvg,
+                        ratingCount: product.ratingCount,
+                        freeShipping: product.freeShipping,
+                      }}
+                    />
+                  ))}
+                </div>
+
+                <Pagination
+                  page={page}
+                  totalPages={totalPages}
+                  total={total}
+                  count={items.length}
+                  onChange={changePage}
+                />
+              </>
+            )}
+          </div>
         </section>
       </div>
     </div>

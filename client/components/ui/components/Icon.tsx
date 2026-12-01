@@ -17,9 +17,19 @@ type Props = {
   children: ReactNode;
 } & HTMLAttributes<HTMLSpanElement>;
 
-export function Icon({ size = "md", filled = false, className = "", children, ...rest }: Props) {
+export function Icon({
+  size = "md",
+  filled = false,
+  className = "",
+  children,
+  ...rest
+}: Props) {
   return (
-    <span className={`material-symbols-outlined ${sizeClasses[size]}${filled ? " icon-filled" : ""}${className ? ` ${className}` : ""}`} {...rest}>
+    <span
+      aria-hidden="true"
+      className={`material-symbols-outlined ${sizeClasses[size]}${filled ? " icon-filled" : ""}${className ? ` ${className}` : ""}`}
+      {...rest}
+    >
       {children}
     </span>
   );

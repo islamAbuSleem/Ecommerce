@@ -29,16 +29,16 @@ export const ORDER_FILTERS: {
   label: string;
   match: (status: string) => boolean;
 }[] = [
-  { id: "all", label: "All Orders", match: () => true },
+  { id: "all", label: "All orders", match: () => true },
   {
     id: "to_ship",
-    label: "To Ship",
+    label: "To ship",
     match: (status) => {
       const key = normaliseStatus(status);
       return !DISPATCHED.has(key) && !CANCELLED.has(key);
     },
   },
-  { id: "in_transit", label: "In Transit", match: (status) => DISPATCHED.has(normaliseStatus(status)) },
+  { id: "in_transit", label: "In transit", match: (status) => DISPATCHED.has(normaliseStatus(status)) },
   { id: "delivered", label: "Delivered", match: (status) => normaliseStatus(status) === "delivered" },
   { id: "cancelled", label: "Cancelled", match: (status) => CANCELLED.has(normaliseStatus(status)) },
 ];
@@ -50,13 +50,13 @@ type StatusPill = { label: string; icon: string; chip: string };
  * on checkout; nothing advances it yet, so pills for later states would be fiction.
  */
 const KNOWN_PILLS: Record<string, StatusPill> = {
-  pending: { label: "Pending", icon: "hourglass_top", chip: "bg-surface-container-high text-on-surface" },
+  pending: { label: "Pending", icon: "schedule", chip: "bg-info-lightest text-info-foreground" },
 };
 
 const FALLBACK_PILL: StatusPill = {
   label: "Unknown",
   icon: "help",
-  chip: "bg-surface-container text-on-surface-variant",
+  chip: "bg-surface-secondary text-text-secondary",
 };
 
 export function statusPill(status: string): StatusPill {
@@ -135,21 +135,21 @@ export const SELLER_STATUS_COPY: Record<string, SellerStatusCopy> = {
     icon: "hourglass_top",
     chip: "bg-info-lightest text-info-foreground",
     title: "Your seller application is under review",
-    body: "A marketplace admin has to approve every studio before it can list work. You will be able to open your dashboard as soon as that is done. Nothing to do here in the meantime.",
+    body: "A marketplace admin has to approve every seller account before it can list products. Your seller dashboard opens as soon as that review is complete. There is nothing to do here in the meantime.",
   },
   rejected: {
     label: "Not approved",
     icon: "block",
     chip: "bg-error-container text-on-error-container",
     title: "Your seller application was not approved",
-    body: "An admin reviewed your application and turned it down. If you think that was a mistake, contact the marketplace team and ask for a re-review.",
+    body: "An admin reviewed your application and declined it. If you think that was a mistake, contact the marketplace team and ask for a re-review.",
   },
 };
 
 export const NEUTRAL_SELLER_STATUS_COPY: SellerStatusCopy = {
   label: "Not submitted",
   icon: "storefront",
-  chip: "bg-surface-container text-on-surface-variant",
+  chip: "bg-surface-secondary text-text-secondary",
   title: "You don't have a seller profile yet",
-  body: "Nothing is being reviewed at the moment. Apply to become a seller and your studio dashboard opens as soon as an admin approves the application.",
+  body: "Nothing is being reviewed at the moment. Apply to become a seller and your seller dashboard opens as soon as an admin approves the application.",
 };

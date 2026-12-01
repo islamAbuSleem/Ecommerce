@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { Icon } from "@/components/ui/components/Icon";
 import { AuthCard } from "./AuthCard";
 import { BrandPanel } from "./BrandPanel";
 import { AuthTabs } from "./AuthTabs";
@@ -11,9 +13,9 @@ export type AuthMode = "login" | "register";
 export type BrandCopy = {
   headline: string;
   subcopy: string;
-  quote: string;
-  name: string;
-  shop: string;
+  quote?: string;
+  name?: string;
+  shop?: string;
 };
 
 export type ModeCopy = {
@@ -35,32 +37,66 @@ export function AuthShell({ mode, onModeChange, brand, titles, helper, apiUrl, c
   const copy = titles[mode];
 
   return (
-    <div className="flex min-h-screen items-center justify-center">
-      <AuthCard layout="split" brandPanel={<BrandPanel brand={brand} />}>
-        <div className="flex flex-col gap-2 mb-6">
-          <div className="flex items-center justify-between">
-            <span className="text-headline-md text-on-surface">{copy.title}</span>
-            <span className="hidden lg:flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-label-sm">
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              v4.8 Portal
+    <div className="flex min-h-screen flex-col bg-paper">
+      <header className="border-b border-line bg-paper-bright">
+        <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <Link href="/" className="flex items-center gap-2.5">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-accent text-paper-bright">
+              <Icon size="sm">local_mall</Icon>
             </span>
+            <span className="font-display text-xl font-semibold tracking-tight text-ink">
+              Marketplace
+            </span>
+          </Link>
+          <Link
+            href="/products"
+            className="text-sm font-medium text-text-secondary transition-colors hover:text-ink"
+          >
+            Browse the catalog
+          </Link>
+        </div>
+      </header>
+
+      <main className="flex-1">
+        <AuthCard layout="split" brandPanel={<BrandPanel brand={brand} />}>
+          <div className="flex flex-col gap-2">
+            <h1 className="font-display text-headline-lg text-ink">{copy.title}</h1>
+            <p className="text-body-md text-text-secondary">{copy.subtitle}</p>
           </div>
-          <p className="text-body-md text-on-surface-variant">{copy.subtitle}</p>
+
+          <div className="mt-6">
+            <AuthTabs mode={mode} onModeChange={onModeChange} />
+          </div>
+
+          <div className="mt-6">
+            <SocialButtons apiUrl={apiUrl} />
+          </div>
+
+          <div className="my-6">
+            <AuthDivider />
+          </div>
+
+          {children}
+
+          <p className="mt-6 text-center text-body-sm text-text-secondary">{helper}</p>
+
+          <div className="mt-6">
+            <ArtisanBanner />
+          </div>
+          <EncryptionNote />
+        </AuthCard>
+      </main>
+
+      <footer className="border-t border-line bg-paper-bright">
+        <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-1 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <p className="text-body-sm text-text-secondary">
+            Multi-vendor commerce, clearly presented.
+          </p>
+          <p className="text-caption text-text-muted">
+            © {new Date().getFullYear()} Marketplace. All rights reserved.
+          </p>
         </div>
-
-        <AuthTabs mode={mode} onModeChange={onModeChange} />
-        <SocialButtons apiUrl={apiUrl} />
-        <AuthDivider />
-
-        {children}
-
-        <div className="mt-6 text-center">
-          <p className="text-body-sm text-on-surface-variant">{helper}</p>
-        </div>
-
-        <ArtisanBanner />
-        <EncryptionNote />
-      </AuthCard>
+      </footer>
     </div>
   );
 }

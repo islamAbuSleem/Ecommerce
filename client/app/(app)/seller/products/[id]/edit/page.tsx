@@ -11,29 +11,35 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
 
   return (
     <SellerGuard>
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 pb-16">
+      <div className="mx-auto w-full max-w-[1200px] px-4 pb-20 sm:px-6 lg:px-8">
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-1 overflow-x-auto py-4 text-caption text-on-surface-variant"
+          className="flex items-center gap-1.5 overflow-x-auto py-5 text-caption text-steel"
         >
           <Link
             href="/seller/dashboard"
-            className="whitespace-nowrap transition-colors hover:text-primary"
+            className="whitespace-nowrap transition-colors hover:text-accent"
           >
-            Seller Studio
+            Seller workspace
           </Link>
-          <Icon size="xs" className="text-outline-variant" aria-hidden="true">chevron_right</Icon>
-          <span className="whitespace-nowrap font-semibold text-on-surface">Edit product</span>
+          <Icon size="xs">chevron_right</Icon>
+          <span aria-current="page" className="whitespace-nowrap text-ink">
+            Edit product
+          </span>
         </nav>
 
-        <div className="flex flex-col gap-1 pb-4">
-          <h1 className="text-headline-lg text-on-surface tracking-tight">Edit listing</h1>
-          <p className="text-body-md text-on-surface-variant">
+        <header className="border-b border-line pb-6">
+          <h1 className="font-display text-headline-lg-mobile text-ink sm:text-headline-lg">
+            Edit product
+          </h1>
+          <p className="mt-2 max-w-2xl text-body-md text-text-secondary">
             Changes go live on the marketplace as soon as you save.
           </p>
-        </div>
+        </header>
 
-        <EditProductView key={id} id={id} />
+        <div className="mt-6">
+          <EditProductView key={id} id={id} />
+        </div>
       </div>
     </SellerGuard>
   );

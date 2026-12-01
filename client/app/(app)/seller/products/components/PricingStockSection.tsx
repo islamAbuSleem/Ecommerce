@@ -44,11 +44,11 @@ export function PricingStockSection({
     >
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="product-price" className="text-label-sm text-on-surface">
+          <label htmlFor="product-price" className="text-label-sm text-text-secondary">
             Listing price (USD)
           </label>
           <div className="relative flex items-center">
-            <span className="absolute left-3 text-label-md text-outline">$</span>
+            <span className="absolute left-3 text-body-md text-text-muted">$</span>
             <input
               id="product-price"
               type="number"
@@ -61,7 +61,7 @@ export function PricingStockSection({
               placeholder="0.00"
               aria-invalid={Boolean(errors.price)}
               aria-describedby={errors.price ? PRICING_ERROR_IDS.price : undefined}
-              className="h-11 w-full rounded-lg bg-surface-container-low pl-7 pr-3 text-headline-sm text-on-surface placeholder:text-outline-variant focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary/40 disabled:cursor-not-allowed"
+              className="h-11 w-full rounded-lg border border-line bg-surface pl-7 pr-3 text-headline-sm text-ink transition-colors placeholder:text-text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:bg-paper-warm"
             />
           </div>
           {errors.price && (
@@ -72,7 +72,7 @@ export function PricingStockSection({
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="product-stock" className="text-label-sm text-on-surface">
+          <label htmlFor="product-stock" className="text-label-sm text-text-secondary">
             Units in stock
           </label>
           <div className="relative flex items-center">
@@ -88,9 +88,9 @@ export function PricingStockSection({
               placeholder="0"
               aria-invalid={Boolean(errors.stock)}
               aria-describedby={errors.stock ? PRICING_ERROR_IDS.stock : undefined}
-              className="h-11 w-full rounded-lg bg-surface-container-low px-3 text-headline-sm text-on-surface placeholder:text-outline-variant focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary/40 disabled:cursor-not-allowed"
+              className="h-11 w-full rounded-lg border border-line bg-surface px-3 pr-14 text-headline-sm text-ink transition-colors placeholder:text-text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:bg-paper-warm"
             />
-            <span className="absolute right-3 text-caption text-outline">units</span>
+            <span className="absolute right-3 text-caption text-text-muted">units</span>
           </div>
           {errors.stock && (
             <span id={PRICING_ERROR_IDS.stock} role="alert" className="text-caption text-error">
@@ -100,7 +100,7 @@ export function PricingStockSection({
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-3 rounded-lg bg-surface-container-low p-3.5">
+      <div className="flex items-center justify-between gap-3 rounded-lg border border-line bg-surface p-3.5">
         <div className="flex items-center gap-2">
           <input
             id="product-free-shipping"
@@ -108,17 +108,19 @@ export function PricingStockSection({
             checked={freeShipping}
             onChange={(e) => onFreeShipping(e.target.checked)}
             disabled={disabled}
-            className="h-4 w-4 accent-primary"
+            className="h-4 w-4 accent-accent"
           />
-          <label htmlFor="product-free-shipping" className="text-body-md text-on-surface">
-            Free shipping
+          <label htmlFor="product-free-shipping" className="text-body-sm text-ink">
+            Offer free shipping
           </label>
         </div>
-        <Icon size="sm" className="text-secondary" aria-hidden="true">local_shipping</Icon>
+        <Icon size="sm" className="text-steel">
+          local_shipping
+        </Icon>
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="product-status" className="text-label-sm text-on-surface">
+        <label htmlFor="product-status" className="text-label-sm text-text-secondary">
           Listing status
         </label>
         <select
@@ -128,7 +130,7 @@ export function PricingStockSection({
           disabled={disabled}
           aria-invalid={Boolean(errors.status)}
           aria-describedby={errors.status ? PRICING_ERROR_IDS.status : undefined}
-          className="h-11 w-full rounded-lg bg-surface-container-low px-3.5 text-body-md text-on-surface focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary/40 disabled:cursor-not-allowed"
+          className="h-11 w-full cursor-pointer rounded-lg border border-line bg-surface px-3.5 text-body-md text-ink transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:bg-paper-warm"
         >
           {PRODUCT_STATUS_OPTIONS.map((option) => (
             <option key={option.id} value={option.id}>
@@ -136,10 +138,15 @@ export function PricingStockSection({
             </option>
           ))}
         </select>
-        {errors.status && (
+        {errors.status ? (
           <span id={PRICING_ERROR_IDS.status} role="alert" className="text-caption text-error">
             {errors.status}
           </span>
+        ) : (
+          <p className="text-caption text-text-muted">
+            Active listings are visible in the marketplace. Inactive listings keep their data but
+            stay hidden.
+          </p>
         )}
       </div>
     </FormSection>

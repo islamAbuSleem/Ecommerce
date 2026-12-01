@@ -40,8 +40,8 @@ type FieldErrors = {
 const EMPTY_ERRORS: FieldErrors = {};
 
 const SECTION_ANCHORS = [
-  { href: "#section-media", label: "Media" },
-  { href: "#section-essentials", label: "Basics" },
+  { href: "#section-media", label: "Images" },
+  { href: "#section-essentials", label: "Details" },
   { href: "#section-pricing", label: "Pricing & stock" },
 ];
 
@@ -108,19 +108,19 @@ export function ProductForm(props: Props) {
 
     const trimmedName = name.trim();
     if (trimmedName.length < MIN_NAME_LENGTH) {
-      next.name = `Give the piece a title of at least ${MIN_NAME_LENGTH} characters.`;
+      next.name = `Give the product a title of at least ${MIN_NAME_LENGTH} characters.`;
     } else if (trimmedName.length > MAX_NAME_LENGTH) {
       next.name = `Titles are capped at ${MAX_NAME_LENGTH} characters.`;
     }
 
-    if (!category) next.category = "Pick the directory this piece belongs in.";
+    if (!category) next.category = "Pick the category this product belongs in.";
     else if (!PRODUCT_CATEGORY_IDS.includes(category)) {
       next.category = "That category is not part of the marketplace taxonomy.";
     }
 
     const trimmedDescription = description.trim();
     if (trimmedDescription.length < MIN_DESCRIPTION_LENGTH) {
-      next.description = `Tell buyers about the piece in at least ${MIN_DESCRIPTION_LENGTH} characters.`;
+      next.description = `Tell buyers about the product in at least ${MIN_DESCRIPTION_LENGTH} characters.`;
     } else if (trimmedDescription.length > MAX_DESCRIPTION_LENGTH) {
       next.description = `Descriptions are capped at ${MAX_DESCRIPTION_LENGTH} characters.`;
     }
@@ -190,13 +190,13 @@ export function ProductForm(props: Props) {
     <form onSubmit={submit} noValidate className="flex flex-col gap-4 lg:gap-5">
       <nav
         aria-label="Form sections"
-        className="flex items-center gap-1.5 overflow-x-auto rounded-lg bg-surface-container-low px-1 py-1"
+        className="flex items-center gap-1 overflow-x-auto border-b border-line pb-3"
       >
         {SECTION_ANCHORS.map((anchor) => (
           <a
             key={anchor.href}
             href={anchor.href}
-            className="whitespace-nowrap rounded-full bg-surface-container-lowest px-3 py-1.5 text-label-sm text-on-surface-variant shadow-sm transition-colors hover:bg-surface-container"
+            className="whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-semibold text-text-secondary transition-colors hover:bg-paper-warm hover:text-ink"
           >
             {anchor.label}
           </a>
@@ -263,26 +263,26 @@ export function ProductForm(props: Props) {
         <p
           id={SUBMIT_ERROR_ID}
           role="alert"
-          className="rounded-lg bg-error-container px-3.5 py-2.5 text-body-sm text-on-error-container"
+          className="rounded-lg border border-error/40 bg-error-container px-3.5 py-2.5 text-body-sm text-on-error-container"
         >
           {submitError}
         </p>
       )}
 
-      <div className="sticky bottom-0 z-30 flex items-center gap-2 rounded-xl bg-surface-container-lowest/95 p-3 shadow-card backdrop-blur-lg">
+      <div className="sticky bottom-0 z-30 flex items-center gap-2 rounded-xl border border-line bg-surface p-3">
         <Link
           href="/seller/dashboard"
-          className="inline-flex items-center gap-1.5 rounded-lg bg-surface-container px-4 py-2.5 text-label-md text-on-surface transition-colors hover:bg-surface-container-high"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
         >
-          <Icon size="sm" aria-hidden="true">arrow_back</Icon>
+          <Icon size="sm">arrow_back</Icon>
           Cancel
         </Link>
         <button
           type="submit"
           disabled={submitting}
-          className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-label-md text-on-primary shadow-sm transition-colors hover:bg-primary-container disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-60"
         >
-          <Icon size="sm" aria-hidden="true">{submitting ? "progress_activity" : "check_circle"}</Icon>
+          <Icon size="sm">{submitting ? "progress_activity" : "check_circle"}</Icon>
           {submitting ? "Saving…" : isEdit ? "Save listing changes" : "Publish to marketplace"}
         </button>
       </div>
@@ -292,20 +292,20 @@ export function ProductForm(props: Props) {
 
 function RemovedListingState({ product }: { product: Product }) {
   return (
-    <div className="flex flex-col items-center gap-3 rounded-xl bg-surface-container-lowest p-10 text-center shadow-sm">
-      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-surface-container text-outline">
-        <Icon size="lg" aria-hidden="true">delete</Icon>
+    <div className="flex flex-col items-center gap-4 rounded-xl border border-line bg-surface px-6 py-12 text-center">
+      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-paper-warm text-steel">
+        <Icon size="lg">delete</Icon>
       </span>
-      <h2 className="text-headline-md text-on-surface">This listing was removed</h2>
-      <p className="max-w-md text-body-md text-on-surface-variant">
+      <h2 className="font-display text-headline-md text-ink">This listing was removed</h2>
+      <p className="max-w-md text-body-md text-text-secondary">
         {product.name} is no longer in your catalog and cannot be edited or published again. Create
-        a new listing if you want to sell this piece again.
+        a new listing if you want to sell this product again.
       </p>
       <Link
         href="/seller/dashboard"
-        className="mt-2 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-label-md text-on-primary shadow-sm transition-colors hover:bg-primary-container"
+        className="mt-2 inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark"
       >
-        <Icon size="sm" aria-hidden="true">arrow_back</Icon>
+        <Icon size="sm">arrow_back</Icon>
         Back to dashboard
       </Link>
     </div>

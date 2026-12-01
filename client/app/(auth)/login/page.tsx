@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import { Button } from "@/components/ui/components/Button";
 import { Input } from "@/components/ui/components/Input";
 import { AuthShell, type AuthMode } from "@/components/auth/components/AuthShell";
@@ -15,21 +14,19 @@ import { Icon } from "@/components/ui/components/Icon";
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000";
 
 const BRAND = {
-  headline: "Connecting discerning patrons with master makers and authenticated heritage studios worldwide.",
-  subcopy: "Every creation transacted through Aura carries cryptographic certificate of craft, studio origin audits, and multi-signature escrow clearance.",
-  quote: "Aura provided our 4th-generation atelier with direct global patrons, guaranteeing fair settlement before raw firing began.",
-  name: "Tatsuo Murata",
-  shop: "Murata Kiln, Kyoto",
+  headline: "One account for buying and selling on Marketplace.",
+  subcopy:
+    "Sign in to browse approved sellers, review your orders, and manage the products you list.",
 };
 
 const TITLES = {
   login: {
-    title: "Welcome to Aura",
-    subtitle: "Enter your credentials to access authenticated craft registries.",
+    title: "Sign in to Marketplace",
+    subtitle: "Use your account to buy from approved sellers and review your orders.",
   },
   register: {
-    title: "Join Aura",
-    subtitle: "Create your artisan or patron account to get started.",
+    title: "Create your account",
+    subtitle: "Buy from approved sellers, or register as a seller to list products.",
   },
 };
 
@@ -74,84 +71,144 @@ export default function LoginPage() {
   const helper =
     mode === "login" ? (
       <>
-        New to Aura?{" "}
-        <button type="button" onClick={() => setMode("register")} className="text-primary font-semibold hover:underline">
-          Create an artisan or patron account
+        New to Marketplace?{" "}
+        <button
+          type="button"
+          onClick={() => setMode("register")}
+          className="font-semibold text-accent hover:underline"
+        >
+          Create an account
         </button>
       </>
     ) : (
       <>
-        Already registered?{" "}
-        <Link href="/login" className="text-primary font-semibold hover:underline">
-          Sign in to your portal
-        </Link>
+        Already have an account?{" "}
+        <button
+          type="button"
+          onClick={() => setMode("login")}
+          className="font-semibold text-accent hover:underline"
+        >
+          Sign in
+        </button>
       </>
     );
 
   return (
     <AuthShell mode={mode} onModeChange={setMode} brand={BRAND} titles={TITLES} helper={helper} apiUrl={API_URL}>
       <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
-        {error && <p className="text-sm text-error">{error}</p>}
+        {error && (
+          <p
+            role="alert"
+            className="rounded-lg border border-error bg-error-container px-3 py-2 text-sm text-error"
+          >
+            {error}
+          </p>
+        )}
 
         {mode === "register" && (
-          <Input
-            label="Full Legal Name"
-            type="text"
-            placeholder="Alex Morgan"
-            value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
-            icon="badge"
-            iconPosition="right"
-            required
-          />
+          <div className="flex flex-col gap-1.5">
+            <label className="text-sm font-semibold text-ink" htmlFor="fullName">
+              Full name
+            </label>
+            <Input
+              id="fullName"
+              type="text"
+              placeholder="Alex Morgan"
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+              autoComplete="name"
+              required
+            />
+          </div>
         )}
 
         <EmailField
           value={email}
           onChange={setEmail}
-          placeholder="alex.morgan@domain.com"
+          placeholder="you@example.com"
         />
 
         <PasswordField
           value={password}
           onChange={setPassword}
-          placeholder="••••••••••••"
+          placeholder="At least 8 characters"
           minLength={8}
+          autoComplete={mode === "login" ? "current-password" : "new-password"}
           labelAction={
-            <Link href="#forgot" className="text-caption text-primary hover:underline" id="forgot-link">
-              Forgot password?
-            </Link>
+            <span className="text-caption text-text-secondary">At least 8 characters</span>
           }
         />
 
         {mode === "register" && (
-          <div className="flex items-center gap-2 pt-1">
-            <input
-              type="checkbox"
-              id="vendorCheck"
-              checked={isVendor}
-              onChange={(e) => setIsVendor(e.target.checked)}
-              className="w-4 h-4 rounded text-primary accent-primary bg-surface-container-low cursor-pointer"
-            />
-            <label htmlFor="vendorCheck" className="text-body-sm text-on-surface cursor-pointer select-none">
-              Register as an Aura Marketplace Vendor
-            </label>
-          </div>
+          <fieldset className="flex flex-col gap-2">
+            <legend className="text-sm font-semibold text-ink">Account type</legend>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <label
+                className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-colors ${
+                  !isVendor
+                    ? "border-accent bg-accent-light"
+                    : "border-line bg-surface hover:bg-surface-secondary"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="accountType"
+                  value="buyer"
+                  checked={!isVendor}
+                  onChange={() => setIsVendor(false)}
+                  className="mt-0.5 h-4 w-4 accent-accent"
+                />
+                <span className="min-w-0">
+                  <span className="block text-sm font-semibold text-ink">Buyer</span>
+                  <span className="mt-0.5 block text-caption text-text-secondary">
+                    Browse and purchase from sellers.
+                  </span>
+                </span>
+              </label>
+              <label
+                className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-colors ${
+                  isVendor
+                    ? "border-accent bg-accent-light"
+                    : "border-line bg-surface hover:bg-surface-secondary"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="accountType"
+                  value="seller"
+                  checked={isVendor}
+                  onChange={() => setIsVendor(true)}
+                  className="mt-0.5 h-4 w-4 accent-accent"
+                />
+                <span className="min-w-0">
+                  <span className="block text-sm font-semibold text-ink">Seller</span>
+                  <span className="mt-0.5 block text-caption text-text-secondary">
+                    List and sell products after approval.
+                  </span>
+                </span>
+              </label>
+            </div>
+            <p className="text-caption text-text-secondary">
+              Seller accounts are reviewed by an administrator before products can be listed.
+            </p>
+          </fieldset>
         )}
 
         <Button
           type="submit"
-          className="w-full mt-2"
+          className="mt-2 w-full"
           disabled={loading}
-          icon="arrow_forward"
+          icon={loading ? undefined : "arrow_forward"}
         >
           {loading ? (
-            <>
-              <Icon size="sm" className="animate-spin">progress_activity</Icon>
-              <span>Verifying Credentials...</span>
-            </>
+            <span className="inline-flex items-center gap-2">
+              <Icon size="sm" className="animate-spin">
+                progress_activity
+              </Icon>
+              <span>{mode === "login" ? "Signing in..." : "Creating account..."}</span>
+            </span>
           ) : (
-            <span>{mode === "login" ? "Sign In to Aura" : "Create Account"}</span>
+            <span>{mode === "login" ? "Sign in" : "Create account"}</span>
           )}
         </Button>
       </form>

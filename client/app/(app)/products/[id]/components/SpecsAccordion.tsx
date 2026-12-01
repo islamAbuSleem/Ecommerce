@@ -15,15 +15,15 @@ export function SpecsAccordion({ product }: { product: Product }) {
   }[] = [
     {
       id: "story",
-      title: "Technique & Story",
-      icon: "auto_stories",
+      title: "Description",
+      icon: "description",
       body: product.description ? (
-        <p className="text-body-sm text-on-surface-variant leading-relaxed">
+        <p className="pb-4 text-body-sm leading-relaxed text-text-secondary">
           {product.description}
         </p>
       ) : (
-        <p className="text-body-sm text-on-surface-variant leading-relaxed">
-          No story has been added for this piece yet.
+        <p className="pb-4 text-body-sm text-text-muted">
+          No description has been added for this item yet.
         </p>
       ),
     },
@@ -32,11 +32,14 @@ export function SpecsAccordion({ product }: { product: Product }) {
       title: "Specifications",
       icon: "list_alt",
       body: (
-        <dl className="divide-y divide-surface-container-high">
+        <dl className="pb-2">
           {rows.map(({ label, value }) => (
-            <div key={label} className="flex items-center justify-between gap-4 py-2.5">
-              <dt className="text-label-sm text-on-surface-variant">{label}</dt>
-              <dd className="text-body-sm text-on-surface text-right">{value}</dd>
+            <div
+              key={label}
+              className="flex items-center justify-between gap-4 border-t border-line-soft py-2.5"
+            >
+              <dt className="text-body-sm text-text-secondary">{label}</dt>
+              <dd className="text-body-sm font-semibold text-ink text-right">{value}</dd>
             </div>
           ))}
         </dl>
@@ -45,17 +48,15 @@ export function SpecsAccordion({ product }: { product: Product }) {
   ];
 
   return (
-    <section aria-label="Product details" className="lg:hidden mt-4 space-y-3">
+    <section aria-label="Product details" className="mt-6 border-t border-line lg:hidden">
       {sections.map(({ id, title, icon, body }, i) => (
-        <details
-          key={id}
-          open={i === 0}
-          className="bg-surface-container-lowest rounded-xl shadow-sm px-4 open:pb-4"
-        >
-          <summary className="flex items-center gap-2 py-3.5 text-label-md text-on-surface cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-            <Icon size="md" className="text-primary" aria-hidden="true">{icon}</Icon>
+        <details key={id} open={i === 0} className="border-b border-line">
+          <summary className="flex cursor-pointer list-none items-center gap-2 py-4 text-sm font-semibold text-ink [&::-webkit-details-marker]:hidden">
+            <Icon size="md" className="text-steel">
+              {icon}
+            </Icon>
             <span className="flex-1">{title}</span>
-            <Icon size="md" className="text-outline" aria-hidden="true">
+            <Icon size="md" className="text-steel">
               expand_more
             </Icon>
           </summary>

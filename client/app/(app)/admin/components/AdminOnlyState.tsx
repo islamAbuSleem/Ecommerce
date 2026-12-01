@@ -13,18 +13,20 @@ export function AdminOnlyState() {
     (user?.role ? ADMIN_SCOPE_COPY[user.role] : undefined) ?? NEUTRAL_ADMIN_SCOPE_COPY;
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 sm:px-6 py-16">
-      <div className="flex flex-col items-center gap-3 rounded-xl bg-surface-container-lowest p-10 text-center shadow-sm">
-        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-surface-container text-primary">
-          <Icon size="lg" aria-hidden="true">shield_person</Icon>
+    <div className="mx-auto w-full max-w-[720px] px-4 pb-20 pt-16 sm:px-6">
+      <div className="flex flex-col items-center gap-4 rounded-xl border border-line bg-surface px-6 py-12 text-center">
+        <span className="flex h-12 w-12 items-center justify-center rounded-lg border border-line bg-accent-light text-accent">
+          <Icon size="lg">shield_person</Icon>
         </span>
-        <h1 className="text-headline-md text-on-surface">{copy.title}</h1>
-        <p className="max-w-md text-body-md text-on-surface-variant">{copy.body}</p>
+        <div>
+          <h1 className="text-headline-md text-ink">{copy.title}</h1>
+          <p className="mx-auto mt-2 max-w-md text-body-sm text-text-secondary">{copy.body}</p>
+        </div>
         <Link
           href={user?.role === "seller" ? "/seller/dashboard" : "/products"}
-          className="mt-2 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-label-md text-on-primary shadow-sm transition-colors hover:bg-primary-container"
+          className="mt-1 inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
-          <Icon size="sm" aria-hidden="true">storefront</Icon>
+          <Icon size="sm">storefront</Icon>
           {user?.role === "seller" ? "Back to your studio" : "Back to the marketplace"}
         </Link>
       </div>

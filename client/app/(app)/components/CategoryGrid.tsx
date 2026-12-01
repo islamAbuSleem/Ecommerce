@@ -3,49 +3,59 @@ import { Icon } from "@/components/ui/components/Icon";
 
 // Static config mirroring the desktop mock taxonomy. Labels are the
 // category query values sent to /products (exact-match on the BE).
-const CATEGORIES: { label: string; icon: string }[] = [
-  { label: "Ceramics", icon: "coffee" },
-  { label: "Leather Goods", icon: "wallet" },
-  { label: "Desk Tech", icon: "keyboard" },
-  { label: "Studio Wood", icon: "chair" },
-  { label: "Fine Jewelry", icon: "diamond" },
-  { label: "Woven Textile", icon: "texture" },
+const DEPARTMENTS: { label: string; note: string }[] = [
+  { label: "Ceramics", note: "Tableware, vessels and small studio objects." },
+  { label: "Leather Goods", note: "Bags, wallets and everyday carry." },
+  { label: "Desk Tech", note: "Keyboards, stands and workspace tools." },
+  { label: "Studio Wood", note: "Furniture, boards and turned pieces." },
+  { label: "Fine Jewelry", note: "Rings, necklaces and small-batch pieces." },
+  { label: "Woven Textile", note: "Throws, cloth and woven home goods." },
 ];
 
 export function CategoryGrid() {
   return (
-    <section aria-label="Browse categories" className="w-full py-8">
-      <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-        <div>
-          <span className="mb-1 block text-label-sm font-semibold tracking-wider text-primary uppercase">
-            Artisanal Taxonomy
-          </span>
-          <h2 className="text-headline-lg text-on-surface">Explore Studios by Craft</h2>
-        </div>
+    <section aria-labelledby="departments-heading" className="py-10 lg:py-14">
+      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line pb-4">
+        <h2 id="departments-heading" className="text-headline-lg text-ink">
+          Shop by department
+        </h2>
         <Link
           href="/products"
-          className="flex items-center gap-1 text-label-md text-primary transition-colors hover:text-on-primary-fixed-variant"
+          className="inline-flex items-center gap-1 text-sm font-medium text-accent transition-colors hover:text-accent-dark"
         >
-          <span>View All Disciplines</span>
-          <Icon size="sm">chevron_right</Icon>
+          <span>All products</span>
+          <Icon size="sm">arrow_forward</Icon>
         </Link>
       </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        {CATEGORIES.map(({ label, icon }) => (
-          <Link
+      <ul className="grid grid-cols-1 md:grid-cols-2">
+        {DEPARTMENTS.map(({ label, note }, i) => (
+          <li
             key={label}
-            href={`/products?category=${encodeURIComponent(label)}`}
-            className="group flex flex-col items-center text-center rounded-2xl bg-surface-container-lowest p-5 shadow-sm transition-all hover:bg-surface-container-low hover:shadow-md"
+            className="border-b border-line md:[&:nth-child(odd)]:border-r"
           >
-            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-surface-container text-on-surface transition-colors group-hover:bg-primary group-hover:text-on-primary">
-              <Icon size="lg">{icon}</Icon>
-            </div>
-            <span className="text-headline-sm text-on-surface transition-colors group-hover:text-primary">
-              {label}
-            </span>
-          </Link>
+            <Link
+              href={`/products?category=${encodeURIComponent(label)}`}
+              className="group flex items-baseline gap-4 py-5 md:px-4"
+            >
+              <span className="w-7 shrink-0 text-label-sm text-steel tabular-nums">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-display text-headline-md text-ink transition-colors group-hover:text-accent">
+                  {label}
+                </span>
+                <span className="mt-1 block text-body-sm text-text-secondary">{note}</span>
+              </span>
+              <Icon
+                size="md"
+                className="shrink-0 text-steel transition-transform group-hover:translate-x-1 group-hover:text-accent"
+              >
+                arrow_forward
+              </Icon>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

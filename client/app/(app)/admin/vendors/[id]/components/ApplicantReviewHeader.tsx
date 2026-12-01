@@ -18,39 +18,39 @@ export function ApplicantReviewHeader({ application }: Props) {
   const name = applicantName(application);
 
   return (
-    <div className="flex flex-col gap-4 rounded-xl bg-surface-container-lowest p-4 shadow-sm lg:p-6">
+    <div className="rounded-xl border border-line bg-surface p-5 lg:p-6">
       <nav
         aria-label="Breadcrumb"
-        className="flex items-center gap-1 overflow-x-auto whitespace-nowrap text-label-sm text-on-surface-variant"
+        className="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap text-caption text-steel"
       >
-        <Link href="/admin/vendors" className="transition-colors hover:text-primary">
-          Admin console
+        <Link href="/admin/dashboard" className="transition-colors hover:text-accent">
+          Admin
         </Link>
-        <Icon size="xs" className="text-outline-variant" aria-hidden="true">chevron_right</Icon>
-        <Link href="/admin/vendors" className="transition-colors hover:text-primary">
+        <Icon size="xs">chevron_right</Icon>
+        <Link href="/admin/vendors" className="transition-colors hover:text-accent">
           Vendor approvals
         </Link>
-        <Icon size="xs" className="text-outline-variant" aria-hidden="true">chevron_right</Icon>
-        <span className="font-semibold text-on-surface">{name}</span>
+        <Icon size="xs">chevron_right</Icon>
+        <span aria-current="page" className="text-ink">
+          {name}
+        </span>
       </nav>
 
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-3">
           <span
             aria-hidden="true"
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-surface-container text-headline-sm text-primary lg:h-14 lg:w-14"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-line bg-accent-light text-headline-sm text-accent lg:h-14 lg:w-14"
           >
             {applicantInitials(name)}
           </span>
           <div className="min-w-0">
-            <h1 className="truncate text-headline-sm text-on-surface lg:text-headline-md">
-              {name}
-            </h1>
-            <p className="truncate text-caption text-on-surface-variant">
+            <h1 className="truncate text-headline-md text-ink">{name}</h1>
+            <p className="mt-1 truncate text-caption text-text-secondary">
               {application.email} · {applicationReference(application.id)} · applied{" "}
               {relativeTime(application.createdAt)}
             </p>
-            <p className="mt-0.5 truncate text-caption text-outline">
+            <p className="mt-0.5 truncate text-caption text-steel">
               {formatCount(application.productCount, "product", "products")} already listed
             </p>
           </div>

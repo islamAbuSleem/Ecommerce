@@ -2,20 +2,25 @@ import { Icon } from "@/components/ui/components/Icon";
 
 export function TrackingPlaceholder() {
   return (
-    <section className="mt-4 overflow-hidden rounded-xl bg-surface-container-lowest shadow-sm">
-      <div className="flex items-start gap-3 p-4">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-container text-outline">
+    <section
+      aria-labelledby="tracking-heading"
+      className="rounded-xl border border-line bg-paper-warm p-5"
+    >
+      <div className="flex items-start gap-3">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-steel">
           <Icon size="lg">local_shipping</Icon>
         </span>
-        <div className="min-w-0 flex-1">
-          <h2 className="text-headline-sm text-on-surface">Carrier tracking not set up yet</h2>
-          <p className="mt-1 text-body-sm text-on-surface-variant">
-            Your order is confirmed and awaiting dispatch. Live carrier tracking and delivery
-            milestones will appear here once shipping is integrated.
+        <div className="min-w-0">
+          <h2 id="tracking-heading" className="text-headline-sm text-ink">
+            Carrier tracking not set up yet
+          </h2>
+          <p className="mt-1.5 text-body-sm text-text-secondary">
+            This order is placed and stays Pending. Live carrier tracking and delivery milestones
+            will appear here once shipping is connected.
           </p>
-          <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-surface-container px-2.5 py-1 text-caption text-on-surface-variant">
-            <span className="h-1.5 w-1.5 rounded-full bg-outline" />
-            Tracking coming soon
+          <span className="mt-3 inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-2 py-1 text-caption text-steel">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-steel" />
+            Tracking not connected
           </span>
         </div>
       </div>

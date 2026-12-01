@@ -15,26 +15,29 @@ export function QuickSearchBar() {
   };
 
   return (
-    <form onSubmit={submit} className="flex items-center gap-2" role="search">
-      <div className="relative flex flex-1 items-center">
-        <Icon size="md" className="pointer-events-none absolute left-3 text-on-surface-variant">
+    <form onSubmit={submit} role="search" className="flex w-full flex-col gap-2 sm:flex-row">
+      <div className="relative flex-1">
+        <Icon
+          size="md"
+          className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-steel"
+        >
           search
         </Icon>
         <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search independent studios, artisans..."
-          aria-label="Search products"
-          className="h-11 w-full rounded-xl bg-surface-container-lowest py-2 pr-4 pl-10 text-body-md text-on-surface shadow-sm placeholder:text-outline focus:ring-2 focus:ring-primary/20 focus:outline-none"
+          placeholder="Search products, departments or sellers"
+          aria-label="Search products, departments or sellers"
+          className="h-14 w-full rounded-lg border border-line bg-paper-bright pr-4 pl-12 text-body-md text-ink placeholder:text-steel focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none"
         />
       </div>
       <button
         type="submit"
-        aria-label="Submit search"
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface-container-lowest text-on-surface shadow-sm transition-all hover:bg-surface-container-low active:scale-95"
+        className="inline-flex h-14 shrink-0 items-center justify-center gap-2 rounded-lg bg-accent px-6 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         <Icon size="md">search</Icon>
+        <span>Search</span>
       </button>
     </form>
   );

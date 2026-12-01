@@ -7,10 +7,10 @@ import { Icon } from "@/components/ui/components/Icon";
 // Text-only pills (no emojis). Labels map to client-side filters over the
 // top-rated feed so they stay functional without new BE query params.
 export const TRENDING_PILLS: { id: string; label: string }[] = [
-  { id: "all", label: "All Works" },
-  { id: "verified", label: "Verified Sellers" },
-  { id: "top-rated", label: "Top Rated 4.8+" },
-  { id: "shipping", label: "Free Shipping" },
+  { id: "all", label: "All items" },
+  { id: "verified", label: "Approved sellers" },
+  { id: "top-rated", label: "Top rated 4.8+" },
+  { id: "shipping", label: "Free shipping" },
 ];
 
 type Props = {
@@ -24,18 +24,21 @@ type Props = {
 
 export function TrendingSection({ products, loading, error, activePill, onPillChange, onRetry }: Props) {
   return (
-    <section aria-label="Trending artisanal works" className="w-full py-8">
-      <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <section aria-labelledby="selection-heading" className="py-10 lg:py-14">
+      <div className="mb-6 flex flex-col gap-4 border-b border-line pb-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <div className="mb-1 flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-secondary" />
-            <span className="text-label-sm font-semibold tracking-wider text-secondary uppercase">
-              Verified Provenance Catalog
-            </span>
-          </div>
-          <h2 className="text-headline-lg text-on-surface">Trending Artisanal Works</h2>
+          <h2 id="selection-heading" className="text-headline-lg text-ink">
+            Curated selection
+          </h2>
+          <p className="mt-2 max-w-xl text-body-sm text-text-secondary">
+            A rotating set of items from across the departments, ordered by buyer rating.
+          </p>
         </div>
-        <div className="flex items-center gap-2 overflow-x-auto pb-1">
+        <div
+          role="group"
+          aria-label="Filter the curated selection"
+          className="flex items-center gap-2 overflow-x-auto pb-1"
+        >
           {TRENDING_PILLS.map(({ id, label }) => {
             const active = activePill === id;
             return (
@@ -44,10 +47,10 @@ export function TrendingSection({ products, loading, error, activePill, onPillCh
                 type="button"
                 onClick={() => onPillChange(id)}
                 aria-pressed={active}
-                className={`rounded-full px-4 py-1.5 text-label-sm whitespace-nowrap transition-colors ${
+                className={`rounded-full border px-4 py-1.5 text-sm font-medium whitespace-nowrap transition-colors ${
                   active
-                    ? "bg-primary text-on-primary"
-                    : "bg-surface-container-lowest text-on-surface-variant hover:text-on-surface"
+                    ? "border-accent bg-accent text-paper-bright"
+                    : "border-line bg-paper-bright text-text-secondary hover:border-accent hover:text-ink"
                 }`}
               >
                 {label}
@@ -56,67 +59,86 @@ export function TrendingSection({ products, loading, error, activePill, onPillCh
           })}
         </div>
       </div>
-      {loading ? (
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" aria-label="Loading trending">
-          {Array.from({ length: 8 }).map((_, i) => (
-            <div key={i} className="flex flex-col rounded-xl bg-surface-container-lowest p-2.5 shadow-sm">
-              <div className="aspect-square w-full animate-pulse rounded-lg bg-surface-container-low" />
-              <div className="space-y-2 pt-2">
-                <div className="h-3 animate-pulse rounded bg-surface-container-low" />
-                <div className="h-3 w-2/3 animate-pulse rounded bg-surface-container-low" />
-                <div className="h-4 w-1/3 animate-pulse rounded bg-surface-container-low" />
+
+      <div aria-busy={loading}>
+        {loading ? (
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" aria-label="Loading the curated selection">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <div key={i} className="flex flex-col rounded-xl border border-line bg-paper-bright p-2.5">
+                <div className="aspect-square w-full animate-pulse rounded-lg bg-paper-warm" />
+                <div className="space-y-2 pt-2">
+                  <div className="h-3 animate-pulse rounded bg-paper-warm" />
+                  <div className="h-3 w-2/3 animate-pulse rounded bg-paper-warm" />
+                  <div className="h-4 w-1/3 animate-pulse rounded bg-paper-warm" />
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
-      ) : error ? (
-        <div className="flex flex-col items-center gap-3 rounded-xl bg-surface-container-lowest p-10 text-center shadow-sm">
-          <Icon size="xl" className="text-outline">error</Icon>
-          <p className="text-headline-sm text-on-surface">Could not load trending works</p>
-          <p className="text-body-sm text-on-surface-variant">{error}</p>
-          <button
-            type="button"
-            onClick={onRetry}
-            className="mt-1 rounded-lg bg-primary px-4 py-2 text-label-md text-on-primary transition-colors hover:bg-primary-container"
-          >
-            Try again
-          </button>
-        </div>
-      ) : products.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 rounded-xl bg-surface-container-lowest p-10 text-center shadow-sm">
-          <Icon size="xl" className="text-outline">search_off</Icon>
-          <p className="text-headline-sm text-on-surface">No trending works for this filter</p>
-          <p className="text-body-sm text-on-surface-variant">Try a different filter.</p>
-        </div>
-      ) : (
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {products.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={{
-                id: product.id,
-                name: product.name,
-                price: product.price,
-                image: product.images[0] ?? null,
-                sellerName: product.seller?.fullName ?? null,
-                sellerVerified: isVerifiedSeller(product.seller?.sellerStatus),
-                status: product.status,
-                stock: product.stock,
-                ratingAvg: product.ratingAvg,
-                ratingCount: product.ratingCount,
-                freeShipping: product.freeShipping,
-              }}
-            />
-          ))}
-        </div>
-      )}
-      <div className="mt-6 flex justify-center">
+            ))}
+          </div>
+        ) : error ? (
+          <div className="flex flex-col items-center gap-3 rounded-xl border border-line bg-paper-bright p-10 text-center">
+            <Icon size="xl" className="text-steel">
+              error
+            </Icon>
+            <p className="text-headline-sm text-ink">The catalog could not be loaded</p>
+            <p className="text-body-sm text-text-secondary">{error}</p>
+            <button
+              type="button"
+              onClick={onRetry}
+              className="mt-1 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark"
+            >
+              Try again
+            </button>
+          </div>
+        ) : products.length === 0 ? (
+          <div className="flex flex-col items-center gap-3 rounded-xl border border-line bg-paper-bright p-10 text-center">
+            <Icon size="xl" className="text-steel">
+              search_off
+            </Icon>
+            <p className="text-headline-sm text-ink">No items match this filter</p>
+            <p className="text-body-sm text-text-secondary">
+              Clear the filter to see the full selection.
+            </p>
+            <button
+              type="button"
+              onClick={() => onPillChange("all")}
+              className="mt-1 rounded-lg border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-surface-secondary"
+            >
+              Show all items
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {products.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={{
+                  id: product.id,
+                  name: product.name,
+                  price: product.price,
+                  image: product.images[0] ?? null,
+                  sellerName: product.seller?.fullName ?? null,
+                  sellerVerified: isVerifiedSeller(product.seller?.sellerStatus),
+                  status: product.status,
+                  stock: product.stock,
+                  ratingAvg: product.ratingAvg,
+                  ratingCount: product.ratingCount,
+                  freeShipping: product.freeShipping,
+                }}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="mt-8 flex justify-center">
         <Link
           href="/products?sort=rating"
-          className="inline-flex items-center gap-2 rounded-lg bg-surface-container-lowest px-5 py-2.5 text-label-md text-on-surface shadow-sm transition-colors hover:bg-surface-container"
+          className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-surface-secondary"
         >
-          <span>View all trending</span>
-          <Icon size="md">arrow_forward</Icon>
+          <span>See all products</span>
+          <Icon size="md" className="text-steel">
+            arrow_forward
+          </Icon>
         </Link>
       </div>
     </section>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/components/Button";
 import { Icon } from "@/components/ui/components/Icon";
 import { ApiError } from "@/services/api";
 import type { Product } from "@/services/products.service";
@@ -40,17 +41,19 @@ export function EditProductView({ id }: { id: string }) {
 
   if (notFound) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-xl bg-surface-container-lowest p-10 text-center shadow-sm">
-        <Icon size="xl" className="text-outline" aria-hidden="true">search_off</Icon>
-        <h1 className="text-headline-md text-on-surface">Listing not found</h1>
-        <p className="max-w-sm text-body-sm text-on-surface-variant">
+      <div className="flex flex-col items-center gap-4 rounded-xl border border-line bg-surface px-6 py-14 text-center">
+        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-light text-accent">
+          <Icon size="lg">search_off</Icon>
+        </span>
+        <h2 className="font-display text-headline-md text-ink">Listing not found</h2>
+        <p className="max-w-sm text-body-sm text-text-secondary">
           This product is no longer in your catalog, or the link is wrong.
         </p>
         <Link
           href="/seller/dashboard"
-          className="mt-1 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-label-md text-on-primary transition-colors hover:bg-primary-container"
+          className="mt-1 inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark"
         >
-          <Icon size="sm" aria-hidden="true">arrow_back</Icon>
+          <Icon size="sm">arrow_back</Icon>
           Back to dashboard
         </Link>
       </div>
@@ -59,32 +62,40 @@ export function EditProductView({ id }: { id: string }) {
 
   if (error) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-xl bg-surface-container-lowest p-10 text-center shadow-sm">
-        <Icon size="xl" className="text-outline" aria-hidden="true">error</Icon>
-        <h1 className="text-headline-md text-on-surface">Something went wrong</h1>
-        <p className="max-w-sm text-body-sm text-on-surface-variant">{error}</p>
-        <button
+      <div className="flex flex-col items-center gap-4 rounded-xl border border-line bg-surface px-6 py-14 text-center">
+        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-light text-accent">
+          <Icon size="lg">error</Icon>
+        </span>
+        <h2 className="font-display text-headline-md text-ink">Something went wrong</h2>
+        <p className="max-w-sm text-body-sm text-text-secondary">{error}</p>
+        <Button
           type="button"
+          variant="primary"
+          className="mt-1"
           onClick={() => {
             setNotFound(false);
             setError(null);
             setRetryKey((key) => key + 1);
           }}
-          className="mt-1 rounded-lg bg-primary px-4 py-2 text-label-md text-on-primary transition-colors hover:bg-primary-container"
         >
           Try again
-        </button>
+        </Button>
       </div>
     );
   }
 
   if (!product) {
     return (
-      <div className="flex flex-col gap-4" aria-label="Loading listing" aria-busy="true">
-        <div className="h-9 w-1/2 rounded-lg bg-surface-container-lowest animate-pulse" />
-        <div className="h-10 w-2/3 rounded-lg bg-surface-container-low animate-pulse" />
-        <div className="h-64 rounded-xl bg-surface-container-lowest animate-pulse" />
-        <div className="h-72 rounded-xl bg-surface-container-lowest animate-pulse" />
+      <div
+        role="status"
+        aria-label="Loading listing"
+        aria-busy="true"
+        className="flex flex-col gap-4"
+      >
+        <div className="h-9 w-1/2 animate-pulse rounded-lg bg-paper-warm" />
+        <div className="h-10 w-2/3 animate-pulse rounded-lg bg-paper-warm" />
+        <div className="h-64 animate-pulse rounded-xl border border-line bg-surface" />
+        <div className="h-72 animate-pulse rounded-xl border border-line bg-surface" />
       </div>
     );
   }

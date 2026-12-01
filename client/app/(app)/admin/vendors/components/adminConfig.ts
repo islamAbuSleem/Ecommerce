@@ -36,8 +36,8 @@ const SELLER_STATUS_PILLS: Record<string, StatusPill> = {
   pending: {
     label: "Pending approval",
     icon: "hourglass_top",
-    chip: "bg-tertiary-fixed text-on-tertiary-fixed-variant",
-    dot: "bg-tertiary",
+    chip: "bg-warning-lightest text-warning",
+    dot: "bg-warning",
   },
   approved: {
     label: "Approved",
@@ -54,7 +54,7 @@ const SELLER_STATUS_PILLS: Record<string, StatusPill> = {
 const NO_STATUS_PILL: StatusPill = {
   label: "No application",
   icon: "storefront",
-  chip: "bg-surface-container text-on-surface-variant",
+  chip: "bg-surface-secondary text-text-secondary",
 };
 
 export function sellerStatusPill(status: AdminSellerStatus | null): StatusPill {
@@ -71,12 +71,12 @@ const PRODUCT_STATUS_PILLS: Record<string, StatusPill> = {
   inactive: {
     label: "Hidden",
     icon: "visibility_off",
-    chip: "bg-surface-container text-on-surface-variant",
+    chip: "bg-surface-secondary text-text-secondary",
   },
   deleted: {
     label: "Deleted",
     icon: "delete",
-    chip: "bg-error-container/50 text-on-error-container",
+    chip: "bg-error-container text-on-error-container",
   },
 };
 
@@ -85,7 +85,7 @@ export function productStatusPill(status: string): StatusPill {
     PRODUCT_STATUS_PILLS[normaliseSellerStatus(status)] ?? {
       label: "Unknown",
       icon: "help",
-      chip: "bg-surface-container text-on-surface-variant",
+      chip: "bg-surface-secondary text-text-secondary",
     }
   );
 }
@@ -137,19 +137,19 @@ export const NEUTRAL_ADMIN_SCOPE_COPY: AdminScopeCopy = {
 };
 
 /**
- * Design sections that would need a provider Aura has not integrated. Rendering them as
- * live checks would be fiction, so each one is listed here as plainly unavailable.
+ * Design sections that would need a provider the platform has not integrated. Rendering
+ * them as live checks would be fiction, so each one is listed here as plainly unavailable.
  */
 export const UNAVAILABLE_SECTIONS: { icon: string; title: string; body: string }[] = [
   {
     icon: "verified_user",
     title: "Identity & compliance checks",
-    body: "Tax-ID, business-registration, bank-account and product-certification lookups all need verification providers Aura has not integrated. No check has been run on this application.",
+    body: "Tax-ID, business-registration, bank-account and product-certification lookups all need verification providers Marketplace has not integrated. No check has been run on this application.",
   },
   {
     icon: "percent",
     title: "Commercial terms & take-rate",
-    body: "Aura has no commission engine yet, so there is no fee tier, take-rate, escrow window or listing quota to set. Sellers are not charged on a sale today.",
+    body: "Marketplace has no per-seller fee tier, take-rate override, escrow window or listing quota to configure. Commission is calculated per order at the platform rate, not from this application.",
   },
   {
     icon: "folder_open",
@@ -282,14 +282,14 @@ export function reviewOutcomeCopy(decision: AdminDecision): {
     return {
       title: "Approved and saved",
       icon: "check_circle",
-      tone: "bg-success-lightest text-success-foreground",
-      body: "The account is now a seller and its dashboard is open. No onboarding email was sent — Aura has no email pipeline yet.",
+      tone: "border border-success-light bg-success-lightest text-success-foreground",
+      body: "The account is now a seller and its dashboard is open. No onboarding email was sent — Marketplace has no email pipeline yet.",
     };
   }
   return {
     title: "Declined and saved",
     icon: "block",
-    tone: "bg-error-container text-on-error-container",
-    body: "The account keeps the seller role but stays locked out of the seller dashboard. Their existing listings stay on the marketplace. No email was sent — Aura has no email pipeline yet.",
+    tone: "border border-error-container bg-error-container/60 text-on-error-container",
+    body: "The account keeps the seller role but stays locked out of the seller dashboard. Their existing listings stay on the marketplace. No email was sent — Marketplace has no email pipeline yet.",
   };
 }

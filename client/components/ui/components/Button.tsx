@@ -1,4 +1,5 @@
 import { Icon } from "@/components/ui/components/Icon";
+
 type Variant = "primary" | "secondary" | "ghost" | "social";
 
 type Props = {
@@ -10,13 +11,13 @@ type Props = {
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-primary hover:bg-primary-container text-on-primary rounded-lg font-label-md shadow-md active:scale-[0.98]",
+    "bg-accent text-paper-bright hover:bg-accent-dark shadow-card",
   secondary:
-    "bg-surface border border-border text-text-primary hover:bg-surface-secondary cursor-pointer",
+    "border border-line bg-surface text-ink hover:bg-surface-secondary",
   ghost:
-    "bg-transparent text-text-secondary hover:bg-surface-secondary cursor-pointer",
+    "bg-transparent text-text-secondary hover:bg-surface-secondary hover:text-ink",
   social:
-    "bg-surface-container-lowest hover:bg-surface-container text-on-surface rounded-lg shadow-sm",
+    "border border-line bg-surface text-ink hover:bg-surface-secondary shadow-card",
 };
 
 export function Button({
@@ -28,7 +29,7 @@ export function Button({
 }: Props) {
   return (
     <button
-      className={`inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 ${variantClasses[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 ${variantClasses[variant]} ${className}`}
       {...rest}
     >
       {children}

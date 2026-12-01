@@ -56,77 +56,93 @@ export function ProductDetail({ id }: { id: string }) {
     setIsNotFound(false);
     setRetryKey((k) => k + 1);
   };
+
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 pb-28 lg:pb-16">
-      {/* Breadcrumb (desktop) */}
+    <div className="mx-auto w-full max-w-[1440px] px-4 pb-28 sm:px-6 lg:px-8 lg:pb-16">
       <nav
         aria-label="Breadcrumb"
-        className="hidden lg:flex items-center gap-1 py-4 text-caption text-on-surface-variant overflow-x-auto whitespace-nowrap"
+        className="hidden items-center gap-1 overflow-x-auto py-4 text-caption whitespace-nowrap text-text-secondary lg:flex"
       >
-        <Link href="/" className="hover:text-primary transition-colors">
+        <Link href="/" className="transition-colors hover:text-accent">
           Home
         </Link>
-        <Icon size="xs" className="text-outline">chevron_right</Icon>
-        <Link href="/products" className="hover:text-primary transition-colors">
-          Explore
+        <Icon size="xs" className="text-steel">
+          chevron_right
+        </Icon>
+        <Link href="/products" className="transition-colors hover:text-accent">
+          Products
         </Link>
-        <Icon size="xs" className="text-outline">chevron_right</Icon>
-        <span className="text-on-surface font-semibold truncate">
-          {product?.name ?? "Loading…"}
-        </span>
+        <Icon size="xs" className="text-steel">
+          chevron_right
+        </Icon>
+        <span className="truncate font-semibold text-ink">{product?.name ?? "Loading…"}</span>
       </nav>
 
-      {/* Mobile back link */}
       <Link
         href="/products"
-        className="lg:hidden inline-flex items-center gap-1 py-3 text-label-sm text-on-surface-variant hover:text-on-surface transition-colors"
+        className="inline-flex items-center gap-1 py-3 text-sm font-medium text-text-secondary transition-colors hover:text-ink lg:hidden"
       >
-        <Icon size="md">arrow_back</Icon>
-        Back to results
+        <Icon size="md" className="text-steel">
+          arrow_back
+        </Icon>
+        Back to products
       </Link>
 
       {!product && !error && !isNotFound ? (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" aria-label="Loading product">
+        <div
+          className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-10"
+          role="status"
+          aria-label="Loading product"
+          aria-busy="true"
+        >
           <div className="lg:col-span-7">
-            <div className="aspect-square rounded-xl bg-surface-container-lowest shadow-sm animate-pulse" />
-            <div className="grid grid-cols-4 gap-2 mt-3">
+            <div className="aspect-square animate-pulse rounded-xl border border-line bg-paper-warm" />
+            <div className="mt-3 grid grid-cols-4 gap-2">
               {Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="aspect-square rounded-lg bg-surface-container-lowest shadow-sm animate-pulse" />
+                <div
+                  key={i}
+                  className="aspect-square animate-pulse rounded-lg border border-line bg-paper-warm"
+                />
               ))}
             </div>
           </div>
-          <div className="lg:col-span-5 bg-surface-container-lowest rounded-xl shadow-sm p-6 space-y-4">
-            <div className="h-5 rounded bg-surface-container-low animate-pulse" />
-            <div className="h-5 w-2/3 rounded bg-surface-container-low animate-pulse" />
-            <div className="h-8 w-1/3 rounded bg-surface-container-low animate-pulse" />
-            <div className="h-11 rounded-lg bg-surface-container-low animate-pulse" />
+          <div className="space-y-4 rounded-xl border border-line bg-surface p-5 lg:col-span-5 sm:p-6">
+            <div className="h-4 w-1/3 animate-pulse rounded bg-paper-warm" />
+            <div className="h-6 animate-pulse rounded bg-paper-warm" />
+            <div className="h-6 w-2/3 animate-pulse rounded bg-paper-warm" />
+            <div className="h-9 w-1/3 animate-pulse rounded bg-paper-warm" />
+            <div className="h-12 animate-pulse rounded-lg bg-paper-warm" />
           </div>
         </div>
       ) : !product && (error || isNotFound) ? (
         isNotFound ? (
-          <div className="flex flex-col items-center gap-3 bg-surface-container-lowest rounded-xl shadow-sm p-10 text-center max-w-lg mx-auto">
-            <Icon size="xl" className="text-outline">search_off</Icon>
-            <p className="text-headline-md text-on-surface">Product not found</p>
-            <p className="text-body-sm text-on-surface-variant">
+          <div className="mx-auto flex max-w-lg flex-col items-center gap-3 rounded-xl border border-line bg-surface p-10 text-center">
+            <Icon size="xl" className="text-steel">
+              search_off
+            </Icon>
+            <p className="font-display text-headline-md text-ink">Product not found</p>
+            <p className="text-body-sm text-text-secondary">
               This listing may have been removed or the link is incorrect.
             </p>
             <Link
               href="/products"
-              className="mt-1 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-on-primary text-label-md hover:bg-primary-container transition-colors"
+              className="mt-1 inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <Icon size="md">arrow_back</Icon>
               Back to products
             </Link>
           </div>
         ) : (
-          <div className="flex flex-col items-center gap-3 bg-surface-container-lowest rounded-xl shadow-sm p-10 text-center max-w-lg mx-auto">
-            <Icon size="xl" className="text-outline">error</Icon>
-            <p className="text-headline-md text-on-surface">Something went wrong</p>
-            <p className="text-body-sm text-on-surface-variant">{error}</p>
+          <div className="mx-auto flex max-w-lg flex-col items-center gap-3 rounded-xl border border-line bg-surface p-10 text-center">
+            <Icon size="xl" className="text-steel">
+              error
+            </Icon>
+            <p className="font-display text-headline-md text-ink">Something went wrong</p>
+            <p className="text-body-sm text-text-secondary">{error}</p>
             <button
               type="button"
               onClick={retry}
-              className="mt-1 px-4 py-2 rounded-lg bg-primary text-on-primary text-label-md hover:bg-primary-container transition-colors"
+              className="mt-1 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Try again
             </button>
@@ -134,59 +150,43 @@ export function ProductDetail({ id }: { id: string }) {
         )
       ) : product ? (
         <>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* Gallery */}
+          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-7">
               <Gallery images={product.images} name={product.name} />
             </div>
 
-            {/* Info + buy box */}
-            <div className="lg:col-span-5 flex flex-col gap-4">
+            <div className="flex flex-col gap-4 lg:col-span-5">
               <BuyBox product={product} quantity={quantity} setQuantity={setQuantity} />
-
               <SellerBanner product={product} />
-
-              {product.description && (
-                <div className="bg-surface-container-lowest rounded-xl p-5 shadow-sm space-y-2">
-                  <h2 className="text-label-md text-on-surface">About this piece</h2>
-                  <p className="text-body-sm text-on-surface-variant leading-relaxed">{product.description}</p>
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    <span className="inline-flex items-center gap-1 bg-surface-container-low text-on-surface-variant px-2.5 py-1 rounded-full text-label-sm">
-                      <Icon size="sm" className="text-primary">category</Icon>
-                      {product.category}
-                    </span>
-                  </div>
-                </div>
-              )}
             </div>
           </div>
 
-          {/* Narrative tabs (desktop) + accordion (mobile) */}
-          <div className="mt-6">
+          <div className="mt-8">
             <ProductTabs product={product} />
             <SpecsAccordion product={product} />
           </div>
 
-          {/* Sticky mobile purchase bar */}
-          <div className="lg:hidden sticky bottom-0 z-40 bg-surface-container-lowest/95 backdrop-blur-xl shadow-card">
-            <div className="px-4 py-3 flex items-center gap-3">
-              <div className="flex items-center rounded-lg bg-surface-container-low p-1">
+          <div className="sticky bottom-0 z-40 mt-6 border-t border-line bg-paper-bright py-3 lg:hidden">
+            <div className="flex items-center gap-3">
+              <div className="inline-flex items-center rounded-lg border border-line bg-surface">
                 <button
                   type="button"
                   aria-label="Decrease quantity"
-                  disabled={product.stock <= 0}
+                  disabled={!inStock || quantity <= 1}
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  className="w-8 h-8 rounded-md flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors disabled:opacity-40"
+                  className="flex h-11 w-9 items-center justify-center rounded-l-lg text-ink transition-colors hover:bg-surface-secondary disabled:opacity-40"
                 >
                   <Icon size="md">remove</Icon>
                 </button>
-                <span className="w-8 text-center text-label-md text-on-surface select-none">{quantity}</span>
+                <span className="w-8 text-center text-label-md text-ink tabular-nums">
+                  {quantity}
+                </span>
                 <button
                   type="button"
                   aria-label="Increase quantity"
-                  disabled={product.stock <= 0 || quantity >= product.stock}
+                  disabled={!inStock || quantity >= product.stock}
                   onClick={() => setQuantity((q) => Math.min(product.stock, q + 1))}
-                  className="w-8 h-8 rounded-md flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors disabled:opacity-40"
+                  className="flex h-11 w-9 items-center justify-center rounded-r-lg text-ink transition-colors hover:bg-surface-secondary disabled:opacity-40"
                 >
                   <Icon size="md">add</Icon>
                 </button>
@@ -197,7 +197,7 @@ export function ProductDetail({ id }: { id: string }) {
                 onClick={() => {
                   if (product) void add(product.id, quantity).then(() => router.push("/checkout"));
                 }}
-                className="flex-1 h-11 px-4 rounded-lg bg-primary text-on-primary text-label-md flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98] disabled:opacity-50"
+                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-accent px-4 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Icon size="md">shopping_bag</Icon>
                 <span>Add to Cart</span>

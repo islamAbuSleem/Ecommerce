@@ -3,8 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { productsService, type Product } from "@/services/products.service";
 import { isVerifiedSeller } from "@/components/products/sellers";
-import { QuickSearchBar } from "./components/QuickSearchBar";
-import { Hero } from "./components/Hero";
+import { Hero, type HeroFeatured } from "./components/Hero";
 import { TrustRibbon } from "./components/TrustRibbon";
 import { CategoryGrid } from "./components/CategoryGrid";
 import { TrendingSection } from "./components/TrendingSection";
@@ -22,7 +21,7 @@ function deriveSpotlight(items: Product[]): SpotlightSeller | null {
   const groups = new Map<string, { name: string; verified: boolean; ratings: number[]; count: number }>();
   for (const item of items) {
     const key = item.seller?.id ?? `name:${item.seller?.fullName ?? "independent"}`;
-    const name = item.seller?.fullName ?? "Independent maker";
+    const name = item.seller?.fullName ?? "Independent seller";
     const entry = groups.get(key) ?? {
       name,
       verified: false,
@@ -55,6 +54,20 @@ function deriveSpotlight(items: Product[]): SpotlightSeller | null {
     productCount: bestCount,
     avgRating: avg,
     initials: initialsFor(best.name),
+  };
+}
+
+function toHeroFeatured(item: Product): HeroFeatured {
+  return {
+    id: item.id,
+    name: item.name,
+    category: item.category,
+    price: item.price,
+    image: item.images[0] ?? null,
+    sellerName: item.seller?.fullName ?? null,
+    sellerVerified: isVerifiedSeller(item.seller?.sellerStatus),
+    stock: item.stock,
+    freeShipping: item.freeShipping,
   };
 }
 
@@ -99,39 +112,29 @@ export default function Home() {
   }, [items, activePill]);
 
   const spotlight = useMemo(() => deriveSpotlight(items), [items]);
+  const featured = useMemo(() => (items[0] ? toHeroFeatured(items[0]) : null), [items]);
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6">
+    <div className="mx-auto w-full max-w-[1440px] px-4 pb-16 sm:px-6 lg:px-8">
       <div className="pt-4 lg:pt-6">
-        <QuickSearchBar />
-      </div>
-      <div className="mt-4">
-        <Hero />
+        <Hero featured={featured} loading={loading} />
       </div>
       <TrustRibbon />
       <CategoryGrid />
-      <div className="rounded-2xl bg-surface-container-low px-4 py-2 sm:px-6">
-        <TrendingSection
-          products={filtered}
-          loading={loading}
-          error={error}
-          activePill={activePill}
-          onPillChange={setActivePill}
-          onRetry={() => {
-            setLoading(true);
-            setError(null);
-            setRetryKey((k) => k + 1);
-          }}
-        />
-      </div>
-      {spotlight && (
-        <div className="mt-8">
-          <VendorSpotlight seller={spotlight} />
-        </div>
-      )}
-      <div className="mt-8">
-        <TrustBar />
-      </div>
+      <TrendingSection
+        products={filtered}
+        loading={loading}
+        error={error}
+        activePill={activePill}
+        onPillChange={setActivePill}
+        onRetry={() => {
+          setLoading(true);
+          setError(null);
+          setRetryKey((k) => k + 1);
+        }}
+      />
+      {spotlight && <VendorSpotlight seller={spotlight} />}
+      <TrustBar />
     </div>
   );
 }

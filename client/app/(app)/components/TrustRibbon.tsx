@@ -1,49 +1,37 @@
-import { Icon } from "@/components/ui/components/Icon";
-const RIBBON: { icon: string; title: string; sub: string; tile: string }[] = [
+const STEPS: { index: string; title: string; copy: string }[] = [
   {
-    icon: "payments",
-    title: "100% Maker Share",
-    sub: "No predatory cuts or hidden cuts",
-    tile: "bg-primary-fixed",
+    index: "01",
+    title: "Search the catalog",
+    copy: "One search across every department and every seller.",
   },
   {
-    icon: "eco",
-    title: "Carbon-Neutral",
-    sub: "Eco-conscious protective boxing",
-    tile: "bg-secondary-fixed",
+    index: "02",
+    title: "Compare real listings",
+    copy: "The seller, the price and the stock are shown on each item.",
   },
   {
-    icon: "verified",
-    title: "Studio Provenance",
-    sub: "Serialized artisanal authentication",
-    tile: "bg-tertiary-fixed",
-  },
-  {
-    icon: "shield_with_heart",
-    title: "Escrow Security",
-    sub: "Funds release upon safe arrival",
-    tile: "bg-surface-container",
+    index: "03",
+    title: "Check out once",
+    copy: "Items from several sellers go into a single order.",
   },
 ];
 
 export function TrustRibbon() {
   return (
-    <section aria-label="Marketplace values" className="w-full bg-surface-container-lowest py-6 px-4 sm:px-6 mt-8 rounded-2xl">
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-        {RIBBON.map(({ icon, title, sub, tile }) => (
-          <div key={title} className="flex items-center gap-3 rounded-xl p-2">
-            <div
-              className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-primary ${tile}`}
-            >
-              <Icon size="lg">{icon}</Icon>
-            </div>
+    <section aria-label="How the directory works" className="mt-8 border-y border-line bg-line">
+      <ul className="grid grid-cols-1 gap-px sm:grid-cols-3">
+        {STEPS.map(({ index, title, copy }) => (
+          <li key={index} className="flex items-start gap-4 bg-paper-bright px-4 py-5 sm:px-6">
+            <span className="shrink-0 font-display text-headline-md text-steel tabular-nums">
+              {index}
+            </span>
             <div className="min-w-0">
-              <span className="block text-headline-sm text-on-surface">{title}</span>
-              <span className="block truncate text-caption text-on-surface-variant">{sub}</span>
+              <span className="block text-headline-sm text-ink">{title}</span>
+              <span className="mt-1 block text-body-sm text-text-secondary">{copy}</span>
             </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

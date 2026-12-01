@@ -8,26 +8,32 @@ import { ProductForm } from "../components/ProductForm";
 export default function NewProductPage() {
   return (
     <SellerGuard>
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 pb-16">
+      <div className="mx-auto w-full max-w-[1200px] px-4 pb-20 sm:px-6 lg:px-8">
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-1 overflow-x-auto py-4 text-caption text-on-surface-variant"
+          className="flex items-center gap-1.5 overflow-x-auto py-5 text-caption text-steel"
         >
-          <Link href="/seller/dashboard" className="whitespace-nowrap transition-colors hover:text-primary">
-            Seller Studio
+          <Link href="/seller/dashboard" className="whitespace-nowrap transition-colors hover:text-accent">
+            Seller workspace
           </Link>
-          <Icon size="xs" className="text-outline-variant" aria-hidden="true">chevron_right</Icon>
-          <span className="whitespace-nowrap font-semibold text-on-surface">New product</span>
+          <Icon size="xs">chevron_right</Icon>
+          <span aria-current="page" className="whitespace-nowrap text-ink">
+            New product
+          </span>
         </nav>
 
-        <div className="flex flex-col gap-1 pb-4">
-          <h1 className="text-headline-lg text-on-surface tracking-tight">List a new piece</h1>
-          <p className="text-body-md text-on-surface-variant">
-            Everything below becomes the public listing. Images are hosted URLs for now.
+        <header className="border-b border-line pb-6">
+          <h1 className="font-display text-headline-lg-mobile text-ink sm:text-headline-lg">
+            Add a new product
+          </h1>
+          <p className="mt-2 max-w-2xl text-body-md text-text-secondary">
+            These details become your public listing. Product images are added as hosted URLs.
           </p>
-        </div>
+        </header>
 
-        <ProductForm mode="create" />
+        <div className="mt-6">
+          <ProductForm mode="create" />
+        </div>
       </div>
     </SellerGuard>
   );

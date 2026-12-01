@@ -24,25 +24,24 @@ export function OrdersPanel({ orders, total, statusCounts }: Props) {
   }, [filter, orders]);
 
   return (
-    <section className="flex flex-col overflow-hidden rounded-xl bg-surface-container-lowest shadow-sm">
-      <div className="p-5 pb-0 lg:p-6 lg:pb-0">
-        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-          <div className="min-w-0">
-            <h2 className="text-headline-sm text-on-surface">Order fulfillment queue</h2>
-            <p className="text-body-sm text-on-surface-variant">
-              Purchases that need your packaging and dispatch. Each amount is your share of the
-              order, not the buyer&apos;s full total.
-            </p>
-          </div>
-          <span className="shrink-0 text-label-sm text-on-surface-variant">
-            {formatCount(total, "order", "orders")}
-          </span>
-        </div>
+    <section className="overflow-hidden rounded-xl border border-line bg-surface">
+      <div className="flex items-baseline justify-between gap-3 border-b border-line bg-paper-warm px-5 py-3">
+        <h2 className="text-headline-sm text-ink">Order queue</h2>
+        <span className="text-caption text-steel">
+          {formatCount(total, "order", "orders")}
+        </span>
+      </div>
+
+      <div className="border-b border-line px-5 pb-4 pt-4">
+        <p className="text-body-sm text-text-secondary">
+          Purchases that need your packaging and dispatch. Each amount is your share of the order,
+          not the buyer&apos;s full total.
+        </p>
 
         <div
           role="group"
           aria-label="Filter orders by status"
-          className="flex items-center gap-2 overflow-x-auto pb-3"
+          className="mt-3 flex items-center gap-2 overflow-x-auto pb-1"
         >
           {ORDER_FILTERS.map((entry) => {
             const active = filter === entry.id;
@@ -52,16 +51,16 @@ export function OrdersPanel({ orders, total, statusCounts }: Props) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilter(entry.id)}
-                className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 py-1.5 text-label-sm transition-all ${
+                className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   active
-                    ? "bg-primary text-on-primary shadow-sm"
-                    : "bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                    ? "border-accent bg-accent text-paper-bright"
+                    : "border-line bg-surface text-text-secondary hover:border-accent hover:text-accent"
                 }`}
               >
                 {entry.label}
                 <span
-                  className={`rounded-full px-1.5 text-[10px] font-bold ${
-                    active ? "bg-on-primary/20" : "bg-surface-container"
+                  className={`rounded-full px-1.5 text-[10px] font-bold leading-4 ${
+                    active ? "bg-paper-bright/20 text-paper-bright" : "bg-paper-warm text-steel"
                   }`}
                 >
                   {filterCount(statusCounts, entry.id)}
@@ -73,17 +72,19 @@ export function OrdersPanel({ orders, total, statusCounts }: Props) {
       </div>
 
       {visible.length === 0 ? (
-        <div className="flex flex-col items-center gap-2 px-5 pb-8 pt-4 text-center lg:px-6">
-          <Icon size="lg" className="text-outline" aria-hidden="true">receipt_long</Icon>
-          <p className="text-body-sm text-on-surface-variant">
+        <div className="flex flex-col items-center gap-3 px-6 py-12 text-center">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-light text-accent">
+            <Icon size="lg">receipt_long</Icon>
+          </span>
+          <p className="text-body-sm text-text-secondary">
             {total === 0
-              ? "No orders yet. They will show up here as soon as a buyer checks out."
-              : "No orders in this status right now."}
+              ? "No orders yet. They appear here as soon as a buyer checks out."
+              : "No orders match this status right now."}
           </p>
         </div>
       ) : (
         <>
-          <ul className="flex flex-col gap-3 p-4 lg:hidden">
+          <ul className="divide-y divide-line-soft lg:hidden">
             {visible.map((order) => (
               <OrderCard key={order.id} order={order} />
             ))}
@@ -94,11 +95,10 @@ export function OrdersPanel({ orders, total, statusCounts }: Props) {
         </>
       )}
 
-      <div className="mt-auto flex items-center justify-between gap-2 bg-surface-container-low/30 px-4 py-3 lg:px-6">
-        <span className="text-caption text-on-surface-variant">
+      <div className="border-t border-line px-5 py-3">
+        <span className="text-caption text-steel">
           Showing {visible.length} of {total} orders
         </span>
-        <span className="text-caption text-outline">Print labels and packing slips coming soon</span>
       </div>
     </section>
   );

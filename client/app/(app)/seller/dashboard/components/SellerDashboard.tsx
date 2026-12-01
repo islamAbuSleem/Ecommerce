@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/components/Button";
 import { Icon } from "@/components/ui/components/Icon";
 import { ApiError } from "@/services/api";
 import {
@@ -108,34 +109,47 @@ export function SellerDashboard() {
   const toShipCount = filterCount(orders?.statusCounts, "to_ship");
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 pb-16">
-      <div className="flex flex-col gap-3 pt-4 lg:flex-row lg:items-start lg:justify-between lg:pt-0">
-        <StudioHeader />
+    <div className="mx-auto w-full max-w-[1200px] px-4 pb-20 sm:px-6 lg:px-8">
+      <StudioHeader />
+
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 className="text-headline-sm text-ink">Overview</h2>
+          <p className="mt-1 text-body-sm text-text-secondary">
+            Sales, listings and orders for the selected period.
+          </p>
+        </div>
         <DateRangeControl value={range} onChange={changeRange} />
       </div>
 
       {ordersError ? (
-        <div className="mt-4 flex flex-col items-center gap-3 rounded-xl bg-surface-container-lowest p-10 text-center shadow-sm">
-          <Icon size="xl" className="text-outline" aria-hidden="true">error</Icon>
-          <p className="text-headline-sm text-on-surface">Studio data unavailable</p>
-          <p className="text-body-sm text-on-surface-variant">{ordersError}</p>
-          <button
+        <div
+          role="alert"
+          className="mt-6 flex flex-col items-center gap-3 rounded-xl border border-line bg-surface px-6 py-14 text-center"
+        >
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-light text-accent">
+            <Icon size="lg">error</Icon>
+          </span>
+          <p className="text-headline-sm text-ink">Dashboard data unavailable</p>
+          <p className="max-w-sm text-body-sm text-text-secondary">{ordersError}</p>
+          <Button
             type="button"
+            variant="primary"
+            className="mt-1"
             onClick={() => {
               setOrdersError(null);
               setRetryKey((key) => key + 1);
             }}
-            className="mt-1 rounded-lg bg-primary px-4 py-2 text-label-md text-on-primary transition-colors hover:bg-primary-container"
           >
             Try again
-          </button>
+          </Button>
         </div>
       ) : (
         <>
           {statsError && (
             <p
               role="alert"
-              className="mt-4 rounded-lg bg-error-container px-3.5 py-2.5 text-body-sm text-on-error-container"
+              className="mt-4 rounded-lg border border-error/40 bg-error-container px-3.5 py-2.5 text-body-sm text-on-error-container"
             >
               {statsError}
             </p>
@@ -143,25 +157,25 @@ export function SellerDashboard() {
 
           <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
             <MetricCard
-              label={range === "all" ? "Total studio GMV" : `GMV · ${rangeLabel(range)}`}
+              label={range === "all" ? "Total GMV" : `GMV · ${rangeLabel(range)}`}
               value={statsLoading ? "—" : formatCurrency(stats.gmv)}
               icon="payments"
-              iconChip="bg-surface-container text-primary"
+              iconChip="bg-accent-light text-accent"
               caption="Sales value across your orders"
             />
-        <EarningsCard />
+            <EarningsCard />
             <MetricCard
               label="Orders"
               value={statsLoading ? "—" : String(stats.orderCount)}
               icon="local_shipping"
-              iconChip="bg-error-container/40 text-error"
+              iconChip="bg-info-lightest text-info-foreground"
               caption={`${formatCount(toShipCount, "order", "orders")} still need dispatch`}
             />
             <MetricCard
               label="Active listings"
               value={statsLoading ? "—" : String(stats.activeSkuCount)}
               icon="inventory_2"
-              iconChip="bg-tertiary-fixed text-tertiary"
+              iconChip="bg-paper-warm text-steel"
               caption={
                 statsLoading
                   ? "Loading catalog counts"
@@ -170,8 +184,8 @@ export function SellerDashboard() {
             />
           </div>
 
-          <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-            <div className="flex flex-col gap-8 lg:col-span-8">
+          <div className="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
+            <div className="flex flex-col gap-6 lg:col-span-8">
               <PayoutBanner />
               <OrdersPanel
                 orders={orderData.items}

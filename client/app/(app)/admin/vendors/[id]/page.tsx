@@ -11,13 +11,13 @@ export default function AdminVendorReviewPage({ params }: { params: Promise<{ id
 
   return (
     <AdminGuard>
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 pb-16">
-        <div className="flex items-center justify-between gap-3 py-4">
+      <div className="mx-auto w-full max-w-[1200px] px-4 pb-20 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-3 py-5">
           <Link
             href="/admin/vendors"
-            className="inline-flex items-center gap-1.5 text-label-sm text-on-surface-variant transition-colors hover:text-primary"
+            className="inline-flex items-center gap-1.5 text-caption text-steel transition-colors hover:text-accent"
           >
-            <Icon size="xs" aria-hidden="true">arrow_back</Icon>
+            <Icon size="xs">arrow_back</Icon>
             All applications
           </Link>
         </div>

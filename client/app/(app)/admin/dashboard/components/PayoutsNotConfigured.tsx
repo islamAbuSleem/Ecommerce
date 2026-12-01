@@ -3,25 +3,23 @@ import { PAYOUTS_UNAVAILABLE } from "./dashboardConfig";
 
 export function PayoutsNotConfigured() {
   return (
-    <section className="flex flex-col rounded-xl bg-surface-container-low/40 p-4">
-      <div className="flex items-center justify-between">
-        <h2 className="text-headline-sm text-on-surface">Payouts</h2>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-container px-2.5 py-0.5 text-caption text-on-surface-variant">
-          <span className="h-1.5 w-1.5 rounded-full bg-outline" />
+    <section className="rounded-xl border border-line bg-paper-warm/60 p-5">
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-headline-sm text-ink">Payouts</h2>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-0.5 text-caption text-steel">
+          <span className="h-1.5 w-1.5 rounded-full bg-steel" aria-hidden="true" />
           Not configured
         </span>
       </div>
-      <ul className="mt-3 flex flex-col gap-3">
+      <ul className="mt-4 flex flex-col gap-3">
         {PAYOUTS_UNAVAILABLE.map((item) => (
           <li key={item.title} className="flex items-start gap-2.5">
-            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-container text-outline">
-              <Icon size="sm" aria-hidden="true">
-                {item.icon}
-              </Icon>
+            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-steel">
+              <Icon size="sm">{item.icon}</Icon>
             </span>
             <div className="min-w-0">
-              <p className="text-label-md text-on-surface">{item.title}</p>
-              <p className="mt-0.5 text-body-sm text-on-surface-variant">{item.body}</p>
+              <p className="text-label-md text-ink">{item.title}</p>
+              <p className="mt-0.5 text-body-sm text-text-secondary">{item.body}</p>
             </div>
           </li>
         ))}

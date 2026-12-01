@@ -36,47 +36,51 @@ export function ApplicantIdentityCard({ application }: Props) {
   ];
 
   return (
-    <section className="flex flex-col gap-4 rounded-xl bg-surface-container-lowest p-4 shadow-sm lg:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-3">
-          <span
-            aria-hidden="true"
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-surface-container text-headline-sm text-primary lg:h-14 lg:w-14"
-          >
-            {applicantInitials(name)}
-          </span>
-          <div className="min-w-0">
-            <h2 className="truncate text-headline-sm text-on-surface">{name}</h2>
-            <a
-              href={`mailto:${application.email}`}
-              className="inline-flex min-w-0 items-center gap-1.5 text-caption text-primary transition-colors hover:text-on-primary-fixed-variant"
-            >
-              <Icon size="xs" aria-hidden="true">mail</Icon>
-              <span className="truncate">{application.email}</span>
-            </a>
-          </div>
-        </div>
-        <span className="shrink-0 rounded-full bg-surface-container px-2.5 py-1 text-label-sm font-semibold text-on-surface-variant">
+    <section className="overflow-hidden rounded-xl border border-line bg-surface">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-paper-warm px-5 py-3">
+        <h2 className="text-headline-sm text-ink">Applicant record</h2>
+        <span className="rounded-full border border-line bg-surface px-2.5 py-0.5 text-caption text-steel">
           {applicationReference(application.id)}
         </span>
       </div>
 
-      <dl className="grid grid-cols-1 gap-x-4 gap-y-3 rounded-lg bg-surface-container-low/70 p-3.5 sm:grid-cols-2 xl:grid-cols-3">
-        {fields.map((field) => (
-          <div key={field.label} className="min-w-0">
-            <dt className="text-caption uppercase tracking-wider text-on-surface-variant">
-              {field.label}
-            </dt>
-            <dd className="truncate text-label-md text-on-surface">{field.value}</dd>
+      <div className="p-5">
+        <div className="flex items-center gap-3">
+          <span
+            aria-hidden="true"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-line bg-accent-light text-headline-sm text-accent lg:h-14 lg:w-14"
+          >
+            {applicantInitials(name)}
+          </span>
+          <div className="min-w-0">
+            <p className="truncate text-headline-sm text-ink">{name}</p>
+            <a
+              href={`mailto:${application.email}`}
+              className="inline-flex min-w-0 items-center gap-1.5 text-caption text-accent transition-colors hover:text-accent-dark"
+            >
+              <Icon size="xs">mail</Icon>
+              <span className="truncate">{application.email}</span>
+            </a>
           </div>
-        ))}
-      </dl>
+        </div>
 
-      <p className="flex items-start gap-2 rounded-lg bg-surface-container-low/40 p-3 text-caption text-on-surface-variant">
-        <Icon size="sm" className="mt-0.5 shrink-0 text-primary" aria-hidden="true">info</Icon>
-        A seller application only collects an account name, email and role. There is no business
-        bio, address, phone or portfolio on file, so there is nothing else to read here.
-      </p>
+        <dl className="mt-5 grid grid-cols-1 gap-x-6 gap-y-4 border-t border-line-soft pt-5 sm:grid-cols-2 xl:grid-cols-3">
+          {fields.map((field) => (
+            <div key={field.label} className="min-w-0">
+              <dt className="text-caption text-steel">{field.label}</dt>
+              <dd className="mt-0.5 truncate text-label-md text-ink">{field.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <p className="mt-5 flex items-start gap-2 rounded-lg border border-line-soft bg-paper-warm/50 p-3 text-caption text-text-secondary">
+          <Icon size="sm" className="mt-0.5 shrink-0 text-accent">
+            info
+          </Icon>
+          A seller application only collects an account name, email and role. There is no business
+          bio, address, phone or portfolio on file, so there is nothing else to read here.
+        </p>
+      </div>
     </section>
   );
 }

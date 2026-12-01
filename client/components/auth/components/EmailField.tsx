@@ -10,14 +10,16 @@ type Props = {
 
 export function EmailField({
   id = "email",
-  label = "Patron or Studio Email",
-  placeholder = "you@domain.com",
+  label = "Email address",
+  placeholder = "you@example.com",
   value,
   onChange,
 }: Props) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-label-md text-on-surface" htmlFor={id}>{label}</label>
+      <label className="text-sm font-semibold text-ink" htmlFor={id}>
+        {label}
+      </label>
       <Input
         id={id}
         type="email"
@@ -25,7 +27,8 @@ export function EmailField({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         icon="mail"
-        iconPosition="right"
+        iconPosition="left"
+        autoComplete="email"
         required
       />
     </div>

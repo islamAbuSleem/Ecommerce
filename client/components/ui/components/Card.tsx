@@ -6,7 +6,7 @@ type Props = {
 export function Card({ className = "", children }: Props) {
   return (
     <div
-      className={`rounded-xl border border-border bg-surface p-6 shadow-card ${className}`}
+      className={`rounded-xl border border-line bg-surface p-6 ${className}`}
     >
       {children}
     </div>

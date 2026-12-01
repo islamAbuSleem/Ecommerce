@@ -15,21 +15,19 @@ import { Icon } from "@/components/ui/components/Icon";
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000";
 
 const BRAND = {
-  headline: "Begin your journey through authenticated craft and curated provenance.",
-  subcopy: "Join a global collective of master artisans and discerning patrons. Every transaction secured by cryptographic escrow and studio lineage verification.",
-  quote: "The Aura registry gave our Kyoto workshop instant global reach, with verified provenance for every piece leaving our studio.",
-  name: "Yuki Tanaka",
-  shop: "Tanaka Ceramics, Kyoto",
+  headline: "Open your Marketplace account.",
+  subcopy:
+    "Choose a buyer or seller account. Sellers are reviewed by an administrator before they can list products.",
 };
 
 const TITLES = {
   login: {
-    title: "Welcome Back",
-    subtitle: "Enter your credentials to access authenticated craft registries.",
+    title: "Sign in to Marketplace",
+    subtitle: "Use your account to buy from approved sellers and review your orders.",
   },
   register: {
-    title: "Welcome to Aura",
-    subtitle: "Create your artisan or patron account to get started.",
+    title: "Create your account",
+    subtitle: "Buy from approved sellers, or register as a seller to list products.",
   },
 };
 
@@ -69,16 +67,20 @@ export default function RegisterPage() {
   const helper =
     mode === "register" ? (
       <>
-        Already registered?{" "}
-        <Link href="/login" className="text-primary font-semibold hover:underline">
-          Sign in to your portal
+        Already have an account?{" "}
+        <Link href="/login" className="font-semibold text-accent hover:underline">
+          Sign in
         </Link>
       </>
     ) : (
       <>
-        New to Aura?{" "}
-        <button type="button" onClick={() => setMode("register")} className="text-primary font-semibold hover:underline">
-          Create an artisan or patron account
+        New to Marketplace?{" "}
+        <button
+          type="button"
+          onClick={() => setMode("register")}
+          className="font-semibold text-accent hover:underline"
+        >
+          Create an account
         </button>
       </>
     );
@@ -86,68 +88,119 @@ export default function RegisterPage() {
   return (
     <AuthShell mode={mode} onModeChange={setMode} brand={BRAND} titles={TITLES} helper={helper} apiUrl={API_URL}>
       <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
-        {error && <p className="text-sm text-error">{error}</p>}
+        {error && (
+          <p
+            role="alert"
+            className="rounded-lg border border-error bg-error-container px-3 py-2 text-sm text-error"
+          >
+            {error}
+          </p>
+        )}
 
         {mode === "register" && (
-        <div className="flex flex-col gap-1.5">
-          <label className="text-label-md text-on-surface" htmlFor="fullName">Full Legal Name</label>
-          <Input
-            id="fullName"
-            type="text"
-            placeholder="Evelyn de Varis"
-            value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
-            icon="badge"
-            iconPosition="right"
-            required
-          />
-        </div>
+          <div className="flex flex-col gap-1.5">
+            <label className="text-sm font-semibold text-ink" htmlFor="fullName">
+              Full name
+            </label>
+            <Input
+              id="fullName"
+              type="text"
+              placeholder="Alex Morgan"
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+              autoComplete="name"
+              required
+            />
+          </div>
         )}
 
         <EmailField
           value={email}
           onChange={setEmail}
-          placeholder="you@domain.com"
+          placeholder="you@example.com"
         />
 
         <PasswordField
           value={password}
           onChange={setPassword}
-          placeholder="Min 8 characters"
+          placeholder="At least 8 characters"
           minLength={8}
+          autoComplete={mode === "register" ? "new-password" : "current-password"}
+          labelAction={
+            <span className="text-caption text-text-secondary">At least 8 characters</span>
+          }
         />
 
         {mode === "register" && (
-          <div className="flex flex-col gap-1.5">
-            <label className="text-label-md text-on-surface" htmlFor="role">Account Type</label>
-            <select
-              id="role"
-              value={role}
-              onChange={(e) => setRole(e.target.value as "buyer" | "seller")}
-              className="w-full h-11 px-3 rounded-lg bg-surface-container-low text-on-surface text-body-md border-0 outline-none focus:bg-surface-container transition-all cursor-pointer"
-            >
-              <option value="buyer">Buyer — Browse and purchase</option>
-              <option value="seller">Seller — List and sell products</option>
-            </select>
-            <p className="text-caption text-on-surface-variant">
-              Sellers require admin approval before listing products.
+          <fieldset className="flex flex-col gap-2">
+            <legend className="text-sm font-semibold text-ink">Account type</legend>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <label
+                className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-colors ${
+                  role === "buyer"
+                    ? "border-accent bg-accent-light"
+                    : "border-line bg-surface hover:bg-surface-secondary"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="role"
+                  value="buyer"
+                  checked={role === "buyer"}
+                  onChange={() => setRole("buyer")}
+                  className="mt-0.5 h-4 w-4 accent-accent"
+                />
+                <span className="min-w-0">
+                  <span className="block text-sm font-semibold text-ink">Buyer</span>
+                  <span className="mt-0.5 block text-caption text-text-secondary">
+                    Browse and purchase from sellers.
+                  </span>
+                </span>
+              </label>
+              <label
+                className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-colors ${
+                  role === "seller"
+                    ? "border-accent bg-accent-light"
+                    : "border-line bg-surface hover:bg-surface-secondary"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="role"
+                  value="seller"
+                  checked={role === "seller"}
+                  onChange={() => setRole("seller")}
+                  className="mt-0.5 h-4 w-4 accent-accent"
+                />
+                <span className="min-w-0">
+                  <span className="block text-sm font-semibold text-ink">Seller</span>
+                  <span className="mt-0.5 block text-caption text-text-secondary">
+                    List and sell products after approval.
+                  </span>
+                </span>
+              </label>
+            </div>
+            <p className="text-caption text-text-secondary">
+              Seller accounts are reviewed by an administrator before products can be listed.
             </p>
-          </div>
+          </fieldset>
         )}
 
         <Button
           type="submit"
-          className="w-full mt-2"
+          className="mt-2 w-full"
           disabled={loading}
-          icon="arrow_forward"
+          icon={loading ? undefined : "arrow_forward"}
         >
           {loading ? (
-            <>
-              <Icon size="sm" className="animate-spin">progress_activity</Icon>
-              <span>Creating Account...</span>
-            </>
+            <span className="inline-flex items-center gap-2">
+              <Icon size="sm" className="animate-spin">
+                progress_activity
+              </Icon>
+              <span>{mode === "register" ? "Creating account..." : "Signing in..."}</span>
+            </span>
           ) : (
-            <span>{mode === "register" ? "Create Account" : "Sign In to Aura"}</span>
+            <span>{mode === "register" ? "Create account" : "Sign in"}</span>
           )}
         </Button>
       </form>

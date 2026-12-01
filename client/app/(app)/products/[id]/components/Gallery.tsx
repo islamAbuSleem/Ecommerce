@@ -43,13 +43,13 @@ export function Gallery({ images, name }: { images: string[]; name: string }) {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="relative bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden aspect-square flex items-center justify-center">
+      <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-xl border border-line bg-paper-warm">
         {current ? (
           <button
             type="button"
             onClick={openZoom}
             aria-label="Zoom product image"
-            className="absolute inset-0 w-full h-full cursor-zoom-in"
+            className="absolute inset-0 h-full w-full cursor-zoom-in"
           >
             <Image
               src={current}
@@ -60,33 +60,30 @@ export function Gallery({ images, name }: { images: string[]; name: string }) {
             />
           </button>
         ) : (
-          <span className="flex items-center gap-2 text-caption text-outline">
-            <Icon size="md">image</Icon>
+          <span className="flex flex-col items-center gap-1.5 py-16 text-caption text-steel">
+            <Icon size="lg">image</Icon>
             No image available
           </span>
         )}
-        {/* Floating overlay row (mobile) */}
-        <div className="absolute inset-x-2 top-2 flex items-start justify-between lg:hidden pointer-events-none">
+
+        <div className="pointer-events-none absolute inset-x-2 top-2 z-10 flex items-start justify-between lg:hidden">
           <button
             type="button"
             onClick={share}
             aria-label="Share this product"
             title="Copy product link"
-            className="pointer-events-auto h-7 pl-2 pr-2.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md flex items-center gap-1 text-on-surface-variant shadow-sm active:scale-95 transition-all hover:text-on-surface"
+            className="pointer-events-auto flex h-8 items-center gap-1 rounded-full border border-line bg-paper-bright pr-2.5 pl-2 text-caption font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
           >
-            <Icon size="sm" aria-hidden="true">
-              {copied ? "check" : "share"}
-            </Icon>
-            <span aria-live="polite" className="text-label-sm">
-              {copied ? "Copied" : shareFailed ? "Failed" : "Share"}
-            </span>
+            <Icon size="sm">{copied ? "check" : "share"}</Icon>
+            <span aria-live="polite">{copied ? "Copied" : shareFailed ? "Failed" : "Share"}</span>
           </button>
-          <span className="w-7 h-7" aria-hidden="true" />
+          <span aria-hidden="true" className="h-8 w-8" />
         </div>
         <div className="lg:hidden">
           <WishlistButton />
         </div>
       </div>
+
       {images.length > 1 && (
         <div className="grid grid-cols-4 gap-2" role="group" aria-label="Product images">
           {images.map((src, i) => (
@@ -96,8 +93,8 @@ export function Gallery({ images, name }: { images: string[]; name: string }) {
               aria-current={selected === i ? "true" : undefined}
               aria-label={`View image ${i + 1}`}
               onClick={() => setSelected(i)}
-              className={`relative aspect-square bg-surface-container-lowest rounded-lg overflow-hidden shadow-sm transition-all hover:opacity-90 ${
-                selected === i ? "ring-2 ring-primary" : ""
+              className={`relative aspect-square overflow-hidden rounded-lg border bg-paper-warm transition-colors ${
+                selected === i ? "border-accent" : "border-line hover:border-accent"
               }`}
             >
               <Image src={src} alt="" fill className="object-cover" sizes="25vw" />
@@ -105,15 +102,16 @@ export function Gallery({ images, name }: { images: string[]; name: string }) {
           ))}
         </div>
       )}
+
       <dialog
         ref={dialogRef}
         aria-label={`${name} enlarged view`}
         onClick={(e) => {
           if (e.target === dialogRef.current) closeZoom();
         }}
-        className="relative bg-surface-container-lowest rounded-xl shadow-card p-3 backdrop:bg-overlay/70"
+        className="relative rounded-xl border border-line bg-paper-bright p-3 backdrop:bg-ink/70"
       >
-        <div className="relative w-[min(88vw,640px)] aspect-square overflow-hidden rounded-lg bg-surface-container-low">
+        <div className="relative aspect-square w-[min(88vw,640px)] overflow-hidden rounded-lg bg-paper-warm">
           {current ? (
             <Image
               src={current}
@@ -123,8 +121,8 @@ export function Gallery({ images, name }: { images: string[]; name: string }) {
               sizes="(max-width: 768px) 88vw, 640px"
             />
           ) : (
-            <span className="absolute inset-0 flex items-center justify-center gap-2 text-caption text-outline">
-              <Icon size="md">image</Icon>
+            <span className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 text-caption text-steel">
+              <Icon size="lg">image</Icon>
               No image available
             </span>
           )}
@@ -133,9 +131,9 @@ export function Gallery({ images, name }: { images: string[]; name: string }) {
           type="button"
           onClick={closeZoom}
           aria-label="Close zoom"
-          className="absolute top-2 right-2 w-8 h-8 rounded-full bg-surface-container-lowest/90 backdrop-blur-md flex items-center justify-center text-on-surface-variant shadow-sm active:scale-90 transition-all hover:text-on-surface"
+          className="absolute top-2 right-2 flex h-8 w-8 items-center justify-center rounded-full border border-line bg-paper-bright text-ink transition-colors hover:border-accent hover:text-accent"
         >
-          <Icon size="md" aria-hidden="true">close</Icon>
+          <Icon size="md">close</Icon>
         </button>
       </dialog>
     </div>

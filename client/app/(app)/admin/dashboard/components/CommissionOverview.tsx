@@ -5,6 +5,7 @@ import {
   commissionService,
   type CommissionBreakdown,
 } from "@/services/commission.service";
+import { Button } from "@/components/ui/components/Button";
 import { formatCurrency } from "./dashboardConfig";
 
 export function CommissionOverview() {
@@ -32,18 +33,18 @@ export function CommissionOverview() {
 
   if (error) {
     return (
-      <div className="flex flex-col items-center gap-2 rounded-xl bg-surface-container-lowest p-6 text-center shadow-sm">
-        <p className="text-body-sm text-on-surface-variant">{error}</p>
-        <button
+      <div className="flex flex-col items-center gap-3 rounded-xl border border-line bg-surface p-6 text-center">
+        <p className="text-body-sm text-text-secondary">{error}</p>
+        <Button
           type="button"
+          variant="secondary"
           onClick={() => {
             setError(null);
             setRetryKey((key) => key + 1);
           }}
-          className="rounded-lg bg-primary px-4 py-2 text-label-md text-on-primary transition-colors hover:bg-primary-container"
         >
           Try again
-        </button>
+        </Button>
       </div>
     );
   }
@@ -51,37 +52,47 @@ export function CommissionOverview() {
   if (!data) {
     return (
       <div
-        className="h-40 animate-pulse rounded-xl bg-surface-container-lowest shadow-sm"
+        role="status"
+        className="h-40 animate-pulse rounded-xl border border-line bg-paper-warm/50"
         aria-label="Loading commission"
       />
     );
   }
 
   return (
-    <section className="flex flex-col rounded-xl bg-surface-container-lowest p-4 shadow-sm">
-      <div className="flex items-center justify-between">
-        <h2 className="text-headline-sm text-on-surface">Commission collected</h2>
-        <span className="text-caption text-on-surface-variant">
+    <section className="overflow-hidden rounded-xl border border-line bg-surface">
+      <div className="flex items-baseline justify-between gap-3 border-b border-line bg-paper-warm px-5 py-3">
+        <h2 className="text-headline-sm text-ink">Commission collected</h2>
+        <span className="text-caption text-steel">
           {Math.round(data.rate * 100)}% platform rate
         </span>
       </div>
-      <div className="mt-3 grid grid-cols-3 gap-3">
-        <div>
-          <p className="text-caption text-on-surface-variant">Gross sales</p>
-          <p className="text-headline-sm text-on-surface">{formatCurrency(data.gross)}</p>
-        </div>
-        <div>
-          <p className="text-caption text-on-surface-variant">Commission</p>
-          <p className="text-headline-sm text-on-surface">{formatCurrency(data.commission)}</p>
-        </div>
-        <div>
-          <p className="text-caption text-on-surface-variant">To sellers</p>
-          <p className="text-headline-sm text-on-surface">{formatCurrency(data.net)}</p>
-        </div>
+
+      <div className="p-5">
+        <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div>
+            <dt className="text-caption text-steel">Gross sales</dt>
+            <dd className="mt-1 font-display text-headline-sm text-ink tabular-nums">
+              {formatCurrency(data.gross)}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-caption text-steel">Commission</dt>
+            <dd className="mt-1 font-display text-headline-sm text-ink tabular-nums">
+              {formatCurrency(data.commission)}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-caption text-steel">To sellers</dt>
+            <dd className="mt-1 font-display text-headline-sm text-ink tabular-nums">
+              {formatCurrency(data.net)}
+            </dd>
+          </div>
+        </dl>
+        <p className="mt-4 border-t border-line-soft pt-3 text-caption text-text-secondary">
+          Across {data.orderCount} {data.orderCount === 1 ? "order" : "orders"}.
+        </p>
       </div>
-      <p className="mt-2 text-caption text-on-surface-variant">
-        Across {data.orderCount} {data.orderCount === 1 ? "order" : "orders"}.
-      </p>
     </section>
   );
 }

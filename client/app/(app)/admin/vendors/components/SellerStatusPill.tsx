@@ -20,7 +20,7 @@ export function SellerStatusPill({ status, size = "sm" }: Props) {
       {pill.dot ? (
         <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${pill.dot}`} aria-hidden="true" />
       ) : (
-        <Icon size="xs" aria-hidden="true">{pill.icon}</Icon>
+        <Icon size="xs">{pill.icon}</Icon>
       )}
       <span className="truncate">{pill.label}</span>
     </span>

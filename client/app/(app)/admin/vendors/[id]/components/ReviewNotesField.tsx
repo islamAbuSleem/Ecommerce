@@ -26,29 +26,31 @@ export function ReviewNotesField({
 }: Props) {
   return (
     <section
-      className="flex flex-col gap-3 rounded-xl bg-surface-container-lowest p-4 shadow-sm lg:p-6"
+      className="rounded-xl border border-line bg-surface p-5 lg:p-6"
       aria-labelledby="review-notes-heading"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h2
           id="review-notes-heading"
-          className="flex items-center gap-2 text-headline-sm text-on-surface"
+          className="flex items-center gap-2 text-headline-sm text-ink"
         >
-          <Icon size="md" className="text-primary" aria-hidden="true">lock</Icon>
+          <Icon size="md" className="text-accent">
+            lock
+          </Icon>
           Review note
         </h2>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-container px-2.5 py-1 text-label-sm font-semibold text-on-surface-variant">
-          <Icon size="xs" aria-hidden="true">shield</Icon>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper-warm px-2.5 py-0.5 text-caption text-steel">
+          <Icon size="xs">shield</Icon>
           Internal only
         </span>
       </div>
 
-      <div className="flex flex-col gap-1.5">
+      <div className="mt-4 flex flex-col gap-1.5">
         <div className="flex items-center justify-between gap-2">
-          <label htmlFor="review-note" className="text-label-md text-on-surface">
+          <label htmlFor="review-note" className="text-label-md text-ink">
             Note for the review record
           </label>
-          <span className="text-caption text-outline">
+          <span className="text-caption text-steel">
             {value.length} / {MAX_REVIEW_NOTE_LENGTH}
           </span>
         </div>
@@ -63,21 +65,23 @@ export function ReviewNotesField({
           placeholder="What you checked, why you reached this decision, anything the next admin needs."
           aria-invalid={Boolean(error)}
           aria-describedby={error ? REVIEW_NOTE_ERROR_ID : REVIEW_NOTE_HINT_ID}
-          className="w-full resize-y rounded-lg bg-surface-container-low p-3.5 text-body-md leading-relaxed text-on-surface placeholder:text-outline-variant focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary/40 disabled:cursor-not-allowed"
+          className="w-full resize-y rounded-lg border border-line bg-paper-warm/40 p-3.5 text-body-md leading-relaxed text-ink placeholder:text-steel focus:border-accent focus:bg-surface focus:outline-none focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:opacity-70"
         />
         {error ? (
           <span id={REVIEW_NOTE_ERROR_ID} role="alert" className="text-caption text-error">
             {error}
           </span>
         ) : (
-          <span id={REVIEW_NOTE_HINT_ID} className="text-caption text-outline">
+          <span id={REVIEW_NOTE_HINT_ID} className="text-caption text-steel">
             Saved onto the application when you record a decision. Declining needs a reason.
           </span>
         )}
       </div>
 
-      <p className="flex items-center gap-2 rounded-lg bg-surface-container-low/40 p-3 text-caption text-on-surface-variant">
-        <Icon size="sm" className="shrink-0 text-primary" aria-hidden="true">history</Icon>
+      <p className="mt-4 flex items-center gap-2 rounded-lg border border-line-soft bg-paper-warm/50 p-3 text-caption text-text-secondary">
+        <Icon size="sm" className="shrink-0 text-accent">
+          history
+        </Icon>
         {reviewedAt
           ? `Last reviewed by ${reviewedByName ?? "an admin"} ${relativeTime(reviewedAt)}.`
           : "No reviewer has touched this application yet."}

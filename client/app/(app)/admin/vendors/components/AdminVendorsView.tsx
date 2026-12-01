@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/components/Button";
 import { Icon } from "@/components/ui/components/Icon";
 import { ApiError } from "@/services/api";
 import {
@@ -56,9 +57,9 @@ export function AdminVendorsView() {
 
   if (!list && !error) {
     return (
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 pb-16">
+      <div className="mx-auto w-full max-w-[1200px] px-4 pb-20 sm:px-6 lg:px-8">
         <AdminVendorsHeader total={0} filterLabel="Loading" />
-        <div className="mt-4">
+        <div className="mt-6">
           <VendorsSkeleton />
         </div>
       </div>
@@ -69,27 +70,26 @@ export function AdminVendorsView() {
   const filterLabel = APPLICATION_FILTERS.find((entry) => entry.id === filter)?.label ?? "All";
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 pb-16">
+    <div className="mx-auto w-full max-w-[1200px] px-4 pb-20 sm:px-6 lg:px-8">
       <AdminVendorsHeader total={data.total} filterLabel={filterLabel} />
 
       <section
-        className="mt-4 flex flex-col overflow-hidden rounded-xl bg-surface-container-lowest shadow-sm"
+        className="mt-6 overflow-hidden rounded-xl border border-line bg-surface"
         aria-label="Seller application queue"
       >
-        <div className="p-5 pb-0 lg:p-6 lg:pb-0">
-          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div className="min-w-0">
-              <h2 className="text-headline-sm text-on-surface">Review queue</h2>
-              <p className="text-body-sm text-on-surface-variant">
-                Applications come from the register form. Every decision is written to the
-                applicant&apos;s account and opens or closes their seller dashboard.
-              </p>
-            </div>
-            <span className="shrink-0 text-label-sm text-on-surface-variant">
-              {formatCount(data.total, "application", "applications")} in this view
-            </span>
-          </div>
-          <div className="pb-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line bg-paper-warm px-5 py-3">
+          <h2 className="text-headline-sm text-ink">Review queue</h2>
+          <span className="text-caption text-steel">
+            {formatCount(data.total, "application", "applications")} in this view
+          </span>
+        </div>
+
+        <div className="border-b border-line px-5 py-4">
+          <p className="max-w-3xl text-body-sm text-text-secondary">
+            Applications come from the register form. Every decision is written to the
+            applicant&apos;s account and opens or closes their seller dashboard.
+          </p>
+          <div className="mt-4">
             <ApplicationStatusFilter
               value={filter}
               onChange={changeFilter}
@@ -99,23 +99,31 @@ export function AdminVendorsView() {
         </div>
 
         {error ? (
-          <div className="flex flex-col items-center gap-3 px-5 py-10 text-center lg:px-6">
-            <Icon size="xl" className="text-outline" aria-hidden="true">error</Icon>
-            <p className="text-headline-sm text-on-surface">Queue unavailable</p>
-            <p className="max-w-sm text-body-sm text-on-surface-variant">{error}</p>
-            <button
+          <div
+            role="alert"
+            className="flex flex-col items-center gap-3 px-5 py-12 text-center"
+          >
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-light text-accent">
+              <Icon size="lg">error</Icon>
+            </span>
+            <p className="text-headline-sm text-ink">Queue unavailable</p>
+            <p className="max-w-sm text-body-sm text-text-secondary">{error}</p>
+            <Button
               type="button"
+              variant="primary"
+              className="mt-1"
               onClick={() => setRetryKey((key) => key + 1)}
-              className="mt-1 rounded-lg bg-primary px-4 py-2 text-label-md text-on-primary transition-colors hover:bg-primary-container"
             >
               Try again
-            </button>
+            </Button>
           </div>
         ) : data.items.length === 0 ? (
-          <div className="flex flex-col items-center gap-3 px-5 py-10 text-center lg:px-6">
-            <Icon size="xl" className="text-outline" aria-hidden="true">task_alt</Icon>
-            <p className="text-headline-sm text-on-surface">Nothing to review</p>
-            <p className="max-w-sm text-body-sm text-on-surface-variant">
+          <div className="flex flex-col items-center gap-3 px-5 py-12 text-center">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-light text-accent">
+              <Icon size="lg">task_alt</Icon>
+            </span>
+            <p className="text-headline-sm text-ink">Nothing to review</p>
+            <p className="max-w-sm text-body-sm text-text-secondary">
               {filter === "pending"
                 ? "No applications are waiting on a decision right now."
                 : "No applications in this status. Try another filter."}
@@ -123,7 +131,7 @@ export function AdminVendorsView() {
           </div>
         ) : (
           <>
-            <ul className="flex flex-col gap-3 p-4 lg:hidden">
+            <ul className="divide-y divide-line-soft lg:hidden">
               {data.items.map((application) => (
                 <ApplicationRow key={application.id} application={application} />
               ))}
@@ -134,13 +142,15 @@ export function AdminVendorsView() {
           </>
         )}
 
-        <div className="mt-auto flex items-center justify-between gap-2 bg-surface-container-low/30 px-4 py-3 lg:px-6">
-          <span className="text-caption text-on-surface-variant">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-paper-warm/50 px-5 py-3">
+          <span className="text-caption text-steel">
             {error
               ? "Showing nothing"
               : formatCount(data.total, "application", "applications")}
           </span>
-          <span className="text-caption text-outline">Outreach emails are not sent from Aura yet</span>
+          <span className="text-caption text-steel">
+            Outreach email is not sent from Marketplace yet
+          </span>
         </div>
       </section>
     </div>

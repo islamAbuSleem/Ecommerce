@@ -39,18 +39,22 @@ export function sellerDisplayName(name: string | null, fallback: string): string
   return trimmed && trimmed.length > 0 ? trimmed : fallback;
 }
 
+/**
+ * A cool blue-to-navy ramp so the stacked category bar and its legend stay inside
+ * the directory palette. Every entry is a token utility, never a raw colour.
+ */
 export const CHART_COLORS = [
-  "bg-primary",
-  "bg-secondary",
-  "bg-tertiary",
-  "bg-info",
-  "bg-success",
-  "bg-outline",
+  "bg-accent",
+  "bg-accent-dark",
+  "bg-ink",
+  "bg-steel",
+  "bg-info-medium",
+  "bg-info-muted",
 ];
 
 /**
- * Payouts/settlements are the one financial capability Aura has not built. Rather
- * than render a live figure or a green check, it is listed as plainly unavailable.
+ * Payouts/settlements are the one financial capability the platform has not built.
+ * Rather than render a live figure or a green check, it is listed as plainly unavailable.
  * (Commission itself is real and shown in the "Commission collected" panel.)
  */
 export const PAYOUTS_UNAVAILABLE: { icon: string; title: string; body: string }[] = [

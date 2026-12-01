@@ -10,9 +10,9 @@ export function ProductStatusPill({ status }: Props) {
 
   return (
     <span
-      className={`inline-flex max-w-full items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${pill.chip}`}
+      className={`inline-flex max-w-full items-center gap-1 rounded-md px-2 py-0.5 text-label-sm ${pill.chip}`}
     >
-      <Icon size="xs" aria-hidden="true">{pill.icon}</Icon>
+      <Icon size="xs">{pill.icon}</Icon>
       <span className="truncate">{pill.label}</span>
     </span>
   );

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/components/Button";
 import { Icon } from "@/components/ui/components/Icon";
 import { ApiError } from "@/services/api";
 import {
@@ -140,17 +141,19 @@ export function ApplicantReviewView({ id }: Props) {
 
   if (notFound) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-xl bg-surface-container-lowest p-10 text-center shadow-sm">
-        <Icon size="xl" className="text-outline" aria-hidden="true">search_off</Icon>
-        <h2 className="text-headline-md text-on-surface">Application not found</h2>
-        <p className="max-w-sm text-body-sm text-on-surface-variant">
+      <div className="flex flex-col items-center gap-3 rounded-xl border border-line bg-surface px-6 py-14 text-center">
+        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-light text-accent">
+          <Icon size="lg">search_off</Icon>
+        </span>
+        <h2 className="text-headline-md text-ink">Application not found</h2>
+        <p className="max-w-sm text-body-sm text-text-secondary">
           This seller application is no longer in the queue, or the link is wrong.
         </p>
         <Link
           href="/admin/vendors"
-          className="mt-1 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-label-md text-on-primary transition-colors hover:bg-primary-container"
+          className="mt-1 inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
-          <Icon size="sm" aria-hidden="true">arrow_back</Icon>
+          <Icon size="sm">arrow_back</Icon>
           Back to the queue
         </Link>
       </div>
@@ -159,36 +162,47 @@ export function ApplicantReviewView({ id }: Props) {
 
   if (error) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-xl bg-surface-container-lowest p-10 text-center shadow-sm">
-        <Icon size="xl" className="text-outline" aria-hidden="true">error</Icon>
-        <h2 className="text-headline-md text-on-surface">Application unavailable</h2>
-        <p className="max-w-sm text-body-sm text-on-surface-variant">{error}</p>
-        <button
+      <div
+        role="alert"
+        className="flex flex-col items-center gap-3 rounded-xl border border-line bg-surface px-6 py-14 text-center"
+      >
+        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-light text-accent">
+          <Icon size="lg">error</Icon>
+        </span>
+        <h2 className="text-headline-md text-ink">Application unavailable</h2>
+        <p className="max-w-sm text-body-sm text-text-secondary">{error}</p>
+        <Button
           type="button"
+          variant="primary"
+          className="mt-1"
           onClick={() => {
             setError(null);
             setRetryKey((key) => key + 1);
           }}
-          className="mt-1 rounded-lg bg-primary px-4 py-2 text-label-md text-on-primary transition-colors hover:bg-primary-container"
         >
           Try again
-        </button>
+        </Button>
       </div>
     );
   }
 
   if (!application) {
     return (
-      <div className="flex flex-col gap-4" aria-label="Loading application" aria-busy="true">
-        <div className="h-32 rounded-xl bg-surface-container-lowest animate-pulse" />
+      <div
+        role="status"
+        className="flex flex-col gap-6"
+        aria-label="Loading application"
+        aria-busy="true"
+      >
+        <div className="h-32 animate-pulse rounded-xl border border-line bg-paper-warm/50" />
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
           <div className="flex flex-col gap-6 lg:col-span-7">
-            <div className="h-56 rounded-xl bg-surface-container-lowest animate-pulse" />
-            <div className="h-72 rounded-xl bg-surface-container-lowest animate-pulse" />
+            <div className="h-56 animate-pulse rounded-xl border border-line bg-paper-warm/50" />
+            <div className="h-72 animate-pulse rounded-xl border border-line bg-paper-warm/50" />
           </div>
           <div className="flex flex-col gap-6 lg:col-span-5">
-            <div className="h-40 rounded-xl bg-surface-container-lowest animate-pulse" />
-            <div className="h-48 rounded-xl bg-surface-container-lowest animate-pulse" />
+            <div className="h-40 animate-pulse rounded-xl border border-line bg-paper-warm/50" />
+            <div className="h-48 animate-pulse rounded-xl border border-line bg-paper-warm/50" />
           </div>
         </div>
       </div>
@@ -198,22 +212,25 @@ export function ApplicantReviewView({ id }: Props) {
   const name = applicantName(application);
 
   return (
-    <div className="flex flex-col gap-4 pb-6 lg:gap-6">
+    <div className="flex flex-col gap-6 pb-6">
       <ApplicantReviewHeader application={application} />
 
-      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-6">
-        <div className="flex flex-col gap-4 lg:col-span-7 lg:gap-6">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+        <div className="flex flex-col gap-6 lg:col-span-7">
           <ApplicantIdentityCard application={application} />
           <ApplicantProductsPanel application={application} />
         </div>
 
-        <div className="flex flex-col gap-4 lg:col-span-5 lg:gap-6">
+        <div className="flex flex-col gap-6 lg:col-span-5">
           <NotConfiguredPanel />
           <div role="status" aria-live="polite">
             {outcome ? <ReviewOutcomeBanner outcome={outcome} /> : null}
           </div>
           {decisionFailure && (
-            <p role="alert" className="rounded-lg bg-error-container px-3.5 py-2.5 text-body-sm text-on-error-container">
+            <p
+              role="alert"
+              className="rounded-lg border border-error-container bg-error-container/40 px-4 py-3 text-body-sm text-on-error-container"
+            >
               {decisionFailure}
             </p>
           )}

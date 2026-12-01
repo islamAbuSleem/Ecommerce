@@ -1,4 +1,5 @@
 import { Icon } from "@/components/ui/components/Icon";
+import { Input } from "@/components/ui/components/Input";
 
 export type CardValues = {
   number: string;
@@ -50,99 +51,78 @@ type Props = {
   values: CardValues;
   errors: CardErrors;
   onChange: (field: CardField, value: string) => void;
+  paymentsConfigured?: boolean | null;
 };
 
-export function PaymentForm({ values, errors, onChange }: Props) {
+export function PaymentForm({ values, errors, onChange, paymentsConfigured }: Props) {
+  const note =
+    paymentsConfigured === false
+      ? "Card payment is not configured yet. The order is recorded and confirmed here — no card is charged."
+      : paymentsConfigured === true
+        ? "Card details are checked in this browser, then you continue to Stripe to pay."
+        : "Card details are checked in this browser before the order is placed.";
+
   return (
     <section
-      aria-label="Payment"
-      className="bg-surface-container-lowest rounded-2xl p-5 shadow-sm"
+      aria-labelledby="checkout-payment"
+      className="rounded-xl border border-line bg-surface p-5 sm:p-6"
     >
-      <div className="flex items-center justify-between pb-4">
-        <div className="flex items-center gap-2">
-          <Icon size="md" className="text-primary">
-            payments
-          </Icon>
-          <h2 className="text-headline-sm text-on-surface">Payment</h2>
-        </div>
-        <div className="flex items-center gap-1 text-on-surface-variant">
-          <Icon size="sm" className="text-primary">
-            verified_user
-          </Icon>
-          <span className="text-caption">256-bit SSL</span>
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line-soft pb-4">
+        <h2 id="checkout-payment" className="text-headline-sm text-ink">
+          Payment
+        </h2>
+        {paymentsConfigured === false && (
+          <span className="rounded-full border border-line bg-paper-warm px-2.5 py-1 text-caption font-medium text-text-secondary">
+            Not configured
+          </span>
+        )}
       </div>
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-col gap-1">
-          <label htmlFor="card-number" className="font-label-sm text-label-sm text-on-surface">
-            Card Information
-          </label>
-          <div className="flex items-center gap-2 rounded-lg bg-surface-container-low p-2.5 shadow-inner">
-            <Icon size="md" className="text-outline">
-              credit_card
-            </Icon>
-            <input
-              id="card-number"
-              type="text"
-              inputMode="numeric"
-              autoComplete="cc-number"
-              placeholder="Card number"
-              value={values.number}
-              onChange={(event) => onChange("number", formatCardNumber(event.target.value))}
-              className="flex-1 bg-transparent text-on-surface font-body-md text-body-md focus:outline-none"
-            />
-            <span className="rounded bg-surface-container-highest px-1.5 py-0.5 text-[10px] font-bold text-on-surface">
-              VISA
-            </span>
-            <span className="rounded bg-surface-container-highest px-1.5 py-0.5 text-[10px] font-bold text-on-surface">
-              MC
-            </span>
-          </div>
-          {errors.number && <span className="text-xs text-error">{errors.number}</span>}
+
+      <div className="flex flex-col gap-4 pt-5">
+        <Input
+          id="card-number"
+          label="Card number"
+          icon="credit_card"
+          type="text"
+          inputMode="numeric"
+          autoComplete="cc-number"
+          placeholder="1234 5678 9012 3456"
+          value={values.number}
+          error={errors.number}
+          onChange={(event) => onChange("number", formatCardNumber(event.target.value))}
+        />
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <Input
+            id="card-expiry"
+            label="Expiration"
+            type="text"
+            inputMode="numeric"
+            autoComplete="cc-exp"
+            placeholder="MM / YY"
+            value={values.expiry}
+            error={errors.expiry}
+            onChange={(event) => onChange("expiry", formatExpiry(event.target.value))}
+          />
+          <Input
+            id="card-cvc"
+            label="CVC"
+            type="password"
+            inputMode="numeric"
+            autoComplete="cc-csc"
+            maxLength={4}
+            placeholder="123"
+            value={values.cvc}
+            error={errors.cvc}
+            onChange={(event) => onChange("cvc", event.target.value.replace(/\D/g, "").slice(0, 4))}
+          />
         </div>
-        <div className="grid grid-cols-2 gap-4">
-          <div className="flex flex-col gap-1">
-            <label htmlFor="card-expiry" className="font-label-sm text-label-sm text-on-surface">
-              Expiration
-            </label>
-            <input
-              id="card-expiry"
-              type="text"
-              inputMode="numeric"
-              autoComplete="cc-exp"
-              placeholder="MM / YY"
-              value={values.expiry}
-              onChange={(event) => onChange("expiry", formatExpiry(event.target.value))}
-              className="w-full rounded-lg bg-surface-container-low px-3 py-2.5 text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none shadow-inner"
-            />
-            {errors.expiry && <span className="text-xs text-error">{errors.expiry}</span>}
-          </div>
-          <div className="flex flex-col gap-1">
-            <span className="flex items-center justify-between font-label-sm text-label-sm text-on-surface">
-              <label htmlFor="card-cvc">CVC</label>
-              <Icon size="xs" className="text-outline" title="3 digits on back">
-                help
-              </Icon>
-            </span>
-            <input
-              id="card-cvc"
-              type="password"
-              inputMode="numeric"
-              autoComplete="cc-csc"
-              maxLength={4}
-              placeholder="123"
-              value={values.cvc}
-              onChange={(event) => onChange("cvc", event.target.value.replace(/\D/g, "").slice(0, 4))}
-              className="w-full rounded-lg bg-surface-container-low px-3 py-2.5 text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none shadow-inner"
-            />
-            {errors.cvc && <span className="text-xs text-error">{errors.cvc}</span>}
-          </div>
-        </div>
-        <p className="flex items-center gap-1 text-caption text-on-surface-variant">
-          <Icon size="sm" className="text-primary">
-            lock
+
+        <p className="flex items-start gap-2 rounded-lg bg-paper-warm p-3 text-caption text-text-secondary">
+          <Icon size="sm" className="mt-0.5 shrink-0 text-steel">
+            info
           </Icon>
-          Demo checkout — format is validated locally, no real payment is processed.
+          {note}
         </p>
       </div>
     </section>

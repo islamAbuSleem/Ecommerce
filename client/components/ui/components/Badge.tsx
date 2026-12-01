@@ -8,9 +8,9 @@ type Props = {
 
 const toneClasses: Record<Tone, string> = {
   success: "bg-success-lightest text-success-foreground",
-  accent: "bg-accent-muted text-accent",
+  accent: "bg-accent-light text-accent-dark",
   info: "bg-info-lightest text-info-foreground",
-  warning: "bg-warning text-warning-foreground",
+  warning: "bg-warning-lightest text-warning",
   neutral: "bg-surface-secondary text-text-secondary",
 };
 
@@ -21,7 +21,7 @@ export function Badge({
 }: Props) {
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${toneClasses[tone]} ${className}`}
+      className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold ${toneClasses[tone]} ${className}`}
     >
       {children}
     </span>

@@ -24,55 +24,63 @@ type Props = {
 
 export function ProductCard({ product, className = "" }: Props) {
   const detailHref = `/products/${product.id}`;
-  const subline = stockSubline(product);
+  const state = stockSubline(product);
 
   return (
     <article
-      className={`group relative flex flex-col bg-surface-container-lowest rounded-xl p-2.5 shadow-sm transition-all duration-300 hover:shadow-md ${className}`}
+      className={`group flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors duration-200 hover:border-accent ${className}`}
     >
       <ProductImage product={product} />
 
-      <div className="flex flex-col flex-1 justify-between pt-2">
-        <div>
-          <div className="flex items-center justify-between gap-1 text-caption text-outline">
-            <span className="truncate hover:text-primary transition-colors flex items-center gap-1 min-w-0">
-              <span className="truncate">{product.sellerName ?? "Independent maker"}</span>
-              {product.sellerVerified && (
-                <Icon size="xs" filled className="text-primary shrink-0">
+      <div className="flex flex-1 flex-col gap-2.5 p-4">
+        <div className="flex items-center justify-between gap-2 text-caption">
+          <span className="flex min-w-0 items-center gap-1 text-text-secondary">
+            <span className="truncate">{product.sellerName ?? "Independent seller"}</span>
+            {product.sellerVerified && (
+              <>
+                <Icon size="xs" filled className="shrink-0 text-accent">
                   verified
                 </Icon>
+                <span className="sr-only">Approved seller</span>
+              </>
+            )}
+          </span>
+          {product.ratingAvg != null && (
+            <span className="flex shrink-0 items-center gap-1 text-ink tabular-nums">
+              <Icon size="xs" filled className="text-steel">
+                star
+              </Icon>
+              <span>{product.ratingAvg.toFixed(1)}</span>
+              {product.ratingCount != null && (
+                <span className="text-text-muted">({product.ratingCount})</span>
               )}
             </span>
-            {product.ratingAvg != null && (
-              <span className="flex items-center gap-0.5 text-on-surface text-caption shrink-0">
-                <Icon size="xs" filled className="text-tertiary-container">
-                  star
-                </Icon>
-                <span>{product.ratingAvg.toFixed(1)}</span>
-                {product.ratingCount != null && (
-                  <span className="text-outline">({product.ratingCount})</span>
-                )}
-              </span>
-            )}
-          </div>
-          <Link href={detailHref}>
-            <h3 className="text-body-sm text-on-surface font-semibold line-clamp-2 mt-0.5 leading-snug group-hover:text-primary transition-colors">
-              {product.name}
-            </h3>
-          </Link>
+          )}
         </div>
 
-        <div className="flex items-center justify-between pt-2 mt-1">
-          <span className="flex flex-col">
-            <span className="text-body-lg font-bold text-on-surface leading-none">
+        <h3 className="font-display text-headline-sm text-ink">
+          <Link
+            href={detailHref}
+            className="line-clamp-2 leading-snug transition-colors group-hover:text-accent"
+          >
+            {product.name}
+          </Link>
+        </h3>
+
+        <div className="mt-auto flex items-end justify-between gap-3 border-t border-line-soft pt-3">
+          <div className="min-w-0">
+            <p className="font-display text-headline-sm text-ink tabular-nums">
               ${product.price.toFixed(2)}
-            </span>
-            <span className={`text-caption mt-0.5 ${subline.className}`}>{subline.text}</span>
-          </span>
+            </p>
+            <p className={`mt-1 flex items-center gap-1.5 text-caption ${state.className}`}>
+              <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-current" />
+              <span className="truncate">{state.text}</span>
+            </p>
+          </div>
           <Link
             href={detailHref}
             aria-label={`View ${product.name}`}
-            className="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center shadow-sm transition-transform active:scale-90 hover:bg-primary-container"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line text-ink transition-colors hover:border-accent hover:bg-accent-light hover:text-accent"
           >
             <Icon size="md">arrow_forward</Icon>
           </Link>

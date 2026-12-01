@@ -7,7 +7,7 @@ import { specRows } from "./product-specs";
 type TabId = "story" | "specs";
 
 const TABS: { id: TabId; label: string }[] = [
-  { id: "story", label: "Technique & Story" },
+  { id: "story", label: "Description" },
   { id: "specs", label: "Specifications" },
 ];
 
@@ -40,7 +40,7 @@ export function ProductTabs({ product }: { product: Product }) {
       <div
         role="tablist"
         aria-label="Product information"
-        className="flex items-center gap-1 bg-surface-container-lowest rounded-xl shadow-sm p-1.5"
+        className="flex items-center gap-6 border-b border-line"
       >
         {TABS.map(({ id, label }, index) => {
           const selected = active === id;
@@ -58,10 +58,10 @@ export function ProductTabs({ product }: { product: Product }) {
               }}
               onKeyDown={(e) => handleTabKeyDown(e, index)}
               onClick={() => setActive(id)}
-              className={`px-4 py-2 rounded-lg text-label-md transition-colors ${
+              className={`-mb-px border-b-2 px-1 py-3 text-sm font-semibold transition-colors ${
                 selected
-                  ? "bg-primary text-on-primary"
-                  : "text-on-surface-variant hover:text-on-surface"
+                  ? "border-accent text-accent"
+                  : "border-transparent text-text-secondary hover:text-ink"
               }`}
             >
               {label}
@@ -70,22 +70,20 @@ export function ProductTabs({ product }: { product: Product }) {
         })}
       </div>
 
-      <div className="mt-3 bg-surface-container-lowest rounded-xl shadow-sm p-6">
+      <div className="pt-5">
         {active === "story" ? (
           <div
             role="tabpanel"
             id="product-panel-story"
             aria-labelledby="product-tab-story"
-            className="space-y-2"
           >
-            <h2 className="text-headline-sm text-on-surface">Technique &amp; Story</h2>
             {product.description ? (
-              <p className="text-body-md text-on-surface-variant leading-relaxed">
+              <p className="max-w-[68ch] text-body-md leading-relaxed text-text-secondary">
                 {product.description}
               </p>
             ) : (
-              <p className="text-body-md text-on-surface-variant leading-relaxed">
-                No story has been added for this piece yet.
+              <p className="text-body-md text-text-muted">
+                No description has been added for this item yet.
               </p>
             )}
           </div>
@@ -94,14 +92,12 @@ export function ProductTabs({ product }: { product: Product }) {
             role="tabpanel"
             id="product-panel-specs"
             aria-labelledby="product-tab-specs"
-            className="space-y-2"
           >
-            <h2 className="text-headline-sm text-on-surface">Specifications</h2>
-            <dl className="divide-y divide-surface-container-high">
+            <dl className="max-w-2xl divide-y divide-line border-t border-line">
               {rows.map(({ label, value }) => (
-                <div key={label} className="flex items-center justify-between gap-4 py-2.5">
-                  <dt className="text-label-sm text-on-surface-variant">{label}</dt>
-                  <dd className="text-body-sm text-on-surface text-right">{value}</dd>
+                <div key={label} className="flex items-center justify-between gap-4 py-3">
+                  <dt className="text-body-sm text-text-secondary">{label}</dt>
+                  <dd className="text-body-sm font-semibold text-ink text-right">{value}</dd>
                 </div>
               ))}
             </dl>

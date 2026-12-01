@@ -44,13 +44,13 @@ export function normaliseStatus(status: string | null | undefined): string {
 type StatusPill = { label: string; icon: string; chip: string };
 
 const KNOWN_PILLS: Record<string, StatusPill> = {
-  pending: { label: "Pending", icon: "hourglass_top", chip: "bg-surface-container-high text-on-surface" },
+  pending: { label: "Pending", icon: "schedule", chip: "bg-info-lightest text-info-foreground" },
 };
 
 const FALLBACK_PILL: StatusPill = {
   label: "Unknown",
   icon: "help",
-  chip: "bg-surface-container text-on-surface-variant",
+  chip: "bg-surface-secondary text-text-secondary",
 };
 
 export function statusPill(status: string): StatusPill {

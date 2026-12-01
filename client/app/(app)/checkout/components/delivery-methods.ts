@@ -12,16 +12,16 @@ export type DeliveryMethod = {
 export const DELIVERY_METHODS: DeliveryMethod[] = [
   {
     id: "standard",
-    label: "Standard Insured Delivery",
-    description: "Tracked carrier with direct tracking",
+    label: "Standard delivery",
+    description: "Included with every order",
     eta: "3–5 business days",
     price: 0,
     icon: "local_shipping",
   },
   {
     id: "express",
-    label: "Express Artisan Dispatch",
-    description: "Priority courier dispatch",
+    label: "Express delivery",
+    description: "Flat marketplace rate",
     eta: "1–2 business days",
     price: 12,
     icon: "bolt",

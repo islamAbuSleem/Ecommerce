@@ -30,7 +30,7 @@ export function ReviewActions({
   if (confirmingDecline) {
     return (
       <section
-        className="flex flex-col gap-3 rounded-xl bg-surface-container-lowest p-4 shadow-sm lg:p-6"
+        className="rounded-xl border border-line bg-surface p-5 lg:p-6"
         aria-label="Application resolution"
       >
         <DeclineConfirm
@@ -45,19 +45,19 @@ export function ReviewActions({
 
   return (
     <section
-      className="flex flex-col gap-3 rounded-xl bg-surface-container-lowest p-4 shadow-sm lg:p-6"
+      className="rounded-xl border border-line bg-surface p-5 lg:p-6"
       aria-label="Application resolution"
     >
-      <h2 className="text-label-md text-on-surface">Application resolution</h2>
+      <h2 className="text-label-md text-ink">Application resolution</h2>
 
-      <div className="flex flex-col gap-2">
+      <div className="mt-4 flex flex-col gap-2">
         <button
           type="button"
           disabled={busy}
           onClick={onApprove}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-label-md text-on-primary shadow-sm transition-colors hover:bg-primary-container disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 py-3 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60"
         >
-          <Icon size="md" aria-hidden="true">assignment_turned_in</Icon>
+          <Icon size="md">assignment_turned_in</Icon>
           {deciding === "approve" ? "Approving…" : "Approve application"}
         </button>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -65,32 +65,34 @@ export function ReviewActions({
             type="button"
             disabled={busy}
             onClick={onRequestInfo}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-surface-container-low px-3 py-2.5 text-label-sm text-on-surface transition-colors hover:bg-surface-container-high disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-2.5 text-label-md text-ink transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <Icon size="sm" aria-hidden="true">edit_document</Icon>
+            <Icon size="sm">edit_document</Icon>
             Note what you need
           </button>
           <button
             type="button"
             disabled={busy}
             onClick={onAskDecline}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-error-container px-3 py-2.5 text-label-sm text-on-error-container transition-colors hover:bg-error-container/60 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-error-container bg-error-container/40 px-3 py-2.5 text-label-md text-on-error-container transition-colors hover:bg-error-container/60 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <Icon size="sm" aria-hidden="true">block</Icon>
+            <Icon size="sm">block</Icon>
             Decline
           </button>
         </div>
       </div>
 
       {infoRequested && (
-        <p className="flex items-start gap-2 rounded-lg bg-surface-container-low/60 p-3 text-caption text-on-surface-variant">
-          <Icon size="sm" className="mt-0.5 shrink-0 text-primary" aria-hidden="true">forward_to_inbox</Icon>
-          Aura has no email pipeline, so nothing was sent to the applicant. Write what you need in
-          the review note — it is stored on the application when you record a decision.
+        <p className="mt-3 flex items-start gap-2 rounded-lg border border-line-soft bg-paper-warm/50 p-3 text-caption text-text-secondary">
+          <Icon size="sm" className="mt-0.5 shrink-0 text-accent">
+            forward_to_inbox
+          </Icon>
+          Marketplace has no email pipeline, so nothing was sent to the applicant. Write what you
+          need in the review note — it is stored on the application when you record a decision.
         </p>
       )}
 
-      <p className="text-caption text-outline">
+      <p className="mt-3 text-caption text-steel">
         Approving sets the account to seller and opens the seller dashboard. No onboarding email,
         payout account or store subdomain is created.
       </p>

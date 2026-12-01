@@ -11,51 +11,65 @@ type Props = {
 };
 
 export function OrderSummary({ items, subtotal, shippingLabel, shippingCost, total }: Props) {
+  const itemCount = items.reduce((sum, line) => sum + line.qty, 0);
+
   return (
     <section
-      aria-label="Order summary"
-      className="bg-surface-container-lowest rounded-2xl p-5 shadow-sm"
+      aria-labelledby="checkout-summary"
+      className="overflow-hidden rounded-xl border border-line bg-surface"
     >
-      <h2 className="text-headline-sm text-on-surface pb-4">Order Summary</h2>
-      <ul className="flex flex-col gap-2 pb-2">
-        {items.map(({ product, qty }) => (
-          <li key={product.id} className="flex items-center justify-between gap-2 text-body-md">
-            <span className="truncate text-on-surface-variant">
-              {product.name} <span className="text-outline">× {qty}</span>
-            </span>
-            <span className="shrink-0 text-on-surface font-semibold">
-              {formatPrice(product.price * qty)}
-            </span>
-          </li>
-        ))}
-      </ul>
-      <div className="flex flex-col gap-2.5 pt-2">
-        <div className="flex items-center justify-between text-body-md text-on-surface-variant">
-          <span>Subtotal ({items.reduce((sum, line) => sum + line.qty, 0)} items)</span>
-          <span className="text-on-surface font-semibold">{formatPrice(subtotal)}</span>
-        </div>
-        <div className="flex items-center justify-between text-body-md text-on-surface-variant">
-          <span>{shippingLabel}</span>
-          <span className={`font-semibold ${shippingCost === 0 ? "text-primary" : "text-on-surface"}`}>
-            {shippingCost === 0 ? "FREE" : formatPrice(shippingCost)}
+      <div className="border-b border-line px-5 py-4">
+        <h2 id="checkout-summary" className="text-headline-sm text-ink">
+          Order summary
+        </h2>
+      </div>
+
+      <div className="px-5 py-4">
+        <ul className="flex flex-col gap-2.5">
+          {items.map(({ product, qty }) => (
+            <li
+              key={product.id}
+              className="flex items-baseline justify-between gap-3 text-body-sm"
+            >
+              <span className="min-w-0 text-text-secondary">
+                <span className="block truncate text-ink">{product.name}</span>
+                <span className="text-caption tabular-nums text-steel">Qty {qty}</span>
+              </span>
+              <span className="shrink-0 font-medium tabular-nums text-ink">
+                {formatPrice(product.price * qty)}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <dl className="mt-4 space-y-2 border-t border-line-soft pt-4 text-body-sm">
+          <div className="flex items-baseline justify-between gap-3">
+            <dt className="text-text-secondary">
+              Subtotal ({itemCount} {itemCount === 1 ? "item" : "items"})
+            </dt>
+            <dd className="tabular-nums text-ink">{formatPrice(subtotal)}</dd>
+          </div>
+          <div className="flex items-baseline justify-between gap-3">
+            <dt className="text-text-secondary">{shippingLabel}</dt>
+            <dd className={`tabular-nums ${shippingCost === 0 ? "text-accent" : "text-ink"}`}>
+              {shippingCost === 0 ? "Free" : formatPrice(shippingCost)}
+            </dd>
+          </div>
+        </dl>
+
+        <div className="mt-4 flex items-baseline justify-between gap-3 border-t border-line pt-4">
+          <span className="text-label-md text-ink">Total</span>
+          <span className="font-display text-headline-md tabular-nums text-ink">
+            {formatPrice(total)}
           </span>
         </div>
-        <div className="h-px w-full bg-surface-container-high" />
-        <div className="flex items-center justify-between">
-          <span className="text-label-md text-on-surface">Order Total</span>
-          <span className="text-headline-md text-on-surface font-bold">{formatPrice(total)}</span>
-        </div>
-      </div>
-      <div className="mt-4 flex items-center gap-2 rounded-xl bg-surface-container-low p-3">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-container-lowest text-primary shadow-sm">
-          <Icon size="md">verified</Icon>
-        </span>
-        <div className="min-w-0">
-          <p className="text-label-sm text-on-surface font-semibold">Buyer Guarantee</p>
-          <p className="text-caption text-on-surface-variant">
-            Full refund if the item is not as described.
-          </p>
-        </div>
+
+        <p className="mt-4 flex items-start gap-2 rounded-lg bg-paper-warm p-3 text-caption text-text-secondary">
+          <Icon size="sm" className="mt-0.5 shrink-0 text-steel">
+            inventory_2
+          </Icon>
+          Stock is checked again when you place the order.
+        </p>
       </div>
     </section>
   );

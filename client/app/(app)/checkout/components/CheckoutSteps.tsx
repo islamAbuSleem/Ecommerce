@@ -1,12 +1,10 @@
 import { Icon } from "@/components/ui/components/Icon";
 
-const STEPS: { id: string; label: string; icon: string }[] = [
-  { id: "cart", label: "Cart", icon: "shopping_bag" },
-  { id: "details", label: "Shipping & Payment", icon: "credit_card" },
-  { id: "confirmation", label: "Confirmation", icon: "check" },
+const STEPS: { id: string; label: string }[] = [
+  { id: "cart", label: "Cart" },
+  { id: "details", label: "Delivery & payment" },
+  { id: "confirmation", label: "Confirmation" },
 ];
-
-const FILL_WIDTHS = ["w-0", "w-1/2", "w-full"];
 
 type Props = {
   current: number;
@@ -14,41 +12,36 @@ type Props = {
 
 export function CheckoutSteps({ current }: Props) {
   return (
-    <nav
-      aria-label="Checkout steps"
-      className="bg-surface-container-lowest rounded-xl p-4 shadow-sm"
-    >
-      <ol className="relative flex items-center justify-between">
-        <div aria-hidden className="absolute right-8 left-8 top-4 h-0.5 bg-surface-container-highest" />
-        <div
-          aria-hidden
-          className={`absolute top-4 left-8 h-0.5 bg-primary transition-all ${FILL_WIDTHS[Math.min(Math.max(current, 0), STEPS.length - 1)]}`}
-        />
+    <nav aria-label="Checkout steps" className="border-y border-line">
+      <ol className="grid grid-cols-3">
         {STEPS.map((step, index) => {
           const completed = index < current;
           const active = index === current;
+          const markerTone = active
+            ? "border-accent bg-accent text-paper-bright"
+            : completed
+              ? "border-accent bg-accent-light text-accent"
+              : "border-line bg-surface text-steel";
+          const labelTone = active
+            ? "text-ink"
+            : completed
+              ? "text-accent"
+              : "text-steel";
+
           return (
-            <li key={step.id} className="relative z-10 flex flex-col items-center gap-1">
+            <li
+              key={step.id}
+              aria-current={active ? "step" : undefined}
+              className="flex min-w-0 items-center gap-2 py-4 pr-2 sm:gap-3 sm:pr-4"
+            >
               <span
-                aria-current={active ? "step" : undefined}
-                className={`flex h-8 w-8 items-center justify-center rounded-full shadow-sm ${
-                  completed || active
-                    ? "bg-primary text-on-primary"
-                    : "bg-surface-container-high text-on-surface-variant"
-                } ${active ? "ring-4 ring-primary-fixed" : ""}`}
+                aria-hidden="true"
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-caption font-semibold tabular-nums ${markerTone}`}
               >
-                {completed ? (
-                  <Icon size="sm">check</Icon>
-                ) : active ? (
-                  <Icon size="sm">{step.icon}</Icon>
-                ) : (
-                  <span className="text-label-sm">{index + 1}</span>
-                )}
+                {completed ? <Icon size="sm">check</Icon> : `0${index + 1}`}
               </span>
               <span
-                className={`text-label-sm ${
-                  completed || active ? "text-primary" : "text-on-surface-variant"
-                }`}
+                className={`min-w-0 text-caption font-semibold uppercase leading-tight tracking-[0.08em] sm:text-label-sm ${labelTone}`}
               >
                 {step.label}
               </span>

@@ -14,45 +14,51 @@ export function OrdersOverTimeChart({ series, label }: Props) {
   const last = series[series.length - 1];
 
   return (
-    <section className="flex flex-col rounded-xl bg-surface-container-lowest p-4 shadow-sm">
-      <div className="flex items-center justify-between">
-        <h2 className="text-headline-sm text-on-surface">Orders over time</h2>
-        <span className="text-caption text-on-surface-variant">{label}</span>
+    <section className="overflow-hidden rounded-xl border border-line bg-surface">
+      <div className="flex items-baseline justify-between gap-3 border-b border-line bg-paper-warm px-5 py-3">
+        <h2 className="text-headline-sm text-ink">Orders over time</h2>
+        <span className="text-caption text-steel">{label}</span>
       </div>
 
-      <div
-        className="mt-4 flex h-32 items-end gap-px"
-        role="img"
-        aria-label={`${label}: ${formatInt(totalOrders)} orders, ${formatCurrency(totalGmv)} in gross sales`}
-      >
-        {series.map((point) => {
-          const heightPct =
-            maxOrders > 0 ? Math.max((point.orders / maxOrders) * 100, point.orders > 0 ? 6 : 0) : 0;
-          return (
-            <div
-              key={point.day}
-              className="flex h-full flex-1 items-end"
-              title={`${point.day} — ${point.orders} orders, ${formatCurrency(point.gmv)}`}
-            >
+      <div className="p-5">
+        <div
+          className="flex h-36 items-end gap-px"
+          role="img"
+          aria-label={`${label}: ${formatInt(totalOrders)} orders, ${formatCurrency(totalGmv)} in gross sales`}
+        >
+          {series.map((point) => {
+            const heightPct =
+              maxOrders > 0
+                ? Math.max((point.orders / maxOrders) * 100, point.orders > 0 ? 6 : 0)
+                : 0;
+            return (
               <div
-                className={`w-full rounded-t ${point.orders > 0 ? "bg-primary" : "bg-surface-container"}`}
-                style={{ height: `${heightPct}%` }}
-              />
-            </div>
-          );
-        })}
-      </div>
+                key={point.day}
+                className="flex h-full flex-1 items-end"
+                title={`${point.day} — ${point.orders} orders, ${formatCurrency(point.gmv)}`}
+              >
+                <div
+                  className={`w-full rounded-t-sm ${
+                    point.orders > 0 ? "bg-accent" : "bg-line-soft"
+                  }`}
+                  style={{ height: `${heightPct}%` }}
+                />
+              </div>
+            );
+          })}
+        </div>
 
-      <div className="mt-2 flex justify-between text-caption text-on-surface-variant">
-        <span>{first?.day}</span>
-        <span>{last?.day}</span>
-      </div>
+        <div className="mt-2 flex justify-between text-caption text-steel">
+          <span>{first?.day}</span>
+          <span>{last?.day}</span>
+        </div>
 
-      <div className="mt-3 flex items-center justify-between border-t border-border pt-3">
-        <span className="text-body-sm text-on-surface-variant">
-          {formatInt(totalOrders)} orders · {label}
-        </span>
-        <span className="text-label-md text-on-surface">{formatCurrency(totalGmv)}</span>
+        <div className="mt-4 flex items-center justify-between gap-3 border-t border-line-soft pt-3">
+          <span className="text-body-sm text-text-secondary">
+            {formatInt(totalOrders)} orders · {label}
+          </span>
+          <span className="text-label-md text-ink tabular-nums">{formatCurrency(totalGmv)}</span>
+        </div>
       </div>
     </section>
   );

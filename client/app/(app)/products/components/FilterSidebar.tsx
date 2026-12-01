@@ -16,11 +16,11 @@ type Props = {
 };
 
 export function FilterSidebar({ activeCategory, activePill, pills, tags, maxPrice, onMaxPrice, onToggleCategory, onSelectPill }: Props) {
-  return (
-    <aside className="hidden lg:block lg:col-span-3 lg:sticky lg:top-24 space-y-4">
-      <div className="bg-surface-container-lowest p-5 rounded-xl shadow-sm space-y-3">
-        <span className="text-headline-sm text-on-surface">Categories</span>
-        <div className="space-y-2 text-body-sm">
+  const controls = (
+    <div className="space-y-5">
+      <section>
+        <h2 className="text-label-sm uppercase tracking-[0.12em] text-steel">Departments</h2>
+        <div className="mt-2.5 space-y-0.5">
           {tags.map(({ id, label }) => {
             const active = activeCategory === id;
             return (
@@ -29,27 +29,32 @@ export function FilterSidebar({ activeCategory, activePill, pills, tags, maxPric
                 type="button"
                 onClick={() => onToggleCategory(id)}
                 aria-pressed={active}
-                className="flex items-center justify-between w-full group cursor-pointer"
+                className={`flex w-full items-center justify-between gap-3 rounded-md px-2 py-2 text-left text-body-sm transition-colors ${
+                  active
+                    ? "bg-accent-light font-semibold text-accent"
+                    : "text-text-secondary hover:bg-paper-warm hover:text-ink"
+                }`}
               >
+                <span>{label}</span>
                 <span
-                  className={`flex items-center gap-2 ${
-                    active ? "text-primary font-semibold" : "text-on-surface-variant group-hover:text-on-surface"
+                  aria-hidden="true"
+                  className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[3px] border ${
+                    active
+                      ? "border-accent bg-accent text-paper-bright"
+                      : "border-line bg-surface"
                   }`}
                 >
-                  <Icon size="md" filled={active} aria-hidden="true">
-                    {active ? "check_box" : "check_box_outline_blank"}
-                  </Icon>
-                  {label}
+                  {active && <Icon size="xs">check</Icon>}
                 </span>
               </button>
             );
           })}
         </div>
-      </div>
+      </section>
 
-      <div className="bg-surface-container-lowest p-5 rounded-xl shadow-sm space-y-3">
-        <span className="text-headline-sm text-on-surface">Refine</span>
-        <div className="space-y-2 text-body-sm">
+      <section className="border-t border-line-soft pt-5">
+        <h2 className="text-label-sm uppercase tracking-[0.12em] text-steel">Refine</h2>
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
           {pills.filter((p) => p.id !== "all").map(({ id, label }) => {
             const active = activePill === id;
             return (
@@ -58,28 +63,23 @@ export function FilterSidebar({ activeCategory, activePill, pills, tags, maxPric
                 type="button"
                 onClick={() => onSelectPill(active ? "all" : id)}
                 aria-pressed={active}
-                className="flex items-center justify-between w-full group cursor-pointer"
+                className={`rounded-lg border px-2.5 py-1 text-body-sm font-medium transition-colors ${
+                  active
+                    ? "border-accent bg-accent text-paper-bright"
+                    : "border-line bg-surface text-text-secondary hover:border-accent hover:text-accent"
+                }`}
               >
-                <span
-                  className={`flex items-center gap-2 ${
-                    active ? "text-primary font-semibold" : "text-on-surface-variant group-hover:text-on-surface"
-                  }`}
-                >
-                  <Icon size="md" filled={active} aria-hidden="true">
-                    {active ? "check_box" : "check_box_outline_blank"}
-                  </Icon>
-                  {label}
-                </span>
+                {label}
               </button>
             );
           })}
         </div>
-      </div>
+      </section>
 
-      <div className="bg-surface-container-lowest p-5 rounded-xl shadow-sm space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-headline-sm text-on-surface">Max price</span>
-          <span aria-live="polite" className="text-label-sm text-on-surface-variant">
+      <section className="border-t border-line-soft pt-5">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 className="text-label-sm uppercase tracking-[0.12em] text-steel">Price</h2>
+          <span aria-live="polite" className="text-body-sm font-medium text-ink">
             {maxPrice == null ? "Any price" : `Up to $${maxPrice}`}
           </span>
         </div>
@@ -95,28 +95,53 @@ export function FilterSidebar({ activeCategory, activePill, pills, tags, maxPric
           }}
           aria-label="Maximum price"
           aria-valuetext={maxPrice == null ? "Any price" : `Up to $${maxPrice}`}
-          className="w-full accent-primary cursor-pointer"
+          className="mt-3 w-full cursor-pointer accent-accent"
         />
+        <div className="mt-1 flex justify-between text-caption text-steel">
+          <span>$0</span>
+          <span>$1,000+</span>
+        </div>
         {maxPrice != null && (
           <button
             type="button"
             onClick={() => onMaxPrice(null)}
-            className="text-label-sm text-primary hover:text-on-primary-fixed-variant font-semibold underline underline-offset-2"
+            className="mt-2 text-body-sm font-medium text-accent underline-offset-4 hover:underline"
           >
             Clear price filter
           </button>
         )}
-      </div>
+      </section>
 
-      <div className="bg-surface-container-high/60 p-4 rounded-xl space-y-2">
-        <div className="flex items-center gap-2 text-primary font-semibold text-label-md">
-          <Icon size="md" aria-hidden="true">verified_user</Icon>
-          <span>Provenance Pledge</span>
+      <section className="rounded-lg bg-paper-warm p-4">
+        <div className="flex items-center gap-2 text-accent">
+          <Icon size="sm">storefront</Icon>
+          <h2 className="text-label-md text-ink">Seller status</h2>
         </div>
-        <p className="text-caption text-on-surface-variant">
-          Each artisan&apos;s identity and studio methods are independently vetted before listing.
+        <p className="mt-1.5 text-caption text-text-secondary">
+          Verified sellers have an approved seller account. Prices, stock and shipping are set per
+          listing by the seller.
         </p>
-      </div>
-    </aside>
+      </section>
+    </div>
+  );
+
+  return (
+    <>
+      <aside className="hidden lg:col-span-3 lg:block">
+        <div className="rounded-xl border border-line bg-surface p-5 lg:sticky lg:top-24">
+          {controls}
+        </div>
+      </aside>
+
+      <details className="order-first rounded-xl border border-line bg-surface lg:hidden">
+        <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4 text-label-md text-ink [&::-webkit-details-marker]:hidden">
+          Filters
+          <Icon size="md" className="text-steel">
+            tune
+          </Icon>
+        </summary>
+        <div className="border-t border-line-soft p-5">{controls}</div>
+      </details>
+    </>
   );
 }

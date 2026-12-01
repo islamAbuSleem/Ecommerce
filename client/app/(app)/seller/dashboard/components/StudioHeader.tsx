@@ -6,53 +6,59 @@ import { Icon } from "@/components/ui/components/Icon";
 
 export function StudioHeader() {
   const { user } = useAuth();
-  const studioName = user?.fullName || user?.email || "Your studio";
+  const studioName = user?.fullName || user?.email || "Your seller account";
 
   return (
-    <div className="rounded-xl bg-surface-container-lowest p-4 shadow-sm lg:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+    <div>
+      <nav
+        aria-label="Breadcrumb"
+        className="flex items-center gap-1.5 py-5 text-caption text-steel"
+      >
+        <Link href="/" className="transition-colors hover:text-accent">
+          Home
+        </Link>
+        <Icon size="xs">chevron_right</Icon>
+        <span>Seller workspace</span>
+        <Icon size="xs">chevron_right</Icon>
+        <span aria-current="page" className="text-ink">
+          Dashboard
+        </span>
+      </nav>
+
+      <header className="flex flex-col gap-4 border-b border-line pb-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0">
-          <nav
-            aria-label="Breadcrumb"
-            className="hidden items-center gap-1 text-label-sm text-on-surface-variant lg:flex"
-          >
-            <Link href="/seller/dashboard" className="transition-colors hover:text-primary">
-              Seller Studio
-            </Link>
-            <Icon size="xs" className="text-outline-variant" aria-hidden="true">chevron_right</Icon>
-            <span className="font-semibold text-on-surface">Dashboard</span>
-          </nav>
-          <div className="mt-1 flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-2 rounded-full bg-surface-container-lowest px-3 py-1.5 shadow-sm">
-              <span className="h-2.5 w-2.5 rounded-full bg-secondary" aria-hidden="true" />
-              <h1 className="truncate text-headline-sm text-on-surface">{studioName}</h1>
-            </div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-secondary-fixed px-2.5 py-1 text-label-sm font-semibold text-on-secondary-fixed">
-              <span className="h-1.5 w-1.5 rounded-full bg-secondary" aria-hidden="true" />
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="font-display text-headline-lg-mobile text-ink sm:text-headline-lg">
+              Seller dashboard
+            </h1>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-success-lightest px-2.5 py-1 text-xs font-semibold text-success-foreground">
+              <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
               Approved seller
             </span>
           </div>
-          <p className="mt-1 text-caption text-on-surface-variant">
-            Signed in as {user?.email}
+          <p className="mt-2 text-body-md text-text-secondary">
+            {studioName}
+            {user?.fullName && user?.email ? <> · {user.email}</> : null}
           </p>
         </div>
+
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/products"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-surface-container-lowest px-4 py-2 text-label-md text-on-surface shadow-sm transition-colors hover:bg-surface-container-high"
+            className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
           >
             Browse marketplace
-            <Icon size="xs" className="text-on-surface-variant" aria-hidden="true">open_in_new</Icon>
+            <Icon size="sm">open_in_new</Icon>
           </Link>
           <Link
             href="/seller/products/new"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-label-md text-on-primary shadow-sm transition-colors hover:bg-primary-container"
+            className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark"
           >
-            <Icon size="sm" aria-hidden="true">add</Icon>
-            Add new product
+            <Icon size="sm">add</Icon>
+            Add product
           </Link>
         </div>
-      </div>
+      </header>
     </div>
   );
 }

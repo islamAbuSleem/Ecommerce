@@ -7,8 +7,8 @@ export function stockChip(stock: number | null | undefined): string | null {
 
 export function stockChipClass(stock: number | null | undefined): string {
   if (stock == null) return "";
-  if (stock <= 0) return "bg-error-container text-on-error-container";
-  return "bg-warning text-warning-foreground";
+  if (stock <= 0) return "border border-line bg-paper-bright text-text-secondary";
+  return "border border-warning-lightest bg-warning-lightest text-warning";
 }
 
 export function stockSubline(product: { stock?: number | null; freeShipping?: boolean }): {
@@ -16,11 +16,12 @@ export function stockSubline(product: { stock?: number | null; freeShipping?: bo
   className: string;
 } {
   if (product.stock != null && product.stock <= 0)
-    return { text: "Out of stock", className: "text-outline" };
-  if (product.freeShipping) return { text: "Free shipping", className: "text-secondary" };
-  if (product.stock == null) return { text: "In stock", className: "text-outline" };
-  if (product.stock <= 5) return { text: `Only ${product.stock} left`, className: "text-tertiary" };
-  return { text: "In stock", className: "text-outline" };
+    return { text: "Out of stock", className: "text-text-muted" };
+  if (product.freeShipping) return { text: "Free shipping", className: "text-text-secondary" };
+  if (product.stock == null) return { text: "Stock not listed", className: "text-text-muted" };
+  if (product.stock <= 5)
+    return { text: `Only ${product.stock} left`, className: "text-accent" };
+  return { text: "In stock", className: "text-text-secondary" };
 }
 
 export function StockBadge({ stock }: { stock: number | null | undefined }) {
@@ -29,7 +30,7 @@ export function StockBadge({ stock }: { stock: number | null | undefined }) {
 
   return (
     <span
-      className={`px-2 py-0.5 rounded-full text-caption font-semibold shadow-sm ${stockChipClass(stock)}`}
+      className={`rounded-full px-2 py-0.5 text-xs font-semibold ${stockChipClass(stock)}`}
     >
       {chip}
     </span>

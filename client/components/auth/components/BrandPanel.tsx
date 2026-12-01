@@ -1,54 +1,47 @@
-import Link from "next/link";
 import type { BrandCopy } from "./AuthShell";
 import { FeatureGrid } from "./FeatureGrid";
-import { Icon } from "@/components/ui/components/Icon";
+
+const FACTS: { index: string; title: string; copy: string }[] = [
+  {
+    index: "01",
+    title: "Browse six departments",
+    copy: "One directory for the whole catalog, from every approved seller.",
+  },
+  {
+    index: "02",
+    title: "Compare real listings",
+    copy: "Seller, price, and live stock are shown on every item.",
+  },
+  {
+    index: "03",
+    title: "Check out once",
+    copy: "Items from several sellers become a single order.",
+  },
+];
 
 export function BrandPanel({ brand }: { brand: BrandCopy }) {
   return (
-    <>
-      <div className="relative z-10 flex flex-col gap-8">
-        <Link href="/" className="flex items-center gap-3 w-fit">
-          <span className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-primary text-on-primary shadow-sm">
-            <Icon size="md">token</Icon>
-          </span>
-          <div className="flex flex-col">
-            <span className="text-headline-sm text-on-surface tracking-tight">Aura Commerce</span>
-            <span className="text-caption text-on-surface-variant uppercase tracking-wider">Provenance Protocol</span>
-          </div>
-        </Link>
-        <div className="flex flex-col gap-4 mt-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container text-primary w-fit">
-            <Icon size="xs" filled>verified</Icon>
-            <span className="text-label-sm font-semibold tracking-wide uppercase">Curation Collective</span>
-          </div>
-          <h1 className="text-display-lg text-on-surface tracking-tight">
-            {brand.headline}
-          </h1>
-          <p className="text-body-lg text-on-surface-variant leading-relaxed">
-            {brand.subcopy}
-          </p>
-        </div>
-        <div className="relative rounded-xl overflow-hidden bg-surface shadow-sm p-5 mt-2">
-          <div className="flex items-start gap-4">
-            <div className="w-16 h-16 rounded-lg overflow-hidden shrink-0 bg-surface-container-highest flex items-center justify-center">
-              <Icon size="xl" className="text-primary">auto_stories</Icon>
-            </div>
-            <div className="flex flex-col justify-center min-w-0">
-              <p className="text-body-md text-on-surface italic leading-snug">
-                &ldquo;{brand.quote}&rdquo;
-              </p>
-              <div className="flex items-center gap-2 mt-2">
-                <span className="text-label-md text-on-surface font-semibold truncate">{brand.name}</span>
-                <span className="w-1 h-1 rounded-full bg-outline-variant" />
-                <span className="text-caption text-primary">{brand.shop}</span>
-              </div>
-            </div>
-          </div>
-        </div>
+    <div className="flex w-full flex-col justify-between gap-10">
+      <div>
+        <h2 className="font-display text-headline-lg text-ink">{brand.headline}</h2>
+        <p className="mt-4 max-w-md text-body-md text-text-secondary">{brand.subcopy}</p>
       </div>
-      <div className="relative z-10 pt-8 mt-8">
-        <FeatureGrid />
-      </div>
-    </>
+
+      <ul className="border-t border-line">
+        {FACTS.map(({ index, title, copy }) => (
+          <li key={index} className="flex gap-4 border-b border-line py-4">
+            <span className="shrink-0 font-display text-headline-sm text-steel tabular-nums">
+              {index}
+            </span>
+            <div className="min-w-0">
+              <span className="block text-headline-sm text-ink">{title}</span>
+              <span className="mt-1 block text-body-sm text-text-secondary">{copy}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <FeatureGrid />
+    </div>
   );
 }

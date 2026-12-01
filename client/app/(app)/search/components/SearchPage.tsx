@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { ProductCard } from "@/components/products/components/ProductCard";
 import { isVerifiedSeller } from "@/components/products/sellers";
 import { Input } from "@/components/ui/components/Input";
+import { Button } from "@/components/ui/components/Button";
 import { SkeletonGrid } from "../../products/components/SkeletonGrid";
 import { Pagination } from "../../products/components/Pagination";
 import { Icon } from "@/components/ui/components/Icon";
@@ -60,6 +61,14 @@ function buildQuery(f: Omit<FilterState, "q"> & { q: string }): string {
   if (f.sort !== "newest") params.set("sort", f.sort);
   if (f.page > 1) params.set("page", String(f.page));
   return params.toString();
+}
+
+function toggleClasses(active: boolean): string {
+  return `rounded-lg border px-2.5 py-1 text-body-sm font-medium transition-colors ${
+    active
+      ? "border-accent bg-accent text-paper-bright"
+      : "border-line bg-surface text-text-secondary hover:border-accent hover:text-accent"
+  }`;
 }
 
 export function SearchPage() {
@@ -175,233 +184,283 @@ export function SearchPage() {
   const hasFilters = Boolean(
     debouncedQ || category || minPrice || maxPrice || inStock || freeShipping || verifiedSeller,
   );
+  const activeCategories = category.split(",").map((entry) => entry.trim()).filter(Boolean);
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6">
-      <div className="flex flex-col gap-4 pt-4 lg:pt-6">
-        <div>
-          <h1 className="text-headline-lg text-on-surface tracking-tight">Search the marketplace</h1>
-          <p className="text-body-sm text-on-surface-variant">
-            Full-text search across names, descriptions, categories and sellers, with advanced filters.
-          </p>
-        </div>
+    <div className="mx-auto w-full max-w-[1440px] px-4 pb-20 sm:px-6 lg:px-8">
+      <header className="border-b border-line pb-6 pt-6">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="max-w-2xl lg:col-span-6">
+            <h1 className="text-headline-lg-mobile text-ink sm:text-headline-lg">
+              Search the directory
+            </h1>
+            <p className="mt-2 text-body-md text-text-secondary">
+              Search products, categories and sellers. Narrow the list by price, stock, seller
+              status and shipping.
+            </p>
+          </div>
 
-        <div className="relative w-full lg:max-w-xl">
-          <Input
-            icon="search"
-            value={q}
-            onChange={(event) => setQ(event.target.value)}
-            placeholder="Search products, categories or sellers..."
-            aria-label="Search products"
-          />
-          {q && (
-            <button
-              type="button"
-              aria-label="Clear search"
-              onClick={() => setQ("")}
-              className="absolute inset-y-0 right-0 flex items-center pr-3 text-outline transition-colors hover:text-primary"
-            >
-              <Icon size="md">close</Icon>
-            </button>
-          )}
+          <div className="relative w-full lg:col-span-6 lg:max-w-xl lg:justify-self-end">
+            <Input
+              icon="search"
+              value={q}
+              onChange={(event) => setQ(event.target.value)}
+              placeholder="Search products, categories or sellers…"
+              aria-label="Search products"
+              className="pr-11"
+            />
+            {q && (
+              <button
+                type="button"
+                aria-label="Clear search"
+                onClick={() => setQ("")}
+                className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-steel transition-colors hover:bg-paper-warm hover:text-ink"
+              >
+                <Icon size="md">close</Icon>
+              </button>
+            )}
+          </div>
         </div>
-      </div>
+      </header>
 
-      <div className="mt-4 grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+      <div className="mt-6 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
         <aside className="lg:col-span-3">
-          <div className="flex flex-col gap-5 rounded-xl bg-surface-container-lowest p-4 shadow-sm lg:sticky lg:top-24">
-            <div className="flex items-center justify-between">
-              <h2 className="text-headline-sm text-on-surface">Filters</h2>
+          <div className="flex flex-col rounded-xl border border-line bg-surface p-5 lg:sticky lg:top-24">
+            <div className="flex items-center justify-between gap-3 border-b border-line-soft pb-4">
+              <h2 className="text-label-sm uppercase tracking-[0.12em] text-steel">Refine</h2>
               {hasFilters && (
-                <button type="button" onClick={resetAll} className="text-label-sm text-primary hover:underline">
+                <button
+                  type="button"
+                  onClick={resetAll}
+                  className="text-body-sm font-medium text-accent underline-offset-4 hover:underline"
+                >
                   Reset
                 </button>
               )}
             </div>
 
-            <div className="flex flex-col gap-2">
-              <span className="text-caption uppercase tracking-wider text-on-surface-variant">Category</span>
-              <div className="flex flex-wrap gap-1.5">
-                {SEARCH_CATEGORIES.map((cat) => {
-                  const active = category.split(",").includes(cat);
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => toggleCategory(cat)}
-                      className={`rounded-full px-2.5 py-1 text-label-sm transition-colors ${
-                        active
-                          ? "bg-primary text-on-primary"
-                          : "bg-surface-container text-on-surface hover:bg-surface-container-high"
-                      }`}
-                    >
-                      {cat}
-                    </button>
-                  );
-                })}
+            <div className="flex flex-col gap-5 pt-4">
+              <div role="group" aria-label="Departments">
+                <h3 className="text-label-sm uppercase tracking-[0.12em] text-steel">
+                  Departments
+                </h3>
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {SEARCH_CATEGORIES.map((cat) => {
+                    const active = activeCategories.includes(cat);
+                    return (
+                      <button
+                        key={cat}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => toggleCategory(cat)}
+                        className={toggleClasses(active)}
+                      >
+                        {cat}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
 
-            <div className="flex flex-col gap-2">
-              <span className="text-caption uppercase tracking-wider text-on-surface-variant">Price</span>
-              <div className="flex items-center gap-2">
-                <input
-                  type="number"
-                  min={0}
-                  value={minPrice}
+              <div role="group" aria-label="Price" className="border-t border-line-soft pt-5">
+                <h3 className="text-label-sm uppercase tracking-[0.12em] text-steel">Price</h3>
+                <div className="mt-2.5 flex items-center gap-2">
+                  <input
+                    type="number"
+                    min={0}
+                    value={minPrice}
+                    onChange={(event) => {
+                      setMinPrice(event.target.value);
+                      setPage(1);
+                    }}
+                    placeholder="Min"
+                    aria-label="Minimum price"
+                    className="h-9 w-full rounded-lg border border-line bg-surface px-2.5 text-body-sm text-ink placeholder:text-steel focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                  />
+                  <span className="text-steel">–</span>
+                  <input
+                    type="number"
+                    min={0}
+                    value={maxPrice}
+                    onChange={(event) => {
+                      setMaxPrice(event.target.value);
+                      setPage(1);
+                    }}
+                    placeholder="Max"
+                    aria-label="Maximum price"
+                    className="h-9 w-full rounded-lg border border-line bg-surface px-2.5 text-body-sm text-ink placeholder:text-steel focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                  />
+                </div>
+              </div>
+
+              <div role="group" aria-label="Show only" className="border-t border-line-soft pt-5">
+                <h3 className="text-label-sm uppercase tracking-[0.12em] text-steel">
+                  Show only
+                </h3>
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    aria-pressed={inStock}
+                    onClick={() => {
+                      setInStock(!inStock);
+                      setPage(1);
+                    }}
+                    className={toggleClasses(inStock)}
+                  >
+                    In stock
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={verifiedSeller}
+                    onClick={() => {
+                      setVerifiedSeller(!verifiedSeller);
+                      setPage(1);
+                    }}
+                    className={toggleClasses(verifiedSeller)}
+                  >
+                    Verified sellers
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={freeShipping}
+                    onClick={() => {
+                      setFreeShipping(!freeShipping);
+                      setPage(1);
+                    }}
+                    className={toggleClasses(freeShipping)}
+                  >
+                    Free shipping
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2 border-t border-line-soft pt-5">
+                <label
+                  htmlFor="search-sort"
+                  className="text-label-sm uppercase tracking-[0.12em] text-steel"
+                >
+                  Sort by
+                </label>
+                <select
+                  id="search-sort"
+                  value={sort}
                   onChange={(event) => {
-                    setMinPrice(event.target.value);
+                    setSort(event.target.value as Sort);
                     setPage(1);
                   }}
-                  placeholder="Min"
-                  aria-label="Minimum price"
-                  className="w-full rounded-lg border border-border bg-surface px-2.5 py-1.5 text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-accent"
-                />
-                <span className="text-outline">–</span>
-                <input
-                  type="number"
-                  min={0}
-                  value={maxPrice}
-                  onChange={(event) => {
-                    setMaxPrice(event.target.value);
-                    setPage(1);
-                  }}
-                  placeholder="Max"
-                  aria-label="Maximum price"
-                  className="w-full rounded-lg border border-border bg-surface px-2.5 py-1.5 text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-accent"
-                />
+                  className="h-10 rounded-lg border border-line bg-surface px-3 text-body-sm font-medium text-ink focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                >
+                  {SEARCH_SORT_OPTIONS.map((option) => (
+                    <option key={option.id} value={option.id}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
               </div>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <span className="text-caption uppercase tracking-wider text-on-surface-variant">Show only</span>
-              <div className="flex flex-wrap gap-1.5">
-                <Toggle label="In stock" active={inStock} onClick={() => { setInStock(!inStock); setPage(1); }} />
-                <Toggle label="Verified sellers" active={verifiedSeller} onClick={() => { setVerifiedSeller(!verifiedSeller); setPage(1); }} />
-                <Toggle label="Free shipping" active={freeShipping} onClick={() => { setFreeShipping(!freeShipping); setPage(1); }} />
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <label htmlFor="search-sort" className="text-caption uppercase tracking-wider text-on-surface-variant">
-                Sort by
-              </label>
-              <select
-                id="search-sort"
-                value={sort}
-                onChange={(event) => {
-                  setSort(event.target.value as Sort);
-                  setPage(1);
-                }}
-                className="rounded-lg border border-border bg-surface px-2.5 py-1.5 text-body-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-accent"
-              >
-                {SEARCH_SORT_OPTIONS.map((option) => (
-                  <option key={option.id} value={option.id}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
             </div>
           </div>
         </aside>
 
-        <section className="lg:col-span-9" aria-live="polite">
-          <div className="flex items-baseline gap-1.5 pb-3">
-            <span className="text-headline-sm font-semibold text-on-surface">{loading ? "–" : total}</span>
-            <span className="text-body-sm text-on-surface-variant">
+        <section className="lg:col-span-9" aria-live="polite" aria-busy={loading}>
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line-soft pb-3">
+            <p className="text-body-sm text-text-secondary">
+              <span className="mr-1 text-headline-sm font-semibold text-ink">
+                {loading ? "—" : total}
+              </span>
               {total === 1 ? "result" : "results"}
-              {debouncedQ ? ` for &ldquo;${debouncedQ}&rdquo;` : ""}
-            </span>
-          </div>
-
-          {loading ? (
-            <SkeletonGrid />
-          ) : error ? (
-            <div className="flex flex-col items-center gap-3 rounded-xl bg-surface-container-lowest p-10 text-center shadow-sm">
-              <Icon size="xl" className="text-outline">error</Icon>
-              <p className="text-headline-sm text-on-surface">Something went wrong</p>
-              <p className="text-body-sm text-on-surface-variant">{error}</p>
+              {debouncedQ && (
+                <span>
+                  {" "}
+                  for <span className="font-medium text-ink">“{debouncedQ}”</span>
+                </span>
+              )}
+            </p>
+            {hasFilters && (
               <button
                 type="button"
-                onClick={() => {
-                  setError(null);
-                  setRetryKey((key) => key + 1);
-                }}
-                className="mt-1 rounded-lg bg-primary px-4 py-2 text-label-md text-on-primary transition-colors hover:bg-primary-container"
+                onClick={resetAll}
+                className="text-body-sm font-medium text-accent underline-offset-4 hover:underline"
               >
-                Try again
+                Clear all filters
               </button>
-            </div>
-          ) : items.length === 0 ? (
-            <div className="flex flex-col items-center gap-3 rounded-xl bg-surface-container-lowest p-10 text-center shadow-sm">
-              <Icon size="xl" className="text-outline">search_off</Icon>
-              <p className="text-headline-sm text-on-surface">No products found</p>
-              <p className="text-body-sm text-on-surface-variant">
-                Try a different search term or clear some filters.
-              </p>
-              {hasFilters && (
-                <button
+            )}
+          </div>
+
+          <div className="pt-5">
+            {loading ? (
+              <SkeletonGrid />
+            ) : error ? (
+              <div className="flex flex-col items-center gap-3 rounded-xl border border-line bg-surface px-6 py-14 text-center">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-light text-accent">
+                  <Icon size="lg">error</Icon>
+                </span>
+                <p className="text-headline-sm text-ink">We couldn&apos;t run that search</p>
+                <p className="max-w-sm text-body-sm text-text-secondary">{error}</p>
+                <Button
                   type="button"
-                  onClick={resetAll}
-                  className="mt-1 rounded-lg bg-primary px-4 py-2 text-label-md text-on-primary transition-colors hover:bg-primary-container"
+                  variant="primary"
+                  className="mt-1"
+                  onClick={() => {
+                    setError(null);
+                    setRetryKey((key) => key + 1);
+                  }}
                 >
-                  Clear filters
-                </button>
-              )}
-            </div>
-          ) : (
-            <>
-              <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
-                {items.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={{
-                      id: product.id,
-                      name: product.name,
-                      price: product.price,
-                      image: product.images[0] ?? null,
-                      sellerName: product.seller?.fullName ?? null,
-                      sellerVerified: isVerifiedSeller(product.seller?.sellerStatus),
-                      status: product.status,
-                      stock: product.stock,
-                      ratingAvg: product.ratingAvg,
-                      ratingCount: product.ratingCount,
-                      freeShipping: product.freeShipping,
-                    }}
-                  />
-                ))}
+                  Try again
+                </Button>
               </div>
-              <Pagination
-                page={page}
-                totalPages={totalPages}
-                total={total}
-                count={items.length}
-                onChange={(next) => {
-                  setPage(next);
-                  setLoading(true);
-                  setError(null);
-                }}
-              />
-            </>
-          )}
+            ) : items.length === 0 ? (
+              <div className="flex flex-col items-center gap-3 rounded-xl border border-line bg-surface px-6 py-14 text-center">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-light text-accent">
+                  <Icon size="lg">search_off</Icon>
+                </span>
+                <p className="text-headline-sm text-ink">No products found</p>
+                <p className="max-w-sm text-body-sm text-text-secondary">
+                  Try a different search term, or clear a department or filter.
+                </p>
+                {hasFilters && (
+                  <Button type="button" variant="secondary" className="mt-1" onClick={resetAll}>
+                    Clear filters
+                  </Button>
+                )}
+              </div>
+            ) : (
+              <>
+                <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 xl:grid-cols-3">
+                  {items.map((product) => (
+                    <ProductCard
+                      key={product.id}
+                      product={{
+                        id: product.id,
+                        name: product.name,
+                        price: product.price,
+                        image: product.images[0] ?? null,
+                        sellerName: product.seller?.fullName ?? null,
+                        sellerVerified: isVerifiedSeller(product.seller?.sellerStatus),
+                        status: product.status,
+                        stock: product.stock,
+                        ratingAvg: product.ratingAvg,
+                        ratingCount: product.ratingCount,
+                        freeShipping: product.freeShipping,
+                      }}
+                    />
+                  ))}
+                </div>
+                <Pagination
+                  page={page}
+                  totalPages={totalPages}
+                  total={total}
+                  count={items.length}
+                  onChange={(next) => {
+                    setPage(next);
+                    setLoading(true);
+                    setError(null);
+                  }}
+                />
+              </>
+            )}
+          </div>
         </section>
       </div>
     </div>
-  );
-}
-
-function Toggle({ label, active, onClick }: { label: string; active: boolean; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      aria-pressed={active}
-      onClick={onClick}
-      className={`rounded-full px-2.5 py-1 text-label-sm transition-colors ${
-        active ? "bg-primary text-on-primary" : "bg-surface-container text-on-surface hover:bg-surface-container-high"
-      }`}
-    >
-      {label}
-    </button>
   );
 }

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ApiError } from "@/services/api";
 import { ordersService, type Order } from "@/services/orders.service";
+import { Button } from "@/components/ui/components/Button";
 import { Icon } from "@/components/ui/components/Icon";
 import { OrderStatusPill } from "../../components/OrderStatusPill";
 import {
@@ -56,10 +57,19 @@ export function OrderDetail({ orderId }: Props) {
 
   if (state.status === "loading") {
     return (
-      <div className="mx-auto w-full max-w-3xl px-4 pb-16 sm:px-6">
-        <div className="flex flex-col gap-4 pt-4 lg:pt-6" aria-label="Loading this order">
-          <div className="h-6 w-40 animate-pulse rounded bg-surface-container-low" />
-          <div className="h-64 animate-pulse rounded-xl bg-surface-container-lowest shadow-sm" />
+      <div className="mx-auto w-full max-w-[1200px] px-4 pb-20 sm:px-6 lg:px-8">
+        <Crumb />
+        <div
+          role="status"
+          aria-label="Loading this order"
+          className="mt-2 flex flex-col gap-3"
+        >
+          <div className="h-9 w-56 animate-pulse rounded bg-paper-warm" />
+          <div className="h-4 w-72 max-w-full animate-pulse rounded bg-paper-warm" />
+        </div>
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+          <div className="h-80 animate-pulse rounded-xl border border-line bg-paper-warm/40 lg:col-span-8" />
+          <div className="h-44 animate-pulse rounded-xl border border-line bg-paper-warm/40 lg:col-span-4" />
         </div>
       </div>
     );
@@ -67,23 +77,32 @@ export function OrderDetail({ orderId }: Props) {
 
   if (state.status === "error") {
     return (
-      <div className="mx-auto w-full max-w-3xl px-4 pb-16 sm:px-6">
+      <div className="mx-auto w-full max-w-[1200px] px-4 pb-20 sm:px-6 lg:px-8">
         <Crumb />
-        <div className="mt-4 flex flex-col items-center gap-3 rounded-xl bg-surface-container-lowest p-10 text-center shadow-sm">
-          <Icon size="xl" className="text-outline">error</Icon>
-          <p className="text-headline-sm text-on-surface">Couldn&apos;t load this order</p>
-          <p className="text-body-sm text-on-surface-variant">{state.message}</p>
-          <button
+        <div
+          role="alert"
+          className="mt-2 flex flex-col items-center gap-3 rounded-xl border border-line bg-surface px-6 py-14 text-center"
+        >
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-light text-accent">
+            <Icon size="lg">error</Icon>
+          </span>
+          <p className="text-headline-sm text-ink">Couldn&apos;t load this order</p>
+          <p className="max-w-sm text-body-sm text-text-secondary">{state.message}</p>
+          <Button
             type="button"
+            variant="primary"
+            className="mt-1"
             onClick={() => {
               setState({ status: "loading" });
               setRetryKey((key) => key + 1);
             }}
-            className="mt-1 rounded-lg bg-primary px-4 py-2 text-label-md text-on-primary transition-colors hover:bg-primary-container"
           >
             Try again
-          </button>
-          <Link href="/orders" className="text-label-sm text-primary hover:underline">
+          </Button>
+          <Link
+            href="/orders"
+            className="text-sm font-semibold text-accent underline-offset-4 hover:underline"
+          >
             Back to your orders
           </Link>
         </div>
@@ -93,118 +112,168 @@ export function OrderDetail({ orderId }: Props) {
 
   const { order, images } = state;
   const itemCount = totalQuantity(order);
+  const addressLines = [
+    order.address,
+    [order.city, order.zip].filter(Boolean).join(", "),
+    order.country,
+  ].filter((line): line is string => Boolean(line));
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 pb-16 sm:px-6">
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1 py-4 text-caption text-on-surface-variant">
-        <Link href="/orders" className="transition-colors hover:text-primary">
-          Your orders
-        </Link>
-        <Icon size="xs">chevron_right</Icon>
-        <span className="text-on-surface">{orderReference(order)}</span>
-      </nav>
+    <div className="mx-auto w-full max-w-[1200px] px-4 pb-20 sm:px-6 lg:px-8">
+      <Crumb current={orderReference(order)} />
 
-      <div className="flex flex-col gap-1 pt-2 lg:pt-0">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h1 className="text-headline-md text-on-surface">Order {orderReference(order)}</h1>
+      <header className="border-b border-line pb-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="text-headline-lg-mobile text-ink sm:text-headline-lg">
+            Order {orderReference(order)}
+          </h1>
           <OrderStatusPill status={order.status} />
         </div>
-        <p className="text-body-sm text-on-surface-variant">
-          Placed {formatOrderDate(order.createdAt)} • {itemCount} {itemCount === 1 ? "item" : "items"}
+        <p className="mt-2 text-body-md text-text-secondary">
+          Placed {formatOrderDate(order.createdAt)} · {itemCount}{" "}
+          {itemCount === 1 ? "item" : "items"}
+          {order.deliveryMethod ? ` · ${deliveryMethodLabel(order.deliveryMethod)}` : ""}
         </p>
-      </div>
+      </header>
 
-      <div className="mt-4 overflow-hidden rounded-xl bg-surface-container-lowest shadow-sm">
-        <div className="border-b border-border p-4">
-          <h2 className="text-headline-sm text-on-surface">Items</h2>
-        </div>
-        <ul className="flex flex-col divide-y divide-border">
-          {order.items.map((line, index) => {
-            const image = line.productId ? images[line.productId] ?? null : null;
-            return (
-              <li key={`${line.productId}-${index}`} className="flex items-center gap-3 p-4">
-                {image ? (
-                  <Image
-                    src={image}
-                    alt={line.name}
-                    width={56}
-                    height={56}
-                    className="h-14 w-14 shrink-0 rounded-lg object-cover"
-                  />
-                ) : (
-                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-surface-container text-outline">
-                    <Icon size="lg">image</Icon>
-                  </span>
-                )}
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-label-md text-on-surface">{line.name}</p>
-                  <p className="text-caption text-on-surface-variant">Qty {line.qty}</p>
-                </div>
-                <span className="shrink-0 text-label-md text-on-surface">
-                  {formatCurrency(line.price * line.qty)}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-        <div className="flex flex-col gap-2 border-t border-border p-4">
-          {typeof order.subtotal === "number" && (
-            <div className="flex justify-between text-body-sm text-on-surface-variant">
-              <span>Subtotal</span>
-              <span>{formatCurrency(order.subtotal)}</span>
-            </div>
-          )}
-          {typeof order.shippingCost === "number" && (
-            <div className="flex justify-between text-body-sm text-on-surface-variant">
-              <span>{deliveryMethodLabel(order.deliveryMethod)}</span>
-              <span>{order.shippingCost === 0 ? "Free" : formatCurrency(order.shippingCost)}</span>
-            </div>
-          )}
-          <div className="flex justify-between text-label-md text-on-surface">
-            <span>Total</span>
-            <span>{formatCurrency(order.total)}</span>
+      <div className="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
+        <section
+          aria-labelledby="order-items-heading"
+          className="overflow-hidden rounded-xl border border-line bg-surface lg:col-span-8"
+        >
+          <div className="flex items-baseline justify-between gap-3 border-b border-line bg-paper-warm px-5 py-3">
+            <h2 id="order-items-heading" className="text-headline-sm text-ink">
+              Items
+            </h2>
+            <span className="text-caption text-steel">
+              {itemCount} {itemCount === 1 ? "item" : "items"}
+            </span>
           </div>
-        </div>
+
+          <ul className="divide-y divide-line-soft">
+            {order.items.map((line, index) => {
+              const image = line.productId ? images[line.productId] ?? null : null;
+              return (
+                <li
+                  key={`${line.productId}-${index}`}
+                  className="flex items-center gap-4 px-5 py-4"
+                >
+                  {image ? (
+                    <Image
+                      src={image}
+                      alt={line.name}
+                      width={56}
+                      height={56}
+                      className="h-14 w-14 shrink-0 rounded-lg border border-line-soft object-cover"
+                    />
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border border-line-soft bg-paper-warm text-steel"
+                    >
+                      <Icon size="lg">image</Icon>
+                    </span>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-label-md text-ink">{line.name}</p>
+                    <p className="mt-0.5 text-caption text-text-secondary">
+                      Qty {line.qty} · {formatCurrency(line.price)} each
+                    </p>
+                  </div>
+                  <span className="shrink-0 text-body-sm font-semibold text-ink tabular-nums">
+                    {formatCurrency(line.price * line.qty)}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+
+          <dl className="border-t border-line px-5 py-4">
+            {typeof order.subtotal === "number" && (
+              <div className="flex items-baseline justify-between gap-4 py-1">
+                <dt className="text-body-sm text-text-secondary">Subtotal</dt>
+                <dd className="text-body-sm text-ink tabular-nums">
+                  {formatCurrency(order.subtotal)}
+                </dd>
+              </div>
+            )}
+            {typeof order.shippingCost === "number" && (
+              <div className="flex items-baseline justify-between gap-4 py-1">
+                <dt className="text-body-sm text-text-secondary">
+                  {deliveryMethodLabel(order.deliveryMethod)}
+                </dt>
+                <dd className="text-body-sm text-ink tabular-nums">
+                  {order.shippingCost === 0 ? "Free" : formatCurrency(order.shippingCost)}
+                </dd>
+              </div>
+            )}
+            <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-line-soft pt-3">
+              <dt className="text-label-md text-ink">Total</dt>
+              <dd className="font-display text-headline-sm text-ink tabular-nums">
+                {formatCurrency(order.total)}
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        <aside className="flex flex-col gap-6 lg:col-span-4">
+          {(order.fullName || order.address) && (
+            <section
+              aria-labelledby="delivery-heading"
+              className="rounded-xl border border-line bg-surface p-5"
+            >
+              <h2 id="delivery-heading" className="text-headline-sm text-ink">
+                Delivering to
+              </h2>
+              <address className="mt-3 text-body-sm not-italic text-text-secondary">
+                {order.fullName && (
+                  <span className="block text-label-md text-ink">{order.fullName}</span>
+                )}
+                {addressLines.map((line, index) => (
+                  <span key={`${line}-${index}`} className="block">
+                    {line}
+                  </span>
+                ))}
+              </address>
+            </section>
+          )}
+
+          <TrackingPlaceholder />
+        </aside>
       </div>
 
-      {(order.fullName || order.address) && (
-        <div className="mt-4 rounded-xl bg-surface-container-lowest p-4 shadow-sm">
-          <h2 className="text-headline-sm text-on-surface">Delivering to</h2>
-          <p className="mt-1 text-body-sm text-on-surface-variant">
-            {order.fullName}
-            <br />
-            {order.address}
-            <br />
-            {order.city}, {order.zip}
-            <br />
-            {order.country}
-          </p>
-        </div>
-      )}
-
-      <TrackingPlaceholder />
-
-      <div className="mt-4">
+      <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-line pt-6">
         <Link
           href="/products"
-          className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-label-md text-on-primary transition-colors hover:bg-primary-container"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
-          <Icon size="md">shopping_bag</Icon>
+          <Icon size="md">storefront</Icon>
           Continue shopping
+        </Link>
+        <Link
+          href="/orders"
+          className="inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+        >
+          Back to your orders
         </Link>
       </div>
     </div>
   );
 }
 
-function Crumb() {
+function Crumb({ current = "Order" }: { current?: string }) {
   return (
-    <nav aria-label="Breadcrumb" className="flex items-center gap-1 py-4 text-caption text-on-surface-variant">
-      <Link href="/orders" className="transition-colors hover:text-primary">
+    <nav
+      aria-label="Breadcrumb"
+      className="flex items-center gap-1.5 py-5 text-caption text-steel"
+    >
+      <Link href="/orders" className="transition-colors hover:text-accent">
         Your orders
       </Link>
       <Icon size="xs">chevron_right</Icon>
-      <span className="text-on-surface">Order</span>
+      <span aria-current="page" className="text-ink">
+        {current}
+      </span>
     </nav>
   );
 }
