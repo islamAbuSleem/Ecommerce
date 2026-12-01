@@ -39,7 +39,7 @@ export function Input({
         {icon && iconPosition === "left" && (
           <Icon
             size="md"
-            className="text-outline absolute left-3 top-2.5 pointer-events-none select-none"
+            className="text-steel absolute left-3 top-2.5 pointer-events-none select-none"
           >
             {icon}
           </Icon>

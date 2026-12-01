@@ -81,19 +81,19 @@
   --color-linkedin-foreground: #ffffff;
 
   --color-overlay: var(--color-ink);
-  --color-overlay-dark: #11100e;
+  --color-overlay-dark: #0b1220;
 
   /* Material-style tokens retained for seller/admin components */
   --color-on-primary: var(--color-paper-bright);
   --color-on-background: var(--color-ink);
   --color-primary: var(--color-accent);
   --color-primary-container: var(--color-accent-light);
-  --color-on-primary-container: #3b1311;
+  --color-on-primary-container: #22364f;
   --color-primary-fixed: var(--color-accent-light);
   --color-primary-fixed-dim: #d9e3f0;
-  --color-on-primary-fixed: #3b1311;
+  --color-on-primary-fixed: #14243a;
   --color-on-primary-fixed-variant: var(--color-accent-dark);
-  --color-inverse-primary: #e8b9b3;
+  --color-inverse-primary: #d9e3f0;
   --color-secondary: #3d5a80;
   --color-on-secondary: var(--color-paper-bright);
   --color-secondary-container: #dce6f2;
@@ -102,14 +102,14 @@
   --color-secondary-fixed-dim: #b9cce4;
   --color-on-secondary-fixed: #14243a;
   --color-on-secondary-fixed-variant: #2c4363;
-  --color-tertiary: #8a6a2f;
+  --color-tertiary: var(--color-steel);
   --color-on-tertiary: var(--color-paper-bright);
   --color-tertiary-container: var(--color-steel-light);
-  --color-on-tertiary-container: #3b2d10;
+  --color-on-tertiary-container: #22364f;
   --color-tertiary-fixed: var(--color-steel-light);
   --color-tertiary-fixed-dim: #d8e2ee;
-  --color-on-tertiary-fixed: #3b2d10;
-  --color-on-tertiary-fixed-variant: #5c461b;
+  --color-on-tertiary-fixed: #14243a;
+  --color-on-tertiary-fixed-variant: #2c4363;
   --color-on-error: var(--color-paper-bright);
   --color-on-error-container: #5c1712;
   --color-surface-variant: var(--color-paper-deep);
@@ -121,12 +121,12 @@
   --color-surface-container-high: var(--color-paper-deep);
   --color-surface-container-highest: #dce5ee;
   --color-surface-bright: var(--color-paper-bright);
-  --color-surface-dim: #e4ddcf;
+  --color-surface-dim: #e4ebf2;
   --color-surface-tint: var(--color-accent);
-  --color-outline: #8a8276;
+  --color-outline: var(--color-steel);
   --color-outline-variant: var(--color-line);
-  --color-inverse-surface: #2c2924;
-  --color-inverse-on-surface: #f2ede3;
+  --color-inverse-surface: var(--color-ink);
+  --color-inverse-on-surface: var(--color-paper);
 
   /* Radii */
   --radius-sm: 4px;
@@ -136,8 +136,8 @@
   --radius-full: 9999px;
 
   /* Elevation — offset with soft blur, declared once */
-  --shadow-card: 0 1px 2px rgba(25, 24, 20, 0.06), 0 12px 32px rgba(25, 24, 20, 0.08);
-  --shadow-raised: 0 2px 4px rgba(25, 24, 20, 0.08), 0 20px 48px rgba(25, 24, 20, 0.1);
+  --shadow-card: 0 1px 2px rgba(20, 32, 51, 0.06), 0 12px 32px rgba(20, 32, 51, 0.08);
+  --shadow-raised: 0 2px 4px rgba(20, 32, 51, 0.08), 0 20px 48px rgba(20, 32, 51, 0.1);
 }
 
 @layer base {
