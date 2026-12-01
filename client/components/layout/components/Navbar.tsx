@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useAuth } from "@/components/auth/AuthContext";
 import { useCart } from "@/components/cart/CartContext";
 import { Container } from "@/components/layout/components/Container";
+import { QuickSearchBar } from "@/components/layout/components/QuickSearchBar";
 import { Icon } from "@/components/ui/components/Icon";
 
 type NavItem = {
@@ -18,7 +19,6 @@ type NavItem = {
 const navItems: NavItem[] = [
   { href: "/", label: "Home" },
   { href: "/products", label: "Products" },
-  { href: "/search", label: "Search" },
   { href: "/orders", label: "Orders", auth: true },
   { href: "/seller/dashboard", label: "Dashboard", roles: ["seller", "admin"] },
   { href: "/profile", label: "Profile", auth: true },
@@ -42,8 +42,8 @@ export function Navbar() {
 
   return (
     <header className="border-b border-line bg-paper-bright">
-      <Container className="flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2.5">
+      <Container className="flex h-16 items-center gap-4">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5">
           <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-accent text-paper-bright">
             <Icon size="sm">local_mall</Icon>
           </span>
@@ -52,13 +52,13 @@ export function Navbar() {
           </span>
         </Link>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex">
           {visibleItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
-              className={`text-sm font-medium transition-colors ${
+              className={`text-sm font-medium whitespace-nowrap transition-colors ${
                 isActive(item.href)
                   ? "text-accent"
                   : "text-text-secondary hover:text-ink"
@@ -69,7 +69,11 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="hidden min-w-0 flex-1 justify-end lg:flex">
+          <QuickSearchBar className="max-w-[13rem] xl:max-w-xs" />
+        </div>
+
+        <div className="ml-auto flex shrink-0 items-center gap-3 lg:ml-0">
           <Link
             href="/checkout"
             aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}
@@ -113,6 +117,12 @@ export function Navbar() {
           </button>
         </div>
       </Container>
+
+      <div className="border-t border-line lg:hidden">
+        <Container className="py-2.5">
+          <QuickSearchBar />
+        </Container>
+      </div>
 
       {menuOpen && (
         <nav

@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useAuth } from "@/components/auth/AuthContext";
 import { Icon } from "@/components/ui/components/Icon";
-import { QuickSearchBar } from "./QuickSearchBar";
 
 export type HeroFeatured = {
   id: string;
@@ -32,6 +31,7 @@ function HeroFallback() {
           viewBox="0 0 400 300"
           aria-hidden="true"
           focusable="false"
+          fill="none"
           className="h-full w-full"
         >
           <rect width="400" height="300" className="fill-paper-warm" />
@@ -142,9 +142,7 @@ export function Hero({
       aria-labelledby="home-heading"
       className="rounded-xl border border-line bg-paper-bright p-5 sm:p-8 lg:p-10"
     >
-      <QuickSearchBar />
-
-      <div className="mt-8 grid grid-cols-1 gap-8 lg:mt-12 lg:grid-cols-12 lg:items-center lg:gap-12">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
         <div className="lg:col-span-7">
           <h1
             id="home-heading"
