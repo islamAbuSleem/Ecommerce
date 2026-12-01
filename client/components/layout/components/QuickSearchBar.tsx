@@ -31,7 +31,7 @@ export function QuickSearchBar({ className = "" }: { className?: string }) {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search products, departments or sellers"
+          placeholder="Search the catalog"
           aria-label="Search the catalog"
           className="h-11 w-full rounded-md border border-line bg-paper-bright pr-3 pl-9 text-body-sm text-ink placeholder:text-steel focus:border-accent focus:ring-2 focus:ring-accent/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         />
