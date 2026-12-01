@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { use, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/components/Button";
@@ -31,10 +31,15 @@ const TITLES = {
   },
 };
 
-export default function RegisterPage() {
+export default function RegisterPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ mode?: string | string[] }>;
+}) {
   const router = useRouter();
   const { refresh } = useAuth();
-  const [mode, setMode] = useState<AuthMode>("register");
+  const requestedMode = use(searchParams).mode;
+  const [mode, setMode] = useState<AuthMode>(requestedMode === "login" ? "login" : "register");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
