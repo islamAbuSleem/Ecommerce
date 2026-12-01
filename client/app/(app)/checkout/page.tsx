@@ -19,13 +19,7 @@ import {
   type ShippingField,
   type ShippingValues,
 } from "./components/ShippingForm";
-import {
-  PaymentForm,
-  validateCard,
-  type CardErrors,
-  type CardField,
-  type CardValues,
-} from "./components/PaymentForm";
+import { PaymentForm } from "./components/PaymentForm";
 import { OrderSummary } from "./components/OrderSummary";
 import { ConfirmationView } from "./components/ConfirmationView";
 
@@ -36,12 +30,6 @@ const INITIAL_SHIPPING: ShippingValues = {
   zip: "",
   country: "",
   deliveryMethod: "standard",
-};
-
-const INITIAL_CARD: CardValues = {
-  number: "",
-  expiry: "",
-  cvc: "",
 };
 
 const BACK_LINK_CLASSES =
@@ -78,8 +66,6 @@ function CheckoutPageInner() {
   const [step, setStep] = useState(0);
   const [shipping, setShipping] = useState<ShippingValues>(INITIAL_SHIPPING);
   const [shippingErrors, setShippingErrors] = useState<ShippingErrors>({});
-  const [card, setCard] = useState<CardValues>(INITIAL_CARD);
-  const [cardErrors, setCardErrors] = useState<CardErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [orderId, setOrderId] = useState<string | null>(null);
@@ -118,17 +104,10 @@ function CheckoutPageInner() {
     setShippingErrors((prev) => ({ ...prev, [field]: undefined }));
   };
 
-  const handleCardChange = (field: CardField, value: string) => {
-    setCard((prev) => ({ ...prev, [field]: value }));
-    setCardErrors((prev) => ({ ...prev, [field]: undefined }));
-  };
-
   const handleSubmit = () => {
     const nextShippingErrors = validateShipping(shipping);
-    const nextCardErrors = validateCard(card);
     setShippingErrors(nextShippingErrors);
-    setCardErrors(nextCardErrors);
-    if (Object.keys(nextShippingErrors).length > 0 || Object.keys(nextCardErrors).length > 0) return;
+    if (Object.keys(nextShippingErrors).length > 0) return;
     setSubmitting(true);
     setSubmitError(null);
     void (async () => {
@@ -305,12 +284,7 @@ function CheckoutPageInner() {
                 onChange={handleShippingChange}
                 shippingConfigured={shippingConfigured}
               />
-              <PaymentForm
-                values={card}
-                errors={cardErrors}
-                onChange={handleCardChange}
-                paymentsConfigured={paymentsConfigured}
-              />
+              <PaymentForm paymentsConfigured={paymentsConfigured} />
               {submitError && (
                 <p
                   role="alert"
