@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ProductCard } from "@/components/products/components/ProductCard";
 import { isVerifiedSeller } from "@/components/products/sellers";
 import type { Product } from "@/services/products.service";
+import { ErrorState } from "@/components/ui/components/ErrorState";
 import { Icon } from "@/components/ui/components/Icon";
 
 // Text-only pills (no emojis). Labels map to client-side filters over the
@@ -75,20 +76,11 @@ export function TrendingSection({ products, loading, error, activePill, onPillCh
             ))}
           </div>
         ) : error ? (
-          <div className="flex flex-col items-center gap-3 rounded-xl border border-line bg-paper-bright p-10 text-center">
-            <Icon size="xl" className="text-steel">
-              error
-            </Icon>
-            <p className="text-headline-sm text-ink">The catalog could not be loaded</p>
-            <p className="text-body-sm text-text-secondary">{error}</p>
-            <button
-              type="button"
-              onClick={onRetry}
-              className="mt-1 inline-flex min-h-11 items-center rounded-lg bg-accent px-4 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark"
-            >
-              Try again
-            </button>
-          </div>
+          <ErrorState
+            title="The catalog could not be loaded"
+            message={error}
+            onRetry={onRetry}
+          />
         ) : products.length === 0 ? (
           <div className="flex flex-col items-center gap-3 rounded-xl border border-line bg-paper-bright p-10 text-center">
             <Icon size="xl" className="text-steel">
