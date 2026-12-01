@@ -138,7 +138,7 @@ export default function Home() {
   return (
     <div className="mx-auto w-full max-w-[1440px] px-4 pb-16 sm:px-6 lg:px-8">
       <div className="pt-4 lg:pt-6">
-        <Hero featured={featured} loading={loading} />
+        <Hero featured={featured} loading={loading} error={error} />
       </div>
       <TrustRibbon />
       <CategoryGrid />

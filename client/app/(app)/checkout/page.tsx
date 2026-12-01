@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { ErrorState } from "@/components/ui/components/ErrorState";
 import { useCart } from "@/components/cart/CartContext";
 import { useAuth } from "@/components/auth/AuthContext";
 import { ordersService } from "@/services/orders.service";
@@ -61,7 +62,7 @@ export default function CheckoutPage() {
 }
 
 function CheckoutPageInner() {
-  const { items, count, total: subtotal, loading: cartLoading, updateQty, remove, clear } = useCart();
+  const { items, count, total: subtotal, loading: cartLoading, error: cartError, updateQty, remove, clear, refresh } = useCart();
   const { user, loading: authLoading } = useAuth();
   const [step, setStep] = useState(0);
   const [slow, setSlow] = useState(false);
@@ -241,6 +242,8 @@ function CheckoutPageInner() {
               </p>
             )}
           </>
+        ) : cartError ? (
+          <ErrorState message={cartError} onRetry={() => void refresh()} />
         ) : step === 2 && orderId ? (
           <ConfirmationView orderId={orderId} />
         ) : count === 0 ? (

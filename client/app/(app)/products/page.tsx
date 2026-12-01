@@ -7,6 +7,7 @@ import { ProductCard } from "@/components/products/components/ProductCard";
 import { isVerifiedSeller } from "@/components/products/sellers";
 import { Input } from "@/components/ui/components/Input";
 import { Button } from "@/components/ui/components/Button";
+import { ErrorState } from "@/components/ui/components/ErrorState";
 import { SkeletonGrid } from "./components/SkeletonGrid";
 import { FilterSidebar } from "./components/FilterSidebar";
 import { Pagination } from "./components/Pagination";
@@ -441,25 +442,15 @@ function ProductsPageContent() {
                 )}
               </div>
             ) : error ? (
-              <div className="flex flex-col items-center gap-3 rounded-xl border border-line bg-surface px-6 py-14 text-center">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-light text-accent">
-                  <Icon size="lg">error</Icon>
-                </span>
-                <p className="text-headline-sm text-ink">We couldn&apos;t load the directory</p>
-                <p className="max-w-sm text-body-sm text-text-secondary">{error}</p>
-                <Button
-                  type="button"
-                  variant="primary"
-                  className="mt-1"
-                  onClick={() => {
-                    setLoading(true);
-                    setError(null);
-                    setRetryKey((k) => k + 1);
-                  }}
-                >
-                  Try again
-                </Button>
-              </div>
+              <ErrorState
+                title="We couldn't load the directory"
+                message={error}
+                onRetry={() => {
+                  setLoading(true);
+                  setError(null);
+                  setRetryKey((k) => k + 1);
+                }}
+              />
             ) : items.length === 0 ? (
               <div className="flex flex-col items-center gap-3 rounded-xl border border-line bg-surface px-6 py-14 text-center">
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-light text-accent">

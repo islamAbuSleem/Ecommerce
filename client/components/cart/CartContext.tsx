@@ -16,6 +16,7 @@ type CartContextValue = {
   count: number;
   total: number;
   loading: boolean;
+  error: string | null;
   add: (productId: string, qty?: number) => Promise<void>;
   updateQty: (productId: string, qty: number) => Promise<boolean>;
   remove: (productId: string) => Promise<boolean>;
@@ -28,6 +29,7 @@ const CartContext = createContext<CartContextValue>({
   count: 0,
   total: 0,
   loading: true,
+  error: null,
   add: async () => {},
   updateQty: async () => false,
   remove: async () => false,
@@ -122,10 +124,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [serverTotal, setServerTotal] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const userId = user?.id ?? null;
   const prevUserId = useRef<string | null>(null);
 
   const refresh = useCallback(async (): Promise<void> => {
+    setError(null);
     if (userId) {
       try {
         const cart = await cartService.get();
@@ -135,6 +139,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         console.error("[cart refresh]", err);
         setItems([]);
         setServerTotal(null);
+        setError("We couldn't load your cart. Please try again.");
       }
       return;
     }
@@ -149,6 +154,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     } catch (err) {
       console.error("[cart refresh]", err);
       setItems([]);
+      setError("We couldn't load your cart. Please try again.");
     }
   }, [userId]);
 
@@ -303,7 +309,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const total = userId && serverTotal !== null ? serverTotal : localTotal;
 
   return (
-    <CartContext.Provider value={{ items, count, total, loading, add, updateQty, remove, clear, refresh }}>
+    <CartContext.Provider
+      value={{ items, count, total, loading, error, add, updateQty, remove, clear, refresh }}
+    >
       {children}
     </CartContext.Provider>
   );
