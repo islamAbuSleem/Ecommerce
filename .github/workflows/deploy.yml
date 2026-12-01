@@ -1,5 +1,12 @@
 name: Deploy storefront to Cloudflare Workers
 
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
 on:
   push:
     branches:
@@ -20,7 +27,7 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: client/package-lock.json
 
@@ -31,7 +38,7 @@ jobs:
         run: npx eslint app components
 
       - name: Build
-        run: npm run build
+        run: npm run build:vinext
         env:
           NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
 
