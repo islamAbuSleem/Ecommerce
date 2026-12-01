@@ -12,6 +12,10 @@ export class ApiError extends Error {
 
 export const api = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000",
+  // Without this a hung connection (e.g. a sleeping Render instance that never
+  // answers) keeps every page on its skeleton forever. 20s is long enough for a
+  // normal cold start and short enough that the error state + Retry is reachable.
+  timeout: 20_000,
   withCredentials: true,
   headers: { "Content-Type": "application/json" },
 });
@@ -39,6 +43,11 @@ api.interceptors.response.use(
     if (axios.isAxiosError(error)) {
       const err = error as AxiosError<{ message?: string | string[] }>;
       if (!err.response) {
+        if (err.code === "ECONNABORTED" || err.code === "ETIMEDOUT") {
+          return Promise.reject(
+            new ApiError("The server took too long to respond. Try again."),
+          );
+        }
         return Promise.reject(new ApiError("Something went wrong. Try again."));
       }
       if (err.response.status === 401) {
