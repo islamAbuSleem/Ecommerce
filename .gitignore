@@ -79,3 +79,10 @@ context/
 
 # Design assets
 client/design/
+
+# Local AI/tooling and generated setup (not committed)
+opencode.json
+.opencode/
+client/.impeccable/
+client/PRODUCT.md
+
