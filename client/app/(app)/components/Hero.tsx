@@ -18,12 +18,6 @@ export type HeroFeatured = {
   freeShipping: boolean;
 };
 
-const FACTS: { value: string; label: string }[] = [
-  { value: "6", label: "Departments across the catalog" },
-  { value: "Approved", label: "Sellers reviewed before listing" },
-  { value: "Live", label: "Stock counts on every item" },
-];
-
 function stockLabel(stock: number): string {
   if (stock <= 0) return "Out of stock";
   if (stock <= 5) return `Only ${stock} left`;
@@ -162,8 +156,8 @@ export function Hero({
           </h1>
           <p className="mt-4 max-w-xl text-body-md text-text-secondary">
             Marketplace is a multi-vendor directory where approved independent sellers list
-            real products with live stock and clear prices. Browse six departments, compare
-            across sellers, and check out in one order.
+            real products with live stock and clear prices. Every listing names its seller
+            and shows what is available today.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
@@ -183,15 +177,6 @@ export function Hero({
               </Icon>
             </Link>
           </div>
-
-          <ul className="mt-8 flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:flex-wrap sm:gap-x-10">
-            {FACTS.map(({ value, label }) => (
-              <li key={label} className="min-w-0 sm:max-w-[11rem]">
-                <span className="block font-display text-headline-md text-ink">{value}</span>
-                <span className="mt-1 block text-body-sm text-text-secondary">{label}</span>
-              </li>
-            ))}
-          </ul>
         </div>
 
         {featured ? (
