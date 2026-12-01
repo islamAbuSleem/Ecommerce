@@ -8,8 +8,15 @@ import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, { rawBody: true });
   app.use(cookieParser());
+  const allowedOrigins = [
+    ...(process.env.CLIENT_URL ?? "http://localhost:3001")
+      .split(",")
+      .map((origin) => origin.trim())
+      .filter(Boolean),
+    "https://ecommerce.islamabusleem.workers.dev",
+  ];
   app.enableCors({
-    origin: process.env.CLIENT_URL ?? 'http://localhost:3001',
+    origin: [...new Set(allowedOrigins)],
     credentials: true,
   });
   app.useGlobalPipes(

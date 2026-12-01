@@ -64,6 +64,7 @@ function CheckoutPageInner() {
   const { items, count, total: subtotal, loading: cartLoading, updateQty, remove, clear } = useCart();
   const { user, loading: authLoading } = useAuth();
   const [step, setStep] = useState(0);
+  const [slow, setSlow] = useState(false);
   const [shipping, setShipping] = useState<ShippingValues>(INITIAL_SHIPPING);
   const [shippingErrors, setShippingErrors] = useState<ShippingErrors>({});
   const [submitting, setSubmitting] = useState(false);
@@ -98,6 +99,15 @@ function CheckoutPageInner() {
   const method = DELIVERY_METHODS.find((entry) => entry.id === shipping.deliveryMethod) ?? DELIVERY_METHODS[0];
   const shippingCost = method.price;
   const total = subtotal + shippingCost;
+
+  useEffect(() => {
+    if (!cartLoading) return;
+    const timer = setTimeout(() => setSlow(true), 5000);
+    return () => {
+      clearTimeout(timer);
+      setSlow(false);
+    };
+  }, [cartLoading]);
 
   const handleShippingChange = (field: ShippingField, value: string) => {
     setShipping((prev) => ({ ...prev, [field]: value }));
@@ -211,19 +221,26 @@ function CheckoutPageInner() {
 
       <div className="mt-6">
         {cartLoading || authLoading ? (
-          <div
-            role="status"
-            aria-label="Loading checkout"
-            className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8"
-          >
-            <div className="flex flex-col gap-6 lg:col-span-7">
-              <div className="h-40 animate-pulse rounded-xl border border-line bg-surface" />
-              <div className="h-72 animate-pulse rounded-xl border border-line bg-surface" />
+          <>
+            <div
+              role="status"
+              aria-label="Loading checkout"
+              className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8"
+            >
+              <div className="flex flex-col gap-6 lg:col-span-7">
+                <div className="h-40 animate-pulse rounded-xl border border-line bg-surface" />
+                <div className="h-72 animate-pulse rounded-xl border border-line bg-surface" />
+              </div>
+              <div className="lg:col-span-5">
+                <div className="h-80 animate-pulse rounded-xl border border-line bg-surface" />
+              </div>
             </div>
-            <div className="lg:col-span-5">
-              <div className="h-80 animate-pulse rounded-xl border border-line bg-surface" />
-            </div>
-          </div>
+            {slow && (
+              <p className="text-caption text-steel">
+                The server may be waking up. This can take up to a minute.
+              </p>
+            )}
+          </>
         ) : step === 2 && orderId ? (
           <ConfirmationView orderId={orderId} />
         ) : count === 0 ? (

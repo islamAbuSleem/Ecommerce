@@ -86,6 +86,7 @@ function ProductsPageContent() {
   const [items, setItems] = useState<Product[]>([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [slow, setSlow] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [retryKey, setRetryKey] = useState(0);
   const isFirstQueryRender = useRef(true);
@@ -106,6 +107,9 @@ function ProductsPageContent() {
 
   useEffect(() => {
     let cancelled = false;
+    const timer = setTimeout(() => {
+      if (!cancelled) setSlow(true);
+    }, 5000);
 
     const pill = FILTER_PILLS.find((p) => p.id === activePill);
     const params: ListParams = { sort, page, limit: PAGE_SIZE, ...pill?.params };
@@ -120,6 +124,7 @@ function ProductsPageContent() {
         setItems(res.items);
         setTotal(res.total);
         setLoading(false);
+        setSlow(false);
       })
       .catch((err: unknown) => {
         if (cancelled) return;
@@ -131,12 +136,23 @@ function ProductsPageContent() {
           setError("Something went wrong. Try again.");
         }
         setLoading(false);
+        setSlow(false);
       });
 
     return () => {
       cancelled = true;
+      clearTimeout(timer);
     };
   }, [debouncedQ, activePill, activeCategory, sort, page, retryKey, maxPrice]);
+
+  useEffect(() => {
+    if (!loading) return;
+    const timer = setTimeout(() => setSlow(true), 5000);
+    return () => {
+      clearTimeout(timer);
+      setSlow(false);
+    };
+  }, [loading]);
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const hasActiveFilters =
@@ -416,7 +432,14 @@ function ProductsPageContent() {
 
           <div className="pt-5">
             {showSkeleton ? (
-              <SkeletonGrid />
+              <div className="flex flex-col items-center gap-3">
+                <SkeletonGrid />
+                {slow && (
+                  <p className="text-caption text-steel">
+                    The server may be waking up. This can take up to a minute.
+                  </p>
+                )}
+              </div>
             ) : error ? (
               <div className="flex flex-col items-center gap-3 rounded-xl border border-line bg-surface px-6 py-14 text-center">
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-light text-accent">
