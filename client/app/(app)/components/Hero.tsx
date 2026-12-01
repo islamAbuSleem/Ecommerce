@@ -130,9 +130,11 @@ function HeroFallback() {
 export function Hero({
   featured = null,
   loading = false,
+  error = null,
 }: {
   featured?: HeroFeatured | null;
   loading?: boolean;
+  error?: string | null;
 }) {
   const { user } = useAuth();
   const ctaHref = user ? "/products" : "/register";
@@ -229,7 +231,7 @@ export function Hero({
               </div>
             </article>
           </div>
-        ) : loading ? (
+        ) : loading && !error ? (
           <div className="lg:col-span-5" aria-hidden="true">
             <div className="aspect-[4/3] rounded-lg border border-line bg-paper-warm" />
             <div className="mt-4 h-5 w-2/3 rounded bg-paper-warm" />
