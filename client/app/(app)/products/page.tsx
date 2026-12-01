@@ -211,9 +211,9 @@ function ProductsPageContent() {
     <div className="mx-auto w-full max-w-[1440px] px-4 pb-20 sm:px-6 lg:px-8">
       <nav
         aria-label="Breadcrumb"
-        className="flex items-center gap-1.5 py-5 text-caption text-steel"
+        className="flex min-h-11 items-center gap-1.5 py-2 text-caption text-steel"
       >
-        <Link href="/" className="transition-colors hover:text-accent">
+        <Link href="/" className="inline-flex min-h-11 items-center transition-colors hover:text-accent">
           Home
         </Link>
         <Icon size="xs">chevron_right</Icon>
@@ -262,13 +262,13 @@ function ProductsPageContent() {
               })}
             </div>
 
-            <label className="flex h-10 items-center gap-2 rounded-lg border border-line bg-surface px-3">
+            <label className="flex min-h-11 items-center gap-2 rounded-lg border border-line bg-surface px-3">
               <span className="text-label-sm text-steel">Sort</span>
               <select
                 aria-label="Sort products"
                 value={sort}
                 onChange={(e) => changeSort(e.target.value as ProductSort)}
-                className="cursor-pointer bg-transparent pr-1 text-body-sm font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="h-11 cursor-pointer bg-transparent pr-1 text-body-sm font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 {SORT_OPTIONS.map(({ id, label }) => (
                   <option key={id} value={id}>
@@ -294,7 +294,7 @@ function ProductsPageContent() {
               type="button"
               aria-label="Clear search"
               onClick={() => setQuery("")}
-              className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-steel transition-colors hover:bg-paper-warm hover:text-ink"
+              className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-md text-steel transition-colors hover:bg-paper-warm hover:text-ink"
             >
               <Icon size="md">close</Icon>
             </button>
@@ -319,7 +319,7 @@ function ProductsPageContent() {
                 type="button"
                 onClick={() => toggleCategory(id)}
                 aria-pressed={active}
-                className={`shrink-0 rounded-md border px-2.5 py-1 text-body-sm transition-colors ${
+                className={`inline-flex min-h-11 shrink-0 items-center rounded-md border px-2.5 text-body-sm transition-colors ${
                   active
                     ? "border-accent bg-accent-light font-semibold text-accent"
                     : "border-line bg-surface text-text-secondary hover:border-accent hover:text-accent"
@@ -359,7 +359,7 @@ function ProductsPageContent() {
               <button
                 type="button"
                 onClick={resetAll}
-                className="text-body-sm font-medium text-accent underline-offset-4 hover:underline"
+                className="inline-flex min-h-11 items-center text-body-sm font-medium text-accent underline-offset-4 hover:underline"
               >
                 Clear all filters
               </button>
@@ -370,33 +370,33 @@ function ProductsPageContent() {
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <span className="text-caption text-steel">Applied</span>
               {activePill !== "all" && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-line bg-surface py-1 pl-3 pr-1 text-caption font-medium text-ink">
+                <span className="inline-flex min-h-11 items-center gap-1 rounded-full border border-line bg-surface pl-3 pr-0.5 text-caption font-medium text-ink">
                   {FILTER_PILLS.find((p) => p.id === activePill)?.label}
                   <button
                     type="button"
                     aria-label="Clear filter"
                     onClick={() => selectPill("all")}
-                    className="flex h-5 w-5 items-center justify-center rounded-full text-steel transition-colors hover:bg-accent-light hover:text-accent"
+                    className="flex h-11 w-11 items-center justify-center rounded-full text-steel transition-colors hover:bg-accent-light hover:text-accent"
                   >
                     <Icon size="xs">close</Icon>
                   </button>
                 </span>
               )}
               {activeCategory && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-line bg-surface py-1 pl-3 pr-1 text-caption font-medium text-ink">
+                <span className="inline-flex min-h-11 items-center gap-1 rounded-full border border-line bg-surface pl-3 pr-0.5 text-caption font-medium text-ink">
                   {activeCategory}
                   <button
                     type="button"
                     aria-label="Clear category"
                     onClick={() => toggleCategory(activeCategory)}
-                    className="flex h-5 w-5 items-center justify-center rounded-full text-steel transition-colors hover:bg-accent-light hover:text-accent"
+                    className="flex h-11 w-11 items-center justify-center rounded-full text-steel transition-colors hover:bg-accent-light hover:text-accent"
                   >
                     <Icon size="xs">close</Icon>
                   </button>
                 </span>
               )}
               {debouncedQ && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-line bg-surface py-1 pl-3 pr-1 text-caption font-medium text-ink">
+                <span className="inline-flex min-h-11 items-center gap-1 rounded-full border border-line bg-surface pl-3 pr-0.5 text-caption font-medium text-ink">
                   “{debouncedQ}”
                   <button
                     type="button"
@@ -408,20 +408,20 @@ function ProductsPageContent() {
                       setLoading(true);
                       setError(null);
                     }}
-                    className="flex h-5 w-5 items-center justify-center rounded-full text-steel transition-colors hover:bg-accent-light hover:text-accent"
+                    className="flex h-11 w-11 items-center justify-center rounded-full text-steel transition-colors hover:bg-accent-light hover:text-accent"
                   >
                     <Icon size="xs">close</Icon>
                   </button>
                 </span>
               )}
               {maxPrice != null && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-line bg-surface py-1 pl-3 pr-1 text-caption font-medium text-ink">
+                <span className="inline-flex min-h-11 items-center gap-1 rounded-full border border-line bg-surface pl-3 pr-0.5 text-caption font-medium text-ink">
                   Up to ${maxPrice}
                   <button
                     type="button"
                     aria-label="Clear max price"
                     onClick={() => changeMaxPrice(null)}
-                    className="flex h-5 w-5 items-center justify-center rounded-full text-steel transition-colors hover:bg-accent-light hover:text-accent"
+                    className="flex h-11 w-11 items-center justify-center rounded-full text-steel transition-colors hover:bg-accent-light hover:text-accent"
                   >
                     <Icon size="xs">close</Icon>
                   </button>

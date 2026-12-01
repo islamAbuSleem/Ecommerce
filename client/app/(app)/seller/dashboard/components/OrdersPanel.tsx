@@ -51,7 +51,7 @@ export function OrdersPanel({ orders, total, statusCounts }: Props) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilter(entry.id)}
-                className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border px-3 text-xs font-semibold transition-colors ${
                   active
                     ? "border-accent bg-accent text-paper-bright"
                     : "border-line bg-surface text-text-secondary hover:border-accent hover:text-accent"

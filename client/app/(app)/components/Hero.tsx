@@ -117,7 +117,7 @@ function HeroFallback() {
         </div>
         <Link
           href="/products"
-          className="inline-flex shrink-0 items-center gap-1 text-body-sm font-semibold text-accent transition-colors hover:text-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="inline-flex min-h-11 shrink-0 items-center gap-1 text-body-sm font-semibold text-accent transition-colors hover:text-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <span>Browse</span>
           <Icon size="sm">arrow_forward</Icon>

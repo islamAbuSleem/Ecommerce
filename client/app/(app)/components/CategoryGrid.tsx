@@ -21,7 +21,7 @@ export function CategoryGrid() {
         </h2>
         <Link
           href="/products"
-          className="inline-flex items-center gap-1 text-sm font-medium text-accent transition-colors hover:text-accent-dark"
+          className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-accent transition-colors hover:text-accent-dark"
         >
           <span>All products</span>
           <Icon size="sm">arrow_forward</Icon>

@@ -12,7 +12,7 @@ export function WishlistButton() {
       aria-pressed={wishlisted}
       type="button"
       onClick={() => setWishlisted((v) => !v)}
-      className={`absolute top-2 right-2 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-line bg-paper-bright transition-colors ${
+      className={`absolute top-2 right-2 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-paper-bright transition-colors ${
         wishlisted ? "text-error" : "text-steel hover:text-ink"
       }`}
     >

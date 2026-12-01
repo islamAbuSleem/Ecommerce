@@ -86,7 +86,7 @@ export function ApplicationTable({ applications }: Props) {
                 <td className="px-5 py-3.5 text-right">
                   <Link
                     href={`/admin/vendors/${application.id}`}
-                    className="inline-flex shrink-0 items-center rounded-lg border border-line bg-surface px-2.5 py-1.5 text-label-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+                    className="inline-flex min-h-11 shrink-0 items-center rounded-lg border border-line bg-surface px-2.5 text-label-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
                   >
                     Review
                   </Link>

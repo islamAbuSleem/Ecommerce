@@ -87,7 +87,7 @@ export function StockAlerts({
                   </div>
                   <Link
                     href={`/seller/products/${item.id}/edit`}
-                    className="shrink-0 rounded-md border border-line bg-surface px-2.5 py-1.5 text-xs font-semibold text-accent transition-colors hover:border-accent hover:bg-accent-light"
+                    className="inline-flex min-h-11 shrink-0 items-center rounded-md border border-line bg-surface px-2.5 text-xs font-semibold text-accent transition-colors hover:border-accent hover:bg-accent-light"
                   >
                     Restock
                   </Link>

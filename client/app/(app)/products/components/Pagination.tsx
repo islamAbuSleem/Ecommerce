@@ -25,7 +25,7 @@ export function Pagination({ page, totalPages, total, count, onChange }: Props) 
           onClick={() => onChange(Math.max(1, page - 1))}
           disabled={page <= 1}
           aria-label="Previous page"
-          className="flex h-9 items-center gap-1 rounded-lg border border-line bg-surface px-3 text-body-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex h-11 items-center gap-1 rounded-lg border border-line bg-surface px-3 text-body-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Icon size="sm">arrow_back</Icon>
           <span>Previous</span>
@@ -38,7 +38,7 @@ export function Pagination({ page, totalPages, total, count, onChange }: Props) 
           onClick={() => onChange(Math.min(totalPages, page + 1))}
           disabled={page >= totalPages}
           aria-label="Next page"
-          className="flex h-9 items-center gap-1 rounded-lg border border-line bg-surface px-3 text-body-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex h-11 items-center gap-1 rounded-lg border border-line bg-surface px-3 text-body-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
         >
           <span>Next</span>
           <Icon size="sm">arrow_forward</Icon>

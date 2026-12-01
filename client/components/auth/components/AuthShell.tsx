@@ -40,7 +40,7 @@ export function AuthShell({ mode, onModeChange, brand, titles, helper, apiUrl, c
     <div className="flex min-h-screen flex-col bg-paper">
       <header className="border-b border-line bg-paper-bright">
         <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="flex items-center gap-2.5">
+          <Link href="/" className="flex min-h-11 items-center gap-2.5">
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-accent text-paper-bright">
               <Icon size="sm">local_mall</Icon>
             </span>
@@ -50,7 +50,7 @@ export function AuthShell({ mode, onModeChange, brand, titles, helper, apiUrl, c
           </Link>
           <Link
             href="/products"
-            className="text-sm font-medium text-text-secondary transition-colors hover:text-ink"
+            className="inline-flex min-h-11 items-center text-sm font-medium text-text-secondary transition-colors hover:text-ink"
           >
             Browse the catalog
           </Link>

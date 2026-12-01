@@ -43,7 +43,7 @@ export function DeclineConfirm({ applicantName, submitting, onConfirm, onCancel 
           type="button"
           disabled={submitting}
           onClick={onConfirm}
-          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-error px-4 py-2.5 text-sm font-semibold text-error-foreground transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-error min-h-11 px-4 text-sm font-semibold text-error-foreground transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Icon size="sm">block</Icon>
           {submitting ? "Declining…" : "Yes, decline"}
@@ -53,7 +53,7 @@ export function DeclineConfirm({ applicantName, submitting, onConfirm, onCancel 
           autoFocus
           disabled={submitting}
           onClick={onCancel}
-          className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-paper-warm disabled:cursor-not-allowed"
+          className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-surface min-h-11 px-4 text-sm font-semibold text-ink transition-colors hover:bg-paper-warm disabled:cursor-not-allowed"
         >
           Keep reviewing
         </button>

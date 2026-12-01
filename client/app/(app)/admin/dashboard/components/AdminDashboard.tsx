@@ -144,7 +144,7 @@ export function AdminDashboard() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setRange(entry.id)}
-                  className={`rounded-md px-2.5 py-1.5 text-label-sm transition-colors ${
+                  className={`inline-flex min-h-11 items-center rounded-md px-2.5 text-label-sm transition-colors ${
                     active
                       ? "bg-accent text-paper-bright"
                       : "text-text-secondary hover:bg-paper-warm hover:text-ink"
@@ -157,7 +157,7 @@ export function AdminDashboard() {
           </div>
           <Link
             href="/admin/vendors"
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
           >
             <Icon size="sm">how_to_reg</Icon>
             Review applications

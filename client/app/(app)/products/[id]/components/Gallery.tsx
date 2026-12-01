@@ -72,12 +72,12 @@ export function Gallery({ images, name }: { images: string[]; name: string }) {
             onClick={share}
             aria-label="Share this product"
             title="Copy product link"
-            className="pointer-events-auto flex h-8 items-center gap-1 rounded-full border border-line bg-paper-bright pr-2.5 pl-2 text-caption font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+            className="pointer-events-auto flex h-11 items-center gap-1 rounded-full border border-line bg-paper-bright pr-2.5 pl-2 text-caption font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
           >
             <Icon size="sm">{copied ? "check" : "share"}</Icon>
             <span aria-live="polite">{copied ? "Copied" : shareFailed ? "Failed" : "Share"}</span>
           </button>
-          <span aria-hidden="true" className="h-8 w-8" />
+          <span aria-hidden="true" className="h-11 w-11" />
         </div>
         <div className="lg:hidden">
           <WishlistButton />
@@ -131,7 +131,7 @@ export function Gallery({ images, name }: { images: string[]; name: string }) {
           type="button"
           onClick={closeZoom}
           aria-label="Close zoom"
-          className="absolute top-2 right-2 flex h-8 w-8 items-center justify-center rounded-full border border-line bg-paper-bright text-ink transition-colors hover:border-accent hover:text-accent"
+          className="absolute top-2 right-2 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-paper-bright text-ink transition-colors hover:border-accent hover:text-accent"
         >
           <Icon size="md">close</Icon>
         </button>

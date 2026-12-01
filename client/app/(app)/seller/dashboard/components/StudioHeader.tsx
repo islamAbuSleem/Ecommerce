@@ -45,14 +45,14 @@ export function StudioHeader() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/products"
-            className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+            className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface min-h-11 px-4 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
           >
             Browse marketplace
             <Icon size="sm">open_in_new</Icon>
           </Link>
           <Link
             href="/seller/products/new"
-            className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark"
+            className="inline-flex items-center gap-2 rounded-lg bg-accent min-h-11 px-4 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark"
           >
             <Icon size="sm">add</Icon>
             Add product

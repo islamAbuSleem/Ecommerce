@@ -47,7 +47,7 @@ export function TrendingSection({ products, loading, error, activePill, onPillCh
                 type="button"
                 onClick={() => onPillChange(id)}
                 aria-pressed={active}
-                className={`rounded-full border px-4 py-1.5 text-sm font-medium whitespace-nowrap transition-colors ${
+                className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium whitespace-nowrap transition-colors ${
                   active
                     ? "border-accent bg-accent text-paper-bright"
                     : "border-line bg-paper-bright text-text-secondary hover:border-accent hover:text-ink"
@@ -84,7 +84,7 @@ export function TrendingSection({ products, loading, error, activePill, onPillCh
             <button
               type="button"
               onClick={onRetry}
-              className="mt-1 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark"
+              className="mt-1 inline-flex min-h-11 items-center rounded-lg bg-accent px-4 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark"
             >
               Try again
             </button>
@@ -101,7 +101,7 @@ export function TrendingSection({ products, loading, error, activePill, onPillCh
             <button
               type="button"
               onClick={() => onPillChange("all")}
-              className="mt-1 rounded-lg border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-surface-secondary"
+              className="mt-1 rounded-lg border border-line bg-surface min-h-11 px-4 text-sm font-semibold text-ink transition-colors hover:bg-surface-secondary"
             >
               Show all items
             </button>
@@ -133,7 +133,7 @@ export function TrendingSection({ products, loading, error, activePill, onPillCh
       <div className="mt-8 flex justify-center">
         <Link
           href="/products?sort=rating"
-          className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-surface-secondary"
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-surface px-5 text-sm font-semibold text-ink transition-colors hover:bg-surface-secondary"
         >
           <span>See all products</span>
           <Icon size="md" className="text-steel">

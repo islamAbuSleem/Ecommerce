@@ -23,7 +23,7 @@ export function ApplicationStatusFilter({ value, onChange, disabled }: Props) {
             aria-pressed={active}
             onClick={() => onChange(entry.id)}
             disabled={disabled && !active}
-            className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3.5 py-1.5 text-label-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+            className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3.5 text-label-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
               active
                 ? "bg-accent text-paper-bright"
                 : "text-text-secondary hover:bg-paper-warm hover:text-ink"

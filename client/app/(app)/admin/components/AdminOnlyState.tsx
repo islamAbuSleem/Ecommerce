@@ -24,7 +24,7 @@ export function AdminOnlyState() {
         </div>
         <Link
           href={user?.role === "seller" ? "/seller/dashboard" : "/products"}
-          className="mt-1 inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="mt-1 inline-flex items-center justify-center gap-2 rounded-lg bg-accent min-h-11 px-4 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <Icon size="sm">storefront</Icon>
           {user?.role === "seller" ? "Back to your studio" : "Back to the marketplace"}

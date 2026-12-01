@@ -55,7 +55,7 @@ export function ReviewActions({
           type="button"
           disabled={busy}
           onClick={onApprove}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 py-3 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Icon size="md">assignment_turned_in</Icon>
           {deciding === "approve" ? "Approving…" : "Approve application"}
@@ -65,7 +65,7 @@ export function ReviewActions({
             type="button"
             disabled={busy}
             onClick={onRequestInfo}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-2.5 text-label-md text-ink transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3 text-label-md text-ink transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Icon size="sm">edit_document</Icon>
             Note what you need
@@ -74,7 +74,7 @@ export function ReviewActions({
             type="button"
             disabled={busy}
             onClick={onAskDecline}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-error-container bg-error-container/40 px-3 py-2.5 text-label-md text-on-error-container transition-colors hover:bg-error-container/60 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-error-container bg-error-container/40 px-3 text-label-md text-on-error-container transition-colors hover:bg-error-container/60 disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Icon size="sm">block</Icon>
             Decline

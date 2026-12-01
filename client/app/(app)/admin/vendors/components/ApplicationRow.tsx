@@ -65,7 +65,7 @@ export function ApplicationRow({ application }: Props) {
 
       <Link
         href={`/admin/vendors/${application.id}`}
-        className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-accent min-h-11 px-4 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         Review application
         <Icon size="sm">arrow_forward</Icon>

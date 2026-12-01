@@ -196,7 +196,7 @@ export function ProductForm(props: Props) {
           <a
             key={anchor.href}
             href={anchor.href}
-            className="whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-semibold text-text-secondary transition-colors hover:bg-paper-warm hover:text-ink"
+            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-3 text-sm font-semibold text-text-secondary transition-colors hover:bg-paper-warm hover:text-ink"
           >
             {anchor.label}
           </a>
@@ -272,7 +272,7 @@ export function ProductForm(props: Props) {
       <div className="sticky bottom-0 z-30 flex items-center gap-2 rounded-xl border border-line bg-surface p-3">
         <Link
           href="/seller/dashboard"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface min-h-11 px-4 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
         >
           <Icon size="sm">arrow_back</Icon>
           Cancel
@@ -280,7 +280,7 @@ export function ProductForm(props: Props) {
         <button
           type="submit"
           disabled={submitting}
-          className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-accent min-h-11 px-4 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Icon size="sm">{submitting ? "progress_activity" : "check_circle"}</Icon>
           {submitting ? "Saving…" : isEdit ? "Save listing changes" : "Publish to marketplace"}
@@ -303,7 +303,7 @@ function RemovedListingState({ product }: { product: Product }) {
       </p>
       <Link
         href="/seller/dashboard"
-        className="mt-2 inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark"
+        className="mt-2 inline-flex items-center gap-2 rounded-lg bg-accent min-h-11 px-4 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark"
       >
         <Icon size="sm">arrow_back</Icon>
         Back to dashboard

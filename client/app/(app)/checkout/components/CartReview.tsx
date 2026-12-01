@@ -73,7 +73,7 @@ export function CartReview({ items, onUpdateQty, onRemove }: Props) {
                     type="button"
                     aria-label={`Remove ${product.name}`}
                     onClick={() => onRemove(product.id)}
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-steel transition-colors hover:bg-error-container hover:text-error focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-steel transition-colors hover:bg-error-container hover:text-error focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     <Icon size="md">delete</Icon>
                   </button>
@@ -86,13 +86,13 @@ export function CartReview({ items, onUpdateQty, onRemove }: Props) {
                         type="button"
                         aria-label={`Decrease quantity of ${product.name}`}
                         onClick={() => onUpdateQty(product.id, qty - 1)}
-                        className="flex h-9 w-9 items-center justify-center rounded-l-lg text-ink transition-colors hover:bg-surface-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        className="flex h-11 w-11 items-center justify-center rounded-l-lg text-ink transition-colors hover:bg-surface-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                       >
                         <Icon size="sm">remove</Icon>
                       </button>
                       <span
                         aria-live="polite"
-                        className="w-9 text-center text-label-md tabular-nums text-ink"
+                        className="w-11 text-center text-label-md tabular-nums text-ink"
                       >
                         {qty}
                       </span>
@@ -101,7 +101,7 @@ export function CartReview({ items, onUpdateQty, onRemove }: Props) {
                         aria-label={`Increase quantity of ${product.name}`}
                         disabled={qty >= product.stock}
                         onClick={() => onUpdateQty(product.id, Math.min(product.stock, qty + 1))}
-                        className="flex h-9 w-9 items-center justify-center rounded-r-lg text-ink transition-colors hover:bg-surface-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40"
+                        className="flex h-11 w-11 items-center justify-center rounded-r-lg text-ink transition-colors hover:bg-surface-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         <Icon size="sm">add</Icon>
                       </button>

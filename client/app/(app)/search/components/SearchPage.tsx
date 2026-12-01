@@ -64,7 +64,7 @@ function buildQuery(f: Omit<FilterState, "q"> & { q: string }): string {
 }
 
 function toggleClasses(active: boolean): string {
-  return `rounded-lg border px-2.5 py-1 text-body-sm font-medium transition-colors ${
+  return `inline-flex min-h-11 items-center rounded-lg border px-2.5 text-body-sm font-medium transition-colors ${
     active
       ? "border-accent bg-accent text-paper-bright"
       : "border-line bg-surface text-text-secondary hover:border-accent hover:text-accent"
@@ -230,7 +230,7 @@ export function SearchPage() {
                 type="button"
                 aria-label="Clear search"
                 onClick={() => setQ("")}
-                className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-steel transition-colors hover:bg-paper-warm hover:text-ink"
+                className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-md text-steel transition-colors hover:bg-paper-warm hover:text-ink"
               >
                 <Icon size="md">close</Icon>
               </button>
@@ -248,7 +248,7 @@ export function SearchPage() {
                 <button
                   type="button"
                   onClick={resetAll}
-                  className="text-body-sm font-medium text-accent underline-offset-4 hover:underline"
+                  className="inline-flex min-h-11 items-center text-body-sm font-medium text-accent underline-offset-4 hover:underline"
                 >
                   Reset
                 </button>
@@ -291,7 +291,7 @@ export function SearchPage() {
                     }}
                     placeholder="Min"
                     aria-label="Minimum price"
-                    className="h-9 w-full rounded-lg border border-line bg-surface px-2.5 text-body-sm text-ink placeholder:text-steel focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent focus:ring-2 focus:ring-accent/20"
+                    className="h-11 w-full rounded-lg border border-line bg-surface px-2.5 text-body-sm text-ink placeholder:text-steel focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent focus:ring-2 focus:ring-accent/20"
                   />
                   <span className="text-steel">–</span>
                   <input
@@ -304,7 +304,7 @@ export function SearchPage() {
                     }}
                     placeholder="Max"
                     aria-label="Maximum price"
-                    className="h-9 w-full rounded-lg border border-line bg-surface px-2.5 text-body-sm text-ink placeholder:text-steel focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent focus:ring-2 focus:ring-accent/20"
+                    className="h-11 w-full rounded-lg border border-line bg-surface px-2.5 text-body-sm text-ink placeholder:text-steel focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent focus:ring-2 focus:ring-accent/20"
                   />
                 </div>
               </div>
@@ -364,7 +364,7 @@ export function SearchPage() {
                     setSort(event.target.value as Sort);
                     setPage(1);
                   }}
-                  className="h-10 rounded-lg border border-line bg-surface px-3 text-body-sm font-medium text-ink focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent focus:ring-2 focus:ring-accent/20"
+                  className="h-11 rounded-lg border border-line bg-surface px-3 text-body-sm font-medium text-ink focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent focus:ring-2 focus:ring-accent/20"
                 >
                   {SEARCH_SORT_OPTIONS.map((option) => (
                     <option key={option.id} value={option.id}>
@@ -395,7 +395,7 @@ export function SearchPage() {
               <button
                 type="button"
                 onClick={resetAll}
-                className="text-body-sm font-medium text-accent underline-offset-4 hover:underline"
+                className="inline-flex min-h-11 items-center text-body-sm font-medium text-accent underline-offset-4 hover:underline"
               >
                 Clear all filters
               </button>

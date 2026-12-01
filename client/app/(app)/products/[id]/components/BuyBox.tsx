@@ -88,13 +88,13 @@ export function BuyBox({ product, quantity, setQuantity }: Props) {
               aria-label="Decrease quantity"
               disabled={!inStock || quantity <= 1}
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-              className="flex h-10 w-10 items-center justify-center rounded-l-lg text-ink transition-colors hover:bg-surface-secondary disabled:opacity-40"
+              className="flex h-11 w-11 items-center justify-center rounded-l-lg text-ink transition-colors hover:bg-surface-secondary disabled:opacity-40"
             >
               <Icon size="md">remove</Icon>
             </button>
             <span
               aria-live="polite"
-              className="w-10 text-center text-label-md text-ink tabular-nums"
+              className="w-11 text-center text-label-md text-ink tabular-nums"
             >
               {quantity}
             </span>
@@ -103,7 +103,7 @@ export function BuyBox({ product, quantity, setQuantity }: Props) {
               aria-label="Increase quantity"
               disabled={!inStock || quantity >= product.stock}
               onClick={() => setQuantity((q) => Math.min(product.stock, q + 1))}
-              className="flex h-10 w-10 items-center justify-center rounded-r-lg text-ink transition-colors hover:bg-surface-secondary disabled:opacity-40"
+              className="flex h-11 w-11 items-center justify-center rounded-r-lg text-ink transition-colors hover:bg-surface-secondary disabled:opacity-40"
             >
               <Icon size="md">add</Icon>
             </button>

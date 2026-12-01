@@ -24,7 +24,7 @@ export function VendorSpotlight({ seller }: { seller: SpotlightSeller | null }) 
           </p>
           <Link
             href={`/products?q=${encodeURIComponent(seller.name)}`}
-            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-accent min-h-11 px-4 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <span>Browse their products</span>
             <Icon size="md">arrow_forward</Icon>

@@ -75,7 +75,7 @@ export default function LoginPage() {
         <button
           type="button"
           onClick={() => setMode("register")}
-          className="font-semibold text-accent hover:underline"
+          className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline"
         >
           Create an account
         </button>
@@ -86,7 +86,7 @@ export default function LoginPage() {
         <button
           type="button"
           onClick={() => setMode("login")}
-          className="font-semibold text-accent hover:underline"
+          className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline"
         >
           Sign in
         </button>

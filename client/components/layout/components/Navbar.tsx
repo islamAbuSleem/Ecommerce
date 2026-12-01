@@ -43,7 +43,7 @@ export function Navbar() {
   return (
     <header className="border-b border-line bg-paper-bright">
       <Container className="flex h-16 items-center gap-4">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5">
+        <Link href="/" className="flex min-h-11 shrink-0 items-center gap-2.5">
           <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-accent text-paper-bright">
             <Icon size="sm">local_mall</Icon>
           </span>
@@ -77,7 +77,7 @@ export function Navbar() {
           <Link
             href="/checkout"
             aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}
-            className="relative inline-flex h-10 w-10 items-center justify-center rounded-md border border-line text-ink transition-colors hover:bg-surface-secondary"
+            className="relative inline-flex h-11 w-11 items-center justify-center rounded-md border border-line text-ink transition-colors hover:bg-surface-secondary"
           >
             <Icon size="md">shopping_bag</Icon>
             {count > 0 && (
@@ -91,7 +91,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => void logout()}
-              className="hidden text-sm font-medium text-text-secondary transition-colors hover:text-ink sm:inline"
+              className="hidden min-h-11 items-center text-sm font-medium text-text-secondary transition-colors hover:text-ink sm:inline-flex"
             >
               Sign out
             </button>
@@ -99,7 +99,7 @@ export function Navbar() {
             !loading && (
               <Link
                 href="/login"
-                className="hidden rounded-md bg-ink px-4 py-2 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent sm:inline-flex"
+                className="hidden min-h-11 items-center rounded-md bg-ink px-4 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent sm:inline-flex"
               >
                 Sign in
               </Link>
@@ -111,7 +111,7 @@ export function Navbar() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line text-ink lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-line text-ink lg:hidden"
           >
             <Icon size="md">{menuOpen ? "close" : "menu"}</Icon>
           </button>
@@ -136,7 +136,7 @@ export function Navbar() {
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className={`border-b border-line-soft py-3 text-sm font-medium last:border-0 ${
+                className={`flex min-h-11 items-center border-b border-line-soft py-3 text-sm font-medium last:border-0 ${
                   isActive(item.href) ? "text-accent" : "text-ink"
                 }`}
               >
@@ -150,7 +150,7 @@ export function Navbar() {
                   setMenuOpen(false);
                   void logout();
                 }}
-                className="py-3 text-left text-sm font-medium text-ink"
+                className="min-h-11 py-3 text-left text-sm font-medium text-ink"
               >
                 Sign out
               </button>
@@ -158,7 +158,7 @@ export function Navbar() {
               <Link
                 href="/login"
                 onClick={() => setMenuOpen(false)}
-                className="py-3 text-sm font-medium text-accent"
+                className="flex min-h-11 items-center py-3 text-sm font-medium text-accent"
               >
                 Sign in
               </Link>

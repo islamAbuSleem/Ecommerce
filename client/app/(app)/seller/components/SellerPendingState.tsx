@@ -25,7 +25,7 @@ export function SellerPendingState({ status }: { status: string | null }) {
         <p className="max-w-md text-body-md text-text-secondary">{copy.body}</p>
         <Link
           href="/products"
-          className="mt-2 inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+          className="mt-2 inline-flex items-center gap-2 rounded-lg border border-line bg-surface min-h-11 px-4 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
         >
           <Icon size="sm">storefront</Icon>
           Browse the marketplace

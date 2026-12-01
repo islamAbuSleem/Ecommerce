@@ -15,7 +15,7 @@ export function DateRangeControl({ value, onChange }: Props) {
       <label htmlFor="seller-reporting-period" className="sr-only">
         Reporting period
       </label>
-      <div className="flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2">
+      <div className="flex min-h-11 items-center gap-2 rounded-lg border border-line bg-surface px-3">
         <Icon size="sm" className="text-steel">
           calendar_today
         </Icon>
@@ -24,7 +24,7 @@ export function DateRangeControl({ value, onChange }: Props) {
           aria-describedby="seller-reporting-help"
           value={value}
           onChange={(e) => onChange(e.target.value as SellerRange)}
-          className="cursor-pointer bg-transparent pr-1 text-sm font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="h-11 cursor-pointer bg-transparent pr-1 text-sm font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {RANGE_OPTIONS.map((option) => (
             <option key={option.id} value={option.id}>

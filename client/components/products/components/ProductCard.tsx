@@ -80,7 +80,7 @@ export function ProductCard({ product, className = "" }: Props) {
           <Link
             href={detailHref}
             aria-label={`View ${product.name}`}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line text-ink transition-colors hover:border-accent hover:bg-accent-light hover:text-accent"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line text-ink transition-colors hover:border-accent hover:bg-accent-light hover:text-accent"
           >
             <Icon size="md">arrow_forward</Icon>
           </Link>

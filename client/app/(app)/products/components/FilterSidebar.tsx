@@ -29,7 +29,7 @@ export function FilterSidebar({ activeCategory, activePill, pills, tags, maxPric
                 type="button"
                 onClick={() => onToggleCategory(id)}
                 aria-pressed={active}
-                className={`flex w-full items-center justify-between gap-3 rounded-md px-2 py-2 text-left text-body-sm transition-colors ${
+                className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-md px-2 py-2 text-left text-body-sm transition-colors ${
                   active
                     ? "bg-accent-light font-semibold text-accent"
                     : "text-text-secondary hover:bg-paper-warm hover:text-ink"
@@ -63,7 +63,7 @@ export function FilterSidebar({ activeCategory, activePill, pills, tags, maxPric
                 type="button"
                 onClick={() => onSelectPill(active ? "all" : id)}
                 aria-pressed={active}
-                className={`rounded-lg border px-2.5 py-1 text-body-sm font-medium transition-colors ${
+                className={`inline-flex min-h-11 items-center rounded-lg border px-2.5 text-body-sm font-medium transition-colors ${
                   active
                     ? "border-accent bg-accent text-paper-bright"
                     : "border-line bg-surface text-text-secondary hover:border-accent hover:text-accent"
@@ -95,7 +95,7 @@ export function FilterSidebar({ activeCategory, activePill, pills, tags, maxPric
           }}
           aria-label="Maximum price"
           aria-valuetext={maxPrice == null ? "Any price" : `Up to $${maxPrice}`}
-          className="mt-3 w-full cursor-pointer accent-accent"
+          className="mt-3 h-11 w-full cursor-pointer accent-accent"
         />
         <div className="mt-1 flex justify-between text-caption text-steel">
           <span>$0</span>
@@ -105,7 +105,7 @@ export function FilterSidebar({ activeCategory, activePill, pills, tags, maxPric
           <button
             type="button"
             onClick={() => onMaxPrice(null)}
-            className="mt-2 text-body-sm font-medium text-accent underline-offset-4 hover:underline"
+            className="mt-2 inline-flex min-h-11 items-center text-body-sm font-medium text-accent underline-offset-4 hover:underline"
           >
             Clear price filter
           </button>

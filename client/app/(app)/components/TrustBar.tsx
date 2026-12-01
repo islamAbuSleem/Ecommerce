@@ -19,7 +19,7 @@ export function TrustBar() {
         </div>
         <Link
           href="/register"
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-ink px-5 py-2.5 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-ink min-h-11 px-5 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <span>Apply to sell</span>
           <Icon size="md">arrow_forward</Icon>

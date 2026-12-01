@@ -126,7 +126,7 @@ export function ProductDetail({ id }: { id: string }) {
             </p>
             <Link
               href="/products"
-              className="mt-1 inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="mt-1 inline-flex items-center gap-2 rounded-lg bg-accent min-h-11 px-4 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <Icon size="md">arrow_back</Icon>
               Back to products
@@ -142,7 +142,7 @@ export function ProductDetail({ id }: { id: string }) {
             <button
               type="button"
               onClick={retry}
-              className="mt-1 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="mt-1 rounded-lg bg-accent min-h-11 px-4 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Try again
             </button>
@@ -174,11 +174,11 @@ export function ProductDetail({ id }: { id: string }) {
                   aria-label="Decrease quantity"
                   disabled={!inStock || quantity <= 1}
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  className="flex h-11 w-9 items-center justify-center rounded-l-lg text-ink transition-colors hover:bg-surface-secondary disabled:opacity-40"
+                  className="flex h-11 w-11 items-center justify-center rounded-l-lg text-ink transition-colors hover:bg-surface-secondary disabled:opacity-40"
                 >
                   <Icon size="md">remove</Icon>
                 </button>
-                <span className="w-8 text-center text-label-md text-ink tabular-nums">
+                <span className="w-11 text-center text-label-md text-ink tabular-nums">
                   {quantity}
                 </span>
                 <button
@@ -186,7 +186,7 @@ export function ProductDetail({ id }: { id: string }) {
                   aria-label="Increase quantity"
                   disabled={!inStock || quantity >= product.stock}
                   onClick={() => setQuantity((q) => Math.min(product.stock, q + 1))}
-                  className="flex h-11 w-9 items-center justify-center rounded-r-lg text-ink transition-colors hover:bg-surface-secondary disabled:opacity-40"
+                  className="flex h-11 w-11 items-center justify-center rounded-r-lg text-ink transition-colors hover:bg-surface-secondary disabled:opacity-40"
                 >
                   <Icon size="md">add</Icon>
                 </button>

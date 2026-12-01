@@ -70,7 +70,7 @@ export function MediaGallerySection({
                 onClick={() => onRemove(0)}
                 disabled={disabled}
                 aria-label="Remove cover image"
-                className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full border border-line bg-surface/90 text-error transition-transform active:scale-95 disabled:cursor-not-allowed"
+                className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface/90 text-error transition-transform active:scale-95 disabled:cursor-not-allowed"
               >
                 <Icon size="sm">delete</Icon>
               </button>
@@ -102,7 +102,7 @@ export function MediaGallerySection({
                 onClick={() => onRemove(index + 1)}
                 disabled={disabled}
                 aria-label={`Remove image ${index + 2}`}
-                className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full border border-line bg-surface/90 text-error disabled:cursor-not-allowed"
+                className="absolute right-1.5 top-1.5 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface/90 text-error disabled:cursor-not-allowed"
               >
                 <Icon size="xs">close</Icon>
               </button>

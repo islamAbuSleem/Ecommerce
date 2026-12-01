@@ -68,7 +68,7 @@ export default function RegisterPage() {
     mode === "register" ? (
       <>
         Already have an account?{" "}
-        <Link href="/login" className="font-semibold text-accent hover:underline">
+        <Link href="/login" className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline">
           Sign in
         </Link>
       </>
@@ -78,7 +78,7 @@ export default function RegisterPage() {
         <button
           type="button"
           onClick={() => setMode("register")}
-          className="font-semibold text-accent hover:underline"
+          className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline"
         >
           Create an account
         </button>

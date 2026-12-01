@@ -51,7 +51,7 @@ export function EditProductView({ id }: { id: string }) {
         </p>
         <Link
           href="/seller/dashboard"
-          className="mt-1 inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark"
+          className="mt-1 inline-flex items-center gap-2 rounded-lg bg-accent min-h-11 px-4 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark"
         >
           <Icon size="sm">arrow_back</Icon>
           Back to dashboard

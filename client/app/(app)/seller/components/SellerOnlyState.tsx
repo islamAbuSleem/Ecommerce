@@ -32,7 +32,7 @@ export function SellerOnlyState() {
         <p className="max-w-md text-body-md text-text-secondary">{copy.body}</p>
         <Link
           href="/register"
-          className="mt-2 inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark"
+          className="mt-2 inline-flex items-center gap-2 rounded-lg bg-accent min-h-11 px-4 text-sm font-semibold text-paper-bright transition-colors hover:bg-accent-dark"
         >
           <Icon size="sm">add_business</Icon>
           Register as a seller
