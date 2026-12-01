@@ -30,6 +30,109 @@ function stockLabel(stock: number): string {
   return "In stock";
 }
 
+function HeroFallback() {
+  return (
+    <div>
+      <div className="aspect-[4/3] overflow-hidden rounded-lg border border-line bg-paper-warm">
+        <svg
+          viewBox="0 0 400 300"
+          aria-hidden="true"
+          focusable="false"
+          className="h-full w-full"
+        >
+          <rect width="400" height="300" className="fill-paper-warm" />
+          <circle cx="200" cy="146" r="104" className="fill-paper-bright" />
+          <path
+            d="M56 246h288"
+            className="stroke-line"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <path
+            d="M96 128h208v118H96z"
+            className="fill-paper-bright stroke-line"
+            strokeWidth="2"
+          />
+          <path
+            d="M86 128h228l-14 34H100z"
+            className="fill-accent-light stroke-line"
+            strokeWidth="2"
+          />
+          <path
+            d="M120 128l-6 34M160 128l-3 34M200 128v34M240 128l3 34M280 128l6 34"
+            className="stroke-line"
+            strokeWidth="2"
+          />
+          <rect
+            x="146"
+            y="98"
+            width="108"
+            height="30"
+            rx="6"
+            className="fill-paper-bright stroke-line"
+            strokeWidth="2"
+          />
+          <path
+            d="M166 113h68"
+            className="stroke-steel"
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+          <rect
+            x="116"
+            y="176"
+            width="112"
+            height="54"
+            rx="4"
+            className="fill-accent-light stroke-line"
+            strokeWidth="2"
+          />
+          <path d="M116 196h112M116 214h112" className="stroke-line" strokeWidth="2" />
+          <rect x="126" y="183" width="14" height="13" rx="2" className="fill-accent" />
+          <rect x="146" y="186" width="10" height="10" rx="2" className="fill-steel" />
+          <rect x="162" y="183" width="16" height="13" rx="2" className="fill-paper-bright" />
+          <rect x="126" y="201" width="12" height="13" rx="2" className="fill-steel" />
+          <rect x="144" y="203" width="16" height="11" rx="2" className="fill-accent" />
+          <rect x="166" y="201" width="10" height="13" rx="2" className="fill-paper-bright" />
+          <rect x="126" y="219" width="18" height="11" rx="2" className="fill-accent" />
+          <rect x="150" y="221" width="12" height="9" rx="2" className="fill-steel" />
+          <rect
+            x="246"
+            y="176"
+            width="38"
+            height="70"
+            rx="3"
+            className="fill-paper-warm stroke-line"
+            strokeWidth="2"
+          />
+          <circle cx="276" cy="212" r="2.5" className="fill-steel" />
+          <path
+            d="M312 246v-24M304 230c0-8 4-14 8-18 4 4 8 10 8 18"
+            className="stroke-line"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        </svg>
+      </div>
+      <div className="mt-4 flex items-start justify-between gap-4">
+        <div className="min-w-0">
+          <p className="text-headline-sm text-ink">Featured picks are unavailable</p>
+          <p className="mt-1 text-body-sm text-text-secondary">
+            Browse the catalog to see what sellers have in stock right now.
+          </p>
+        </div>
+        <Link
+          href="/products"
+          className="inline-flex shrink-0 items-center gap-1 text-body-sm font-semibold text-accent transition-colors hover:text-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          <span>Browse</span>
+          <Icon size="sm">arrow_forward</Icon>
+        </Link>
+      </div>
+    </div>
+  );
+}
+
 export function Hero({
   featured = null,
   loading = false,
@@ -143,12 +246,15 @@ export function Hero({
               </div>
             </article>
           </div>
-        ) : (
-          <div className="lg:col-span-5" aria-hidden={loading ? undefined : true}>
+        ) : loading ? (
+          <div className="lg:col-span-5" aria-hidden="true">
             <div className="aspect-[4/3] rounded-lg border border-line bg-paper-warm" />
             <div className="mt-4 h-5 w-2/3 rounded bg-paper-warm" />
             <div className="mt-2 h-4 w-1/2 rounded bg-paper-warm" />
-            {!loading && <span className="sr-only">Featured product unavailable</span>}
+          </div>
+        ) : (
+          <div className="lg:col-span-5">
+            <HeroFallback />
           </div>
         )}
       </div>
