@@ -132,7 +132,7 @@ export function ShippingForm({ values, errors, onChange, shippingConfigured }: P
             aria-invalid={errors.country ? true : undefined}
             aria-describedby={errors.country ? "checkout-country-error" : undefined}
             onChange={(event) => onChange("country", event.target.value)}
-            className={`h-11 w-full rounded-lg border bg-surface px-3.5 text-body-md text-ink transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 ${
+            className={`h-11 w-full rounded-lg border bg-surface px-3.5 text-body-md text-ink transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent focus:ring-2 focus:ring-accent/20 ${
               errors.country ? "border-error" : "border-line"
             }`}
           >

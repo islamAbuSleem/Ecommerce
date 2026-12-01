@@ -61,7 +61,7 @@ export function PricingStockSection({
               placeholder="0.00"
               aria-invalid={Boolean(errors.price)}
               aria-describedby={errors.price ? PRICING_ERROR_IDS.price : undefined}
-              className="h-11 w-full rounded-lg border border-line bg-surface pl-7 pr-3 text-headline-sm text-ink transition-colors placeholder:text-text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:bg-paper-warm"
+              className="h-11 w-full rounded-lg border border-line bg-surface pl-7 pr-3 text-headline-sm text-ink transition-colors placeholder:text-text-muted focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:bg-paper-warm"
             />
           </div>
           {errors.price && (
@@ -88,7 +88,7 @@ export function PricingStockSection({
               placeholder="0"
               aria-invalid={Boolean(errors.stock)}
               aria-describedby={errors.stock ? PRICING_ERROR_IDS.stock : undefined}
-              className="h-11 w-full rounded-lg border border-line bg-surface px-3 pr-14 text-headline-sm text-ink transition-colors placeholder:text-text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:bg-paper-warm"
+              className="h-11 w-full rounded-lg border border-line bg-surface px-3 pr-14 text-headline-sm text-ink transition-colors placeholder:text-text-muted focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:bg-paper-warm"
             />
             <span className="absolute right-3 text-caption text-text-muted">units</span>
           </div>
@@ -130,7 +130,7 @@ export function PricingStockSection({
           disabled={disabled}
           aria-invalid={Boolean(errors.status)}
           aria-describedby={errors.status ? PRICING_ERROR_IDS.status : undefined}
-          className="h-11 w-full cursor-pointer rounded-lg border border-line bg-surface px-3.5 text-body-md text-ink transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:bg-paper-warm"
+          className="h-11 w-full cursor-pointer rounded-lg border border-line bg-surface px-3.5 text-body-md text-ink transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:bg-paper-warm"
         >
           {PRODUCT_STATUS_OPTIONS.map((option) => (
             <option key={option.id} value={option.id}>

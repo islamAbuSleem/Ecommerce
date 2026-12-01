@@ -29,7 +29,7 @@ export function QuickSearchBar() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search products, departments or sellers"
           aria-label="Search products, departments or sellers"
-          className="h-14 w-full rounded-lg border border-line bg-paper-bright pr-4 pl-12 text-body-md text-ink placeholder:text-steel focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none"
+          className="h-14 w-full rounded-lg border border-line bg-paper-bright pr-4 pl-12 text-body-md text-ink placeholder:text-steel focus:border-accent focus:ring-2 focus:ring-accent/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         />
       </div>
       <button

@@ -56,7 +56,7 @@ export function EssentialsSection({
           placeholder="e.g. Walnut desk organizer"
           aria-invalid={Boolean(errors.name)}
           aria-describedby={errors.name ? ESSENTIALS_ERROR_IDS.name : undefined}
-          className="h-11 w-full rounded-lg border border-line bg-surface px-3.5 text-body-md text-ink transition-colors placeholder:text-text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:bg-paper-warm"
+          className="h-11 w-full rounded-lg border border-line bg-surface px-3.5 text-body-md text-ink transition-colors placeholder:text-text-muted focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:bg-paper-warm"
         />
         {errors.name && (
           <span id={ESSENTIALS_ERROR_IDS.name} role="alert" className="text-caption text-error">
@@ -76,7 +76,7 @@ export function EssentialsSection({
           disabled={disabled}
           aria-invalid={Boolean(errors.category)}
           aria-describedby={errors.category ? ESSENTIALS_ERROR_IDS.category : undefined}
-          className="h-11 w-full cursor-pointer rounded-lg border border-line bg-surface px-3.5 text-body-md text-ink transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:bg-paper-warm"
+          className="h-11 w-full cursor-pointer rounded-lg border border-line bg-surface px-3.5 text-body-md text-ink transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:bg-paper-warm"
         >
           <option value="">Choose a category</option>
           {PRODUCT_CATEGORIES.map((entry) => (
@@ -108,7 +108,7 @@ export function EssentialsSection({
           placeholder="Materials, dimensions, condition and anything else the buyer should know."
           aria-invalid={Boolean(errors.description)}
           aria-describedby={errors.description ? ESSENTIALS_ERROR_IDS.description : undefined}
-          className="w-full resize-y rounded-lg border border-line bg-surface p-3.5 text-body-md leading-relaxed text-ink transition-colors placeholder:text-text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:bg-paper-warm"
+          className="w-full resize-y rounded-lg border border-line bg-surface p-3.5 text-body-md leading-relaxed text-ink transition-colors placeholder:text-text-muted focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:bg-paper-warm"
         />
         {errors.description && (
           <span

@@ -275,7 +275,7 @@ export function SearchPage() {
                     }}
                     placeholder="Min"
                     aria-label="Minimum price"
-                    className="h-9 w-full rounded-lg border border-line bg-surface px-2.5 text-body-sm text-ink placeholder:text-steel focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                    className="h-9 w-full rounded-lg border border-line bg-surface px-2.5 text-body-sm text-ink placeholder:text-steel focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent focus:ring-2 focus:ring-accent/20"
                   />
                   <span className="text-steel">–</span>
                   <input
@@ -288,7 +288,7 @@ export function SearchPage() {
                     }}
                     placeholder="Max"
                     aria-label="Maximum price"
-                    className="h-9 w-full rounded-lg border border-line bg-surface px-2.5 text-body-sm text-ink placeholder:text-steel focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                    className="h-9 w-full rounded-lg border border-line bg-surface px-2.5 text-body-sm text-ink placeholder:text-steel focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent focus:ring-2 focus:ring-accent/20"
                   />
                 </div>
               </div>
@@ -348,7 +348,7 @@ export function SearchPage() {
                     setSort(event.target.value as Sort);
                     setPage(1);
                   }}
-                  className="h-10 rounded-lg border border-line bg-surface px-3 text-body-sm font-medium text-ink focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                  className="h-10 rounded-lg border border-line bg-surface px-3 text-body-sm font-medium text-ink focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent focus:ring-2 focus:ring-accent/20"
                 >
                   {SEARCH_SORT_OPTIONS.map((option) => (
                     <option key={option.id} value={option.id}>

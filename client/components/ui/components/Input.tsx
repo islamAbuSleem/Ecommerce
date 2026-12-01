@@ -33,7 +33,7 @@ export function Input({
           id={id}
           aria-invalid={error ? true : undefined}
           aria-describedby={error && errorId ? errorId : undefined}
-          className={`h-11 w-full rounded-lg border border-line bg-surface text-body-md text-ink placeholder:text-text-muted transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 ${hasLeftIcon ? "pl-10" : "px-3.5"} ${hasRightContent ? "pr-10" : "pr-3.5"} ${className}`}
+          className={`h-11 w-full rounded-lg border border-line bg-surface text-body-md text-ink placeholder:text-text-muted transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent focus:ring-2 focus:ring-accent/20 ${hasLeftIcon ? "pl-10" : "px-3.5"} ${hasRightContent ? "pr-10" : "pr-3.5"} ${className}`}
           {...rest}
         />
         {icon && iconPosition === "left" && (

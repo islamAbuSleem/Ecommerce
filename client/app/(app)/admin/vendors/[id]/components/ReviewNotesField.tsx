@@ -65,7 +65,7 @@ export function ReviewNotesField({
           placeholder="What you checked, why you reached this decision, anything the next admin needs."
           aria-invalid={Boolean(error)}
           aria-describedby={error ? REVIEW_NOTE_ERROR_ID : REVIEW_NOTE_HINT_ID}
-          className="w-full resize-y rounded-lg border border-line bg-paper-warm/40 p-3.5 text-body-md leading-relaxed text-ink placeholder:text-steel focus:border-accent focus:bg-surface focus:outline-none focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:opacity-70"
+          className="w-full resize-y rounded-lg border border-line bg-paper-warm/40 p-3.5 text-body-md leading-relaxed text-ink placeholder:text-steel focus:border-accent focus:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:opacity-70"
         />
         {error ? (
           <span id={REVIEW_NOTE_ERROR_ID} role="alert" className="text-caption text-error">

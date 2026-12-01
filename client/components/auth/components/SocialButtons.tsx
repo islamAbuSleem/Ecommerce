@@ -13,6 +13,7 @@ export function SocialButtons({ apiUrl }: { apiUrl: string }) {
       {PROVIDERS.map(({ id, label, Icon }) => (
         <SocialButton
           key={id}
+          aria-label={label}
           onClick={() => {
             // The OAuth start route is served by the API origin, not a Next.js route.
             // eslint-disable-next-line @next/next/no-location-assign-relative-destination

@@ -139,7 +139,7 @@ export function MediaGallerySection({
               placeholder="https://example.com/photo.jpg"
               aria-invalid={Boolean(draftError)}
               aria-describedby={draftError ? MEDIA_ERROR_IDS.draft : undefined}
-              className="mt-1 h-11 w-full rounded-lg border border-line bg-surface px-3.5 text-body-md text-ink transition-colors placeholder:text-text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:bg-paper-warm"
+              className="mt-1 h-11 w-full rounded-lg border border-line bg-surface px-3.5 text-body-md text-ink transition-colors placeholder:text-text-muted focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:bg-paper-warm"
             />
           </div>
           <button

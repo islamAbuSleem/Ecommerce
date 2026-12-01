@@ -252,7 +252,7 @@ function ProductsPageContent() {
                 aria-label="Sort products"
                 value={sort}
                 onChange={(e) => changeSort(e.target.value as ProductSort)}
-                className="cursor-pointer bg-transparent pr-1 text-body-sm font-medium text-ink focus:outline-none"
+                className="cursor-pointer bg-transparent pr-1 text-body-sm font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 {SORT_OPTIONS.map(({ id, label }) => (
                   <option key={id} value={id}>

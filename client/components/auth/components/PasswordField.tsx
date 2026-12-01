@@ -44,7 +44,7 @@ export function PasswordField({
           required
           minLength={minLength}
           autoComplete={autoComplete}
-          className="h-11 w-full rounded-lg border border-line bg-surface px-3.5 pr-11 text-body-md text-ink placeholder:text-text-muted transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+          className="h-11 w-full rounded-lg border border-line bg-surface px-3.5 pr-11 text-body-md text-ink placeholder:text-text-muted transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent focus:ring-2 focus:ring-accent/20"
         />
         <button
           type="button"

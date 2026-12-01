@@ -24,7 +24,7 @@ export function DateRangeControl({ value, onChange }: Props) {
           aria-describedby="seller-reporting-help"
           value={value}
           onChange={(e) => onChange(e.target.value as SellerRange)}
-          className="cursor-pointer bg-transparent pr-1 text-sm font-semibold text-ink focus:outline-none"
+          className="cursor-pointer bg-transparent pr-1 text-sm font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {RANGE_OPTIONS.map((option) => (
             <option key={option.id} value={option.id}>
