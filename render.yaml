@@ -17,6 +17,7 @@
 services:
   - type: web
     name: ecommerce-api
+    rootDir: server
     runtime: node
     plan: free
     region: oregon
@@ -24,7 +25,7 @@ services:
     # devDependencies. The Nest CLI and TypeScript live in devDependencies,
     # so they must be included explicitly or the build fails with
     # "sh: 1: nest: not found".
-    buildCommand: npm ci --include=dev && npm run build
+    buildCommand: npm ci --include=dev && npx prisma generate && npm run build
     startCommand: node dist/src/main.js
     # The API has no dedicated health route; GET /products is the public
     # catalogue endpoint and answers without authentication.
