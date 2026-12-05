@@ -8,13 +8,16 @@ const STEPS: { id: string; label: string }[] = [
 
 type Props = {
   current: number;
+  paymentsEnabled?: boolean;
 };
 
-export function CheckoutSteps({ current }: Props) {
+export function CheckoutSteps({ current, paymentsEnabled = true }: Props) {
   return (
     <nav aria-label="Checkout steps" className="border-y border-line">
       <ol className="grid grid-cols-3">
         {STEPS.map((step, index) => {
+          const label =
+            step.id === "details" && !paymentsEnabled ? "Delivery" : step.label;
           const completed = index < current;
           const active = index === current;
           const markerTone = active
@@ -43,7 +46,7 @@ export function CheckoutSteps({ current }: Props) {
               <span
                 className={`min-w-0 text-caption font-semibold uppercase leading-tight tracking-[0.08em] sm:text-label-sm ${labelTone}`}
               >
-                {step.label}
+                {label}
               </span>
             </li>
           );

@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/ui/components/Icon";
 import { Button } from "@/components/ui/components/Button";
+import { SLOW_LOADING_MESSAGE } from "@/components/ui/components/SlowLoadingNotice";
 
-export const SERVER_WAKING_UP_MESSAGE = "The server may be waking up. This can take up to a minute.";
+export const SERVER_WAKING_UP_MESSAGE = SLOW_LOADING_MESSAGE;
 
 type ErrorStateProps = {
   title?: string;
@@ -31,7 +32,7 @@ export function ErrorState({
       <Icon size="xl" className="text-steel">
         error
       </Icon>
-      <p className="text-headline-sm text-ink">{wakingUp ? "The server may be waking up" : title}</p>
+      <p className="text-headline-sm text-ink">{wakingUp ? "This is taking longer than usual" : title}</p>
       <p className="text-body-sm text-text-secondary">
         {wakingUp ? SERVER_WAKING_UP_MESSAGE : message ?? "Please try again in a moment."}
       </p>

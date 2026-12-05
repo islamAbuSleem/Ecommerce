@@ -9,6 +9,7 @@ import { CategoryGrid } from "./components/CategoryGrid";
 import { TrendingSection } from "./components/TrendingSection";
 import { VendorSpotlight, type SpotlightSeller } from "./components/VendorSpotlight";
 import { TrustBar } from "./components/TrustBar";
+import { SlowLoadingNotice } from "@/components/ui/components/SlowLoadingNotice";
 
 function initialsFor(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -75,15 +76,11 @@ export default function Home() {
   const [items, setItems] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [slow, setSlow] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
   const [activePill, setActivePill] = useState("all");
 
   useEffect(() => {
     let cancelled = false;
-    const timer = setTimeout(() => {
-      if (!cancelled) setSlow(true);
-    }, 5000);
 
     productsService
       .list({ sort: "rating", limit: 8 })
@@ -91,33 +88,18 @@ export default function Home() {
         if (cancelled) return;
         setItems(res.items);
         setLoading(false);
-        setSlow(false);
       })
       .catch((err: unknown) => {
         if (cancelled) return;
         console.error("[home trending]", err);
         setError("Something went wrong. Try again.");
         setLoading(false);
-        setSlow(false);
-      })
-      .finally(() => {
-        clearTimeout(timer);
       });
 
     return () => {
       cancelled = true;
-      clearTimeout(timer);
     };
   }, [retryKey]);
-
-  useEffect(() => {
-    if (!loading) return;
-    const timer = setTimeout(() => setSlow(true), 5000);
-    return () => {
-      clearTimeout(timer);
-      setSlow(false);
-    };
-  }, [loading]);
 
   const filtered = useMemo(() => {
     switch (activePill) {
@@ -142,11 +124,7 @@ export default function Home() {
       </div>
       <TrustRibbon />
       <CategoryGrid />
-      {loading && slow && (
-        <p className="mt-4 text-caption text-steel">
-          The server may be waking up. This can take up to a minute.
-        </p>
-      )}
+      {loading && <SlowLoadingNotice className="mt-4" />}
       <TrendingSection
         products={filtered}
         loading={loading}
@@ -156,7 +134,6 @@ export default function Home() {
         onRetry={() => {
           setLoading(true);
           setError(null);
-          setSlow(false);
           setRetryKey((k) => k + 1);
         }}
       />

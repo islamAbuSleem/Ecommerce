@@ -1,11 +1,12 @@
 "use client";
 
-import { use, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/components/Button";
 import { Input } from "@/components/ui/components/Input";
 import { AuthShell, type AuthMode } from "@/components/auth/components/AuthShell";
+import { AUTH_BRAND } from "@/components/auth/authCopy";
 import { EmailField } from "@/components/auth/components/EmailField";
 import { PasswordField } from "@/components/auth/components/PasswordField";
 import { useAuth } from "@/components/auth/AuthContext";
@@ -13,12 +14,6 @@ import { authService } from "@/services/auth.service";
 import { Icon } from "@/components/ui/components/Icon";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000";
-
-const BRAND = {
-  headline: "Open your Marketplace account.",
-  subcopy:
-    "Choose a buyer or seller account. Sellers are reviewed by an administrator before they can list products.",
-};
 
 const TITLES = {
   login: {
@@ -31,15 +26,10 @@ const TITLES = {
   },
 };
 
-export default function RegisterPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ mode?: string | string[] }>;
-}) {
+export default function RegisterPage() {
   const router = useRouter();
   const { refresh } = useAuth();
-  const requestedMode = use(searchParams).mode;
-  const [mode, setMode] = useState<AuthMode>(requestedMode === "login" ? "login" : "register");
+  const [mode, setMode] = useState<AuthMode>("register");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -91,7 +81,7 @@ export default function RegisterPage({
     );
 
   return (
-    <AuthShell mode={mode} onModeChange={setMode} brand={BRAND} titles={TITLES} helper={helper} apiUrl={API_URL}>
+    <AuthShell mode={mode} onModeChange={setMode} brand={AUTH_BRAND} titles={TITLES} helper={helper} apiUrl={API_URL}>
       <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
         {error && (
           <p

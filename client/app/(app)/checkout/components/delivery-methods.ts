@@ -1,3 +1,5 @@
+export { formatPrice } from "@/lib/format";
+
 export type DeliveryMethodId = "standard" | "express";
 
 export type DeliveryMethod = {
@@ -27,7 +29,3 @@ export const DELIVERY_METHODS: DeliveryMethod[] = [
     icon: "bolt",
   },
 ];
-
-export function formatPrice(value: number): string {
-  return `$${value.toFixed(2)}`;
-}

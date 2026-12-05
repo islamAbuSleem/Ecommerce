@@ -6,7 +6,7 @@ export function RouteTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   return (
-    <div key={pathname} className="animate-route-enter">
+    <div key={pathname} className="flex flex-1 flex-col animate-route-enter">
       {children}
     </div>
   );

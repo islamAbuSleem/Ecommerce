@@ -18,6 +18,12 @@ import { Public } from '../common/decorators/public.decorator';
 export class PaymentsController {
   constructor(private readonly paymentsService: PaymentsService) {}
 
+  @Public()
+  @Get('status')
+  status() {
+    return { enabled: this.paymentsService.isConfigured() };
+  }
+
   @Get('config')
   config() {
     return {

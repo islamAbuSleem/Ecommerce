@@ -17,6 +17,8 @@
   --color-accent: #2d5a9e;
   --color-accent-dark: #214477;
   --color-accent-light: #e7eef8;
+  /* Warm gold for rating stars; 3.7:1 on white and 3.2:1 on paper-warm. */
+  --color-gold: #b07c0a;
   --color-steel: #566b84;
   --color-steel-light: #e6ecf3;
   --color-line: #d5dee9;

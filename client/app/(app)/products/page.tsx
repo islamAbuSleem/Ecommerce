@@ -8,6 +8,7 @@ import { isVerifiedSeller } from "@/components/products/sellers";
 import { Input } from "@/components/ui/components/Input";
 import { Button } from "@/components/ui/components/Button";
 import { ErrorState } from "@/components/ui/components/ErrorState";
+import { SlowLoadingNotice } from "@/components/ui/components/SlowLoadingNotice";
 import { SkeletonGrid } from "./components/SkeletonGrid";
 import { FilterSidebar } from "./components/FilterSidebar";
 import { Pagination } from "./components/Pagination";
@@ -87,7 +88,6 @@ function ProductsPageContent() {
   const [items, setItems] = useState<Product[]>([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
-  const [slow, setSlow] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [retryKey, setRetryKey] = useState(0);
   const isFirstQueryRender = useRef(true);
@@ -108,9 +108,6 @@ function ProductsPageContent() {
 
   useEffect(() => {
     let cancelled = false;
-    const timer = setTimeout(() => {
-      if (!cancelled) setSlow(true);
-    }, 5000);
 
     const pill = FILTER_PILLS.find((p) => p.id === activePill);
     const params: ListParams = { sort, page, limit: PAGE_SIZE, ...pill?.params };
@@ -125,7 +122,6 @@ function ProductsPageContent() {
         setItems(res.items);
         setTotal(res.total);
         setLoading(false);
-        setSlow(false);
       })
       .catch((err: unknown) => {
         if (cancelled) return;
@@ -137,23 +133,12 @@ function ProductsPageContent() {
           setError("Something went wrong. Try again.");
         }
         setLoading(false);
-        setSlow(false);
       });
 
     return () => {
       cancelled = true;
-      clearTimeout(timer);
     };
   }, [debouncedQ, activePill, activeCategory, sort, page, retryKey, maxPrice]);
-
-  useEffect(() => {
-    if (!loading) return;
-    const timer = setTimeout(() => setSlow(true), 5000);
-    return () => {
-      clearTimeout(timer);
-      setSlow(false);
-    };
-  }, [loading]);
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const hasActiveFilters =
@@ -435,11 +420,7 @@ function ProductsPageContent() {
             {showSkeleton ? (
               <div className="flex flex-col items-center gap-3">
                 <SkeletonGrid />
-                {slow && (
-                  <p className="text-caption text-steel">
-                    The server may be waking up. This can take up to a minute.
-                  </p>
-                )}
+                <SlowLoadingNotice />
               </div>
             ) : error ? (
               <ErrorState

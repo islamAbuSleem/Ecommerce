@@ -75,7 +75,7 @@ export function Navbar() {
 
         <div className="ml-auto flex shrink-0 items-center gap-3 lg:ml-0">
           <Link
-            href="/checkout"
+            href="/cart"
             aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}
             className="relative inline-flex h-11 w-11 items-center justify-center rounded-md border border-line text-ink transition-colors hover:bg-surface-secondary"
           >
