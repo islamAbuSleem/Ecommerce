@@ -1,6 +1,7 @@
 import { api } from "./api";
 
 export type PaymentsConfig = { configured: boolean };
+export type PaymentsStatus = { enabled: boolean };
 export type CheckoutSession = { url: string };
 
 type SuccessResponse<T> = {
@@ -14,6 +15,11 @@ function unwrap<T>(data: SuccessResponse<T>): T {
 }
 
 export const paymentsService = {
+  async status(): Promise<PaymentsStatus> {
+    const { data } = await api.get<PaymentsStatus>("/payments/status");
+    return data;
+  },
+
   async config(): Promise<PaymentsConfig> {
     const { data } = await api.get<SuccessResponse<PaymentsConfig>>(
       "/payments/config",

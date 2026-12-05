@@ -8,7 +8,7 @@ export function RatingStars({ value }: { value: number }) {
           key={i}
           size="sm"
           filled={i < Math.round(value)}
-          className={i < Math.round(value) ? "text-accent" : "text-line"}
+          className={i < Math.round(value) ? "text-gold" : "text-line"}
         >
           star
         </Icon>

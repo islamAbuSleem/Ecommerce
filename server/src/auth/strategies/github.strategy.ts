@@ -4,14 +4,18 @@ import { Strategy, VerifyCallback } from 'passport-github2';
 import { ConfigService } from '@nestjs/config';
 import { AuthenticatedUser } from '../../common/interfaces/authenticated-user.interface';
 import { AuthService } from '../../auth/auth.service';
+import { oauthCallbackUrl } from '../oauth-callback';
 
 @Injectable()
 export class GitHubStrategy extends PassportStrategy(Strategy, 'github') {
-  constructor(config: ConfigService, private authService: AuthService) {
+  constructor(
+    config: ConfigService,
+    private authService: AuthService,
+  ) {
     super({
       clientID: config.getOrThrow<string>('GITHUB_CLIENT_ID'),
       clientSecret: config.getOrThrow<string>('GITHUB_CLIENT_SECRET'),
-      callbackURL: `${config.getOrThrow<string>('API_URL')}/auth/github/callback`,
+      callbackURL: oauthCallbackUrl(config, 'github'),
       scope: ['user:email'],
     });
   }

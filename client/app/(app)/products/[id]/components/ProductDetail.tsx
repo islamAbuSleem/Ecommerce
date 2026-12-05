@@ -12,6 +12,7 @@ import { SellerBanner } from "./SellerBanner";
 import { ProductTabs } from "./ProductTabs";
 import { SpecsAccordion } from "./SpecsAccordion";
 import { Icon } from "@/components/ui/components/Icon";
+import { SlowLoadingNotice } from "@/components/ui/components/SlowLoadingNotice";
 
 export function ProductDetail({ id }: { id: string }) {
   const router = useRouter();
@@ -89,31 +90,34 @@ export function ProductDetail({ id }: { id: string }) {
       </Link>
 
       {!product && !error && !isNotFound ? (
-        <div
-          className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-10"
-          role="status"
-          aria-label="Loading product"
-          aria-busy="true"
-        >
-          <div className="lg:col-span-7">
-            <div className="aspect-square animate-pulse rounded-xl border border-line bg-paper-warm" />
-            <div className="mt-3 grid grid-cols-4 gap-2">
-              {Array.from({ length: 4 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="aspect-square animate-pulse rounded-lg border border-line bg-paper-warm"
-                />
-              ))}
+        <>
+          <div
+            className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-10"
+            role="status"
+            aria-label="Loading product"
+            aria-busy="true"
+          >
+            <div className="lg:col-span-7">
+              <div className="aspect-square animate-pulse rounded-xl border border-line bg-paper-warm" />
+              <div className="mt-3 grid grid-cols-4 gap-2">
+                {Array.from({ length: 4 }).map((_, i) => (
+                  <div
+                    key={i}
+                    className="aspect-square animate-pulse rounded-lg border border-line bg-paper-warm"
+                  />
+                ))}
+              </div>
+            </div>
+            <div className="space-y-4 rounded-xl border border-line bg-surface p-5 lg:col-span-5 sm:p-6">
+              <div className="h-4 w-1/3 animate-pulse rounded bg-paper-warm" />
+              <div className="h-6 animate-pulse rounded bg-paper-warm" />
+              <div className="h-6 w-2/3 animate-pulse rounded bg-paper-warm" />
+              <div className="h-9 w-1/3 animate-pulse rounded bg-paper-warm" />
+              <div className="h-12 animate-pulse rounded-lg bg-paper-warm" />
             </div>
           </div>
-          <div className="space-y-4 rounded-xl border border-line bg-surface p-5 lg:col-span-5 sm:p-6">
-            <div className="h-4 w-1/3 animate-pulse rounded bg-paper-warm" />
-            <div className="h-6 animate-pulse rounded bg-paper-warm" />
-            <div className="h-6 w-2/3 animate-pulse rounded bg-paper-warm" />
-            <div className="h-9 w-1/3 animate-pulse rounded bg-paper-warm" />
-            <div className="h-12 animate-pulse rounded-lg bg-paper-warm" />
-          </div>
-        </div>
+          <SlowLoadingNotice className="mt-4" />
+        </>
       ) : !product && (error || isNotFound) ? (
         isNotFound ? (
           <div className="mx-auto flex max-w-lg flex-col items-center gap-3 rounded-xl border border-line bg-surface p-10 text-center">

@@ -40,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
         />
       </head>
-      <body className="flex min-h-full flex-col bg-background font-sans text-text-primary">
+      <body className="flex min-h-screen flex-col bg-background font-sans text-text-primary">
         <Providers>
           <RouteTransition>{children}</RouteTransition>
         </Providers>

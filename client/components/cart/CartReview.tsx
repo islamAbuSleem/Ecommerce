@@ -2,25 +2,33 @@ import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/ui/components/Icon";
 import type { CartItem } from "@/components/cart/CartContext";
-import { formatPrice } from "./delivery-methods";
+import { formatPrice } from "@/lib/format";
 
 type Props = {
   items: CartItem[];
   onUpdateQty: (productId: string, qty: number) => void;
   onRemove: (productId: string) => void;
+  title?: string;
+  headingId?: string;
 };
 
-export function CartReview({ items, onUpdateQty, onRemove }: Props) {
+export function CartReview({
+  items,
+  onUpdateQty,
+  onRemove,
+  title = "Order items",
+  headingId = "checkout-items",
+}: Props) {
   const total = items.reduce((sum, line) => sum + line.qty * line.product.price, 0);
 
   return (
     <section
-      aria-labelledby="checkout-items"
+      aria-labelledby={headingId}
       className="overflow-hidden rounded-xl border border-line bg-surface"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line px-5 py-4">
-        <h2 id="checkout-items" className="text-headline-sm text-ink">
-          Order items
+        <h2 id={headingId} className="text-headline-sm text-ink">
+          {title}
         </h2>
         <p className="text-caption text-steel">
           {items.length} {items.length === 1 ? "line" : "lines"}

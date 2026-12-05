@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 
-// The sign-in form lives on /register as a tab. Keep this stable URL working
-// for links that point at the API-style /auth/login path.
+// /login is the canonical sign-in route. Keep this API-style URL working for
+// links that point at /auth/login.
 export default function AuthLoginPage() {
-  redirect("/register?mode=login");
+  redirect("/login");
 }

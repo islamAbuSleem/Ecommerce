@@ -4,14 +4,18 @@ import { Strategy, VerifyCallback } from 'passport-google-oauth20';
 import { ConfigService } from '@nestjs/config';
 import { AuthenticatedUser } from '../../common/interfaces/authenticated-user.interface';
 import { AuthService } from '../../auth/auth.service';
+import { oauthCallbackUrl } from '../oauth-callback';
 
 @Injectable()
 export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
-  constructor(config: ConfigService, private authService: AuthService) {
+  constructor(
+    config: ConfigService,
+    private authService: AuthService,
+  ) {
     super({
       clientID: config.getOrThrow<string>('GOOGLE_CLIENT_ID'),
       clientSecret: config.getOrThrow<string>('GOOGLE_CLIENT_SECRET'),
-      callbackURL: `${config.getOrThrow<string>('API_URL')}/auth/google/callback`,
+      callbackURL: oauthCallbackUrl(config, 'google'),
       scope: ['openid', 'email', 'profile'],
     });
   }

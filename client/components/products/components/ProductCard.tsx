@@ -47,7 +47,7 @@ export function ProductCard({ product, className = "" }: Props) {
           </span>
           {product.ratingAvg != null && (
             <span className="flex shrink-0 items-center gap-1 text-ink tabular-nums">
-              <Icon size="xs" filled className="text-steel">
+              <Icon size="xs" filled className="text-gold">
                 star
               </Icon>
               <span>{product.ratingAvg.toFixed(1)}</span>

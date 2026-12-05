@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ErrorState } from "@/components/ui/components/ErrorState";
+import { SlowLoadingNotice } from "@/components/ui/components/SlowLoadingNotice";
 import { useCart } from "@/components/cart/CartContext";
 import { useAuth } from "@/components/auth/AuthContext";
 import { ordersService } from "@/services/orders.service";
@@ -13,7 +14,7 @@ import { Button } from "@/components/ui/components/Button";
 import { DELIVERY_METHODS, formatPrice } from "./components/delivery-methods";
 import { CheckoutSteps } from "./components/CheckoutSteps";
 import { CheckoutGuard } from "./guard";
-import { CartReview } from "./components/CartReview";
+import { CartReview } from "@/components/cart/CartReview";
 import {
   ShippingForm,
   type ShippingErrors,
@@ -65,7 +66,6 @@ function CheckoutPageInner() {
   const { items, count, total: subtotal, loading: cartLoading, error: cartError, updateQty, remove, clear, refresh } = useCart();
   const { user, loading: authLoading } = useAuth();
   const [step, setStep] = useState(0);
-  const [slow, setSlow] = useState(false);
   const [shipping, setShipping] = useState<ShippingValues>(INITIAL_SHIPPING);
   const [shippingErrors, setShippingErrors] = useState<ShippingErrors>({});
   const [submitting, setSubmitting] = useState(false);
@@ -77,12 +77,12 @@ function CheckoutPageInner() {
   useEffect(() => {
     let cancelled = false;
     void paymentsService
-      .config()
-      .then((config) => {
-        if (!cancelled) setPaymentsConfigured(config.configured);
+      .status()
+      .then((status) => {
+        if (!cancelled) setPaymentsConfigured(status.enabled);
       })
       .catch((err: unknown) => {
-        console.error("[checkout payments config]", err);
+        console.error("[checkout payments status]", err);
       });
     void shippingService
       .config()
@@ -100,15 +100,6 @@ function CheckoutPageInner() {
   const method = DELIVERY_METHODS.find((entry) => entry.id === shipping.deliveryMethod) ?? DELIVERY_METHODS[0];
   const shippingCost = method.price;
   const total = subtotal + shippingCost;
-
-  useEffect(() => {
-    if (!cartLoading) return;
-    const timer = setTimeout(() => setSlow(true), 5000);
-    return () => {
-      clearTimeout(timer);
-      setSlow(false);
-    };
-  }, [cartLoading]);
 
   const handleShippingChange = (field: ShippingField, value: string) => {
     setShipping((prev) => ({ ...prev, [field]: value }));
@@ -137,6 +128,11 @@ function CheckoutPageInner() {
           setSubmitError(
             `Order ${orderReference(order.id)} placed, but we could not clear your cart. Your cart was preserved — try clearing it again.`,
           );
+          return;
+        }
+        if (paymentsConfigured === false) {
+          setOrderId(order.id);
+          setStep(2);
           return;
         }
         try {
@@ -217,7 +213,7 @@ function CheckoutPageInner() {
       </header>
 
       <div className="mt-6">
-        <CheckoutSteps current={step} />
+        <CheckoutSteps current={step} paymentsEnabled={paymentsConfigured !== false} />
       </div>
 
       <div className="mt-6">
@@ -236,11 +232,7 @@ function CheckoutPageInner() {
                 <div className="h-80 animate-pulse rounded-xl border border-line bg-surface" />
               </div>
             </div>
-            {slow && (
-              <p className="text-caption text-steel">
-                The server may be waking up. This can take up to a minute.
-              </p>
-            )}
+            <SlowLoadingNotice />
           </>
         ) : cartError ? (
           <ErrorState message={cartError} onRetry={() => void refresh()} />
@@ -276,7 +268,7 @@ function CheckoutPageInner() {
                   Continue shopping
                 </Link>
                 <Button type="button" onClick={() => setStep(1)} icon="arrow_forward">
-                  Delivery & payment
+                  {paymentsConfigured === false ? "Delivery" : "Delivery & payment"}
                 </Button>
               </div>
             </div>

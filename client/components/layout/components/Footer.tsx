@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Container } from "@/components/layout/components/Container";
 import { Icon } from "@/components/ui/components/Icon";
 
@@ -13,6 +14,20 @@ export function Footer() {
             Marketplace
           </span>
         </div>
+        <nav aria-label="Footer" className="flex items-center gap-5">
+          <Link
+            href="/"
+            className="text-body-sm font-medium text-text-secondary transition-colors hover:text-ink"
+          >
+            Home
+          </Link>
+          <Link
+            href="/products"
+            className="text-body-sm font-medium text-text-secondary transition-colors hover:text-ink"
+          >
+            Products
+          </Link>
+        </nav>
         <div className="flex flex-col gap-1 sm:items-end">
           <p className="text-body-sm text-text-secondary">
             Multi-vendor commerce, clearly presented.
